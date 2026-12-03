@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-10-20
+:Date: 2026-12-03
 :License: AGPL-3
 """
 
@@ -1294,7 +1294,27 @@ def get_Dr(S_t, Dr_th):
     return events, durations
 
 
-def calc_lbd_Dr(par, atmo_par, soil_par, Nsim = int(1e6)):
+def get_atmo_regime(DTadv_stoch, lat_deg, vz_subs_asc):
+    '''
+    Monthly atmospheric regime from the advective temperature anomaly and the season.
+    Summer: warm spell = anticyclone; winter: warm spell = cyclone; spring/autumn: neutral.
+
+    DTadv_stoch : (Nsim,) one anomaly per year, or (12, Nsim) one per month
+    Returns w (12, Nsim) in m/s and cloudy (12, Nsim) as boolean.
+    '''
+    season_sign = np.array([-1, -1, 0, 0, 0, 1, 1, 1, 0, 0, 0, -1])   # Jan..Dec (N. hemisphere)
+    if lat_deg < 0:
+        season_sign = np.roll(season_sign, 6)
+    warm = np.where(np.asarray(DTadv_stoch) >= 0, 1, -1)
+    if warm.ndim == 1:
+        warm = warm[np.newaxis, :]
+    regime = season_sign[:, np.newaxis] * warm                         # +1 anticyclone, -1 cyclone, 0 neutral
+    w = np.where(regime > 0, vz_subs_asc[0],
+                 np.where(regime < 0, vz_subs_asc[1], .5 * (vz_subs_asc[0] + vz_subs_asc[1])))
+    return w, regime < 0
+
+
+def calc_lbd_Dr(par, atmo_par, soil_par, DTadv_stoch):
     '''
     Estimate drought event rates via Monte Carlo simulation.
 
@@ -1314,8 +1334,8 @@ def calc_lbd_Dr(par, atmo_par, soil_par, Nsim = int(1e6)):
     soil_par : dict
         Soil parameters from the soil environmental layer.
 
-    Nsim : int, optional
-        Number of Monte Carlo simulations (years). Default is 1e6.
+    DTadv_stoch : ndarray
+        Advective temperature anomaly.
 
     Returns
     -------
@@ -1323,26 +1343,15 @@ def calc_lbd_Dr(par, atmo_par, soil_par, Nsim = int(1e6)):
         Estimated event rates
    '''
     # temperature time series
+    Nsim = DTadv_stoch.shape[-1]
+    DTadv_mo = DTadv_stoch if DTadv_stoch.ndim == 2 else DTadv_stoch[np.newaxis, :]
     moni = np.arange(12)+1
     T0_mo, _, _ = GenMR_env.EnvLayer_atmo.calc_T0_EBCM(par['lat_deg'], moni)   # mean monthly temperature
     DT0_stoch = np.random.normal(0, par['sigmaT_yearly'], Nsim)
-    DTadv_stoch = HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(Nsim), par['lat_deg'])
-    T0_mo_stoch = T0_mo[:, np.newaxis] + DT0_stoch[np.newaxis, :] + DTadv_stoch[np.newaxis, :]
+    T0_mo_stoch = T0_mo[:, np.newaxis] + DT0_stoch[np.newaxis, :] + DTadv_mo
 
-#    w = np.where(DTadv_stoch >= 0, atmo_par['vz_subs_asc'][0], atmo_par['vz_subs_asc'][1])
-#    cloudy = np.where(DTadv_stoch >= 0, False, True)
-
-    # atmospheric regime per month: +1 anticyclone, -1 cyclone, 0 neutral (no link to T anomaly)
-    season_sign = np.array([-1, -1, 0, 0, 0, 1, 1, 1, 0, 0, 0, -1])    # Jan..Dec: winter -1, summer +1 (N. hemisphere)
-    if par['lat_deg'] < 0:
-        season_sign = np.roll(season_sign, 6)                          # southern hemisphere: seasons shifted by 6 months
-    warm = np.where(DTadv_stoch >= 0, 1, -1)                           # warm spell +1, cold spell -1
-    regime = season_sign[:, np.newaxis] * warm[np.newaxis, :]          # shape (12, Nsim)
-
-    vz = atmo_par['vz_subs_asc']
-    w = np.where(regime > 0, vz[0], np.where(regime < 0, vz[1], .5 * (vz[0] + vz[1])))   # (12, Nsim)
-    cloudy = regime < 0                                                                  # (12, Nsim)
-
+    # atmospheric regime per month: anticyclone vs cyclone
+    w, cloudy = get_atmo_regime(DTadv_stoch, par['lat_deg'], atmo_par['vz_subs_asc'])
 
 
     z_tropopause = GenMR_env.EnvLayer_atmo.calc_z_tropopause(par['lat_deg'])
