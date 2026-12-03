@@ -87,6 +87,8 @@
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.p"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.calc_T0_EBCM"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T0_EBCM()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.calc_T_z"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T_z()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.calc_p_hydrostatic"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_p_hydrostatic()</span></code></a></li>
@@ -309,6 +311,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_Lbd_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_Lbd_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_powerlaw()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_PET"><code class="docutils literal notranslate"><span class="pre">calc_PET()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_PET_old"><code class="docutils literal notranslate"><span class="pre">calc_PET_old()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_SU_seed"><code class="docutils literal notranslate"><span class="pre">calc_SU_seed()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_Sf"><code class="docutils literal notranslate"><span class="pre">calc_Sf()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_e0"><code class="docutils literal notranslate"><span class="pre">calc_e0()</span></code></a></li>
@@ -319,6 +322,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.gen_precipitation"><code class="docutils literal notranslate"><span class="pre">gen_precipitation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_Dr"><code class="docutils literal notranslate"><span class="pre">get_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_HR"><code class="docutils literal notranslate"><span class="pre">get_HR()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_atmo_regime"><code class="docutils literal notranslate"><span class="pre">get_atmo_regime()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_damaged_and_tripped"><code class="docutils literal notranslate"><span class="pre">get_damaged_and_tripped()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_peril_evID"><code class="docutils literal notranslate"><span class="pre">get_peril_evID()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_reachable_targets"><code class="docutils literal notranslate"><span class="pre">get_reachable_targets()</span></code></a></li>
@@ -337,14 +341,34 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#module-GenMR.utils">GenMR.utils module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#genmr-utility-functions">GenMR Utility Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.LL_exponential"><code class="docutils literal notranslate"><span class="pre">LL_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.LL_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.LL_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.LL_stretched"><code class="docutils literal notranslate"><span class="pre">LL_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.LL_truncated_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_truncated_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.MLE_alpha"><code class="docutils literal notranslate"><span class="pre">MLE_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.MLE_lambda"><code class="docutils literal notranslate"><span class="pre">MLE_lambda()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.MLE_lambda_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_lambda_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.MLE_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_EP"><code class="docutils literal notranslate"><span class="pre">calc_EP()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_Sdistr_empirical"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_empirical()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_Sdistr_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_Sdistr_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_Sdistr_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_Sdistr_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_expoTruncation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_Sdistr_stretched"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_Smin_KStest"><code class="docutils literal notranslate"><span class="pre">calc_Smin_KStest()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.calc_riskmetrics_fromELT"><code class="docutils literal notranslate"><span class="pre">calc_riskmetrics_fromELT()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.ccdf_exponential"><code class="docutils literal notranslate"><span class="pre">ccdf_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.ccdf_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">ccdf_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.ccdf_stretched"><code class="docutils literal notranslate"><span class="pre">ccdf_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.cmap_peril"><code class="docutils literal notranslate"><span class="pre">cmap_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.col_peril"><code class="docutils literal notranslate"><span class="pre">col_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.col_state_h"><code class="docutils literal notranslate"><span class="pre">col_state_h()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.def_distance_kernel"><code class="docutils literal notranslate"><span class="pre">def_distance_kernel()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.fetch_A0"><code class="docutils literal notranslate"><span class="pre">fetch_A0()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.fit_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.fit_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_expoTruncation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.gen_convmap4fp"><code class="docutils literal notranslate"><span class="pre">gen_convmap4fp()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.gen_convmap4pts"><code class="docutils literal notranslate"><span class="pre">gen_convmap4pts()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.get_S_ceil"><code class="docutils literal notranslate"><span class="pre">get_S_ceil()</span></code></a></li>
@@ -361,13 +385,18 @@
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.load_json2dict"><code class="docutils literal notranslate"><span class="pre">load_json2dict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.load_pickle2class"><code class="docutils literal notranslate"><span class="pre">load_pickle2class()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.marker_peril"><code class="docutils literal notranslate"><span class="pre">marker_peril()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.nearest_cell"><code class="docutils literal notranslate"><span class="pre">nearest_cell()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.norm_z"><code class="docutils literal notranslate"><span class="pre">norm_z</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.partitioning"><code class="docutils literal notranslate"><span class="pre">partitioning()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.pooling"><code class="docutils literal notranslate"><span class="pre">pooling()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.rasterize_pts2grid"><code class="docutils literal notranslate"><span class="pre">rasterize_pts2grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_exponential"><code class="docutils literal notranslate"><span class="pre">sample_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.xy_to_rc"><code class="docutils literal notranslate"><span class="pre">xy_to_rc()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.zero_boundary_2d"><code class="docutils literal notranslate"><span class="pre">zero_boundary_2d()</span></code></a></li>
 </ul>
@@ -544,10 +573,10 @@ defined as classes or methods.</p>
 <dd class="field-odd"><p>Arnaud Mignan, Mignan Risk Analytics GmbH</p>
 </dd>
 <dt class="field-even">Version<span class="colon">:</span></dt>
-<dd class="field-even"><p>1.2.1</p>
+<dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-09-16</p>
+<dd class="field-odd"><p>2026-10-20</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -685,6 +714,28 @@ defined as classes or methods.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>ndarray, shape (grid.nx, grid.ny)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.p0">
+<span class="sig-name descname"><span class="pre">p0</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.p0" title="Link to this definition"></a></dt>
+<dd><p>Reference surface pressure at z=0 (kPa).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.p">
+<span class="sig-name descname"><span class="pre">p</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.p" title="Link to this definition"></a></dt>
+<dd><p>Surface pressure (kPa) at z(x,y), hydrostatic from (T0, p0) at z=0.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (12, grid.ny, grid.nx)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -2823,10 +2874,10 @@ as well as intensity and loss footprint calculations.</p>
 <dd class="field-odd"><p>Arnaud Mignan, Mignan Risk Analytics GmbH</p>
 </dd>
 <dt class="field-even">Version<span class="colon">:</span></dt>
-<dd class="field-even"><p>1.2.1</p>
+<dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-09-16</p>
+<dd class="field-odd"><p>2026-12-03</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -4174,6 +4225,30 @@ Geographical Review, 38(1), 55–94.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="GenMR.perils.calc_PET_old">
+<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_PET_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T_monthly</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat_deg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cloudy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_PET_old" title="Link to this definition"></a></dt>
+<dd><p>Estimate the monthly potential evapotranspiration (PET) according to Thornthwaite (1948),
+which assumes a clear sky. When cloudy = True,</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>T_monthly</strong> (<em>array_like</em>) – Mean monthly air temperature (°C), length = 12</p></li>
+<li><p><strong>lat_deg</strong> (<em>float</em>) – Latitude (°)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>PET</strong> – Monthly potential evapotranspiration (mm/month)</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray</p>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<p>Thornthwaite (1948), An approach toward a rational classification of climate.
+Geographical Review, 38(1), 55–94.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="GenMR.perils.calc_SU_seed">
 <span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_SU_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">BIduration_fp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Sf_off</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">food_scarcity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">socioecoLayer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">par</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_SU_seed" title="Link to this definition"></a></dt>
 <dd><p>Compute the social unrest (SU) seed footprint from 3 grievance components.</p>
@@ -4244,7 +4319,7 @@ according to the August–Roche–Magnus formula.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.perils.calc_lbd_Dr">
-<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_lbd_Dr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atmo_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soil_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Nsim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1000000</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_lbd_Dr" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_lbd_Dr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atmo_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soil_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DTadv_stoch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_lbd_Dr" title="Link to this definition"></a></dt>
 <dd><p>Estimate drought event rates via Monte Carlo simulation.</p>
 <p>This function performs simulations of monthly soil water balance driven by
 stochastic temperature variability and atmospheric circulation regimes.
@@ -4256,7 +4331,7 @@ severity to an upper-tail discretization.</p>
 <li><p><strong>par</strong> (<em>dict</em>) – Drought source parameters.</p></li>
 <li><p><strong>atmo_par</strong> (<em>dict</em>) – Atmospheric parameters from the atmospheric environmental layer.</p></li>
 <li><p><strong>soil_par</strong> (<em>dict</em>) – Soil parameters from the soil environmental layer.</p></li>
-<li><p><strong>Nsim</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of Monte Carlo simulations (years). Default is 1e6.</p></li>
+<li><p><strong>DTadv_stoch</strong> (<em>ndarray</em>) – Advective temperature anomaly.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -4434,6 +4509,15 @@ where indices are inclusive and zero-based.</p></li>
 </p>
 </dd>
 </dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.perils.get_atmo_regime">
+<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">get_atmo_regime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">DTadv_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat_deg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vz_subs_asc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.get_atmo_regime" title="Link to this definition"></a></dt>
+<dd><p>Monthly atmospheric regime from the advective temperature anomaly and the season.
+Summer: warm spell = anticyclone; winter: warm spell = cyclone; spring/autumn: neutral.</p>
+<p>DTadv_stoch : (Nsim,) one anomaly per year, or (12, Nsim) one per month
+Returns w (12, Nsim) in m/s and cloudy (12, Nsim) as boolean.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -4785,16 +4869,61 @@ core GenMR workflows by streamlining data handling, computation, and visualisati
 <dd class="field-odd"><p>Arnaud Mignan, Mignan Risk Analytics GmbH</p>
 </dd>
 <dt class="field-even">Version<span class="colon">:</span></dt>
-<dd class="field-even"><p>1.2.1</p>
+<dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-09-16</p>
+<dd class="field-odd"><p>2026-10-08</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
 </dd>
 </dl>
 </section>
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.LL_exponential">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">LL_exponential</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.LL_exponential" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.LL_powerlaw">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">LL_powerlaw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.LL_powerlaw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.LL_powerlaw_bounded">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">LL_powerlaw_bounded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.LL_powerlaw_bounded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.LL_stretched">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">LL_stretched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.LL_stretched" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.LL_truncated_powerlaw">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">LL_truncated_powerlaw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.LL_truncated_powerlaw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.MLE_alpha">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">MLE_alpha</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.MLE_alpha" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.MLE_lambda">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">MLE_lambda</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.MLE_lambda" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.MLE_lambda_stretched">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">MLE_lambda_stretched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.MLE_lambda_stretched" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.MLE_stretched">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">MLE_stretched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.1,</span> <span class="pre">3.0)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.MLE_stretched" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.calc_EP">
 <span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_EP</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_EP" title="Link to this definition"></a></dt>
@@ -4817,7 +4946,37 @@ for a series of event rates.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.calc_Sdistr_empirical">
-<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Sdistr_empirical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_column</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Sdistr_empirical" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Sdistr_empirical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_years</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Sdistr_empirical" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.calc_Sdistr_exponential">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Sdistr_exponential</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Sdistr_exponential" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.calc_Sdistr_powerlaw">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Sdistr_powerlaw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Sdistr_powerlaw" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.calc_Sdistr_powerlaw_bounded">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Sdistr_powerlaw_bounded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Sdistr_powerlaw_bounded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.calc_Sdistr_powerlaw_expoTruncation">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Sdistr_powerlaw_expoTruncation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Sdistr_powerlaw_expoTruncation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.calc_Sdistr_stretched">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Sdistr_stretched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_column</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Sdistr_stretched" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.calc_Smin_KStest">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">calc_Smin_KStest</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evTable2fit</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Sname</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">distr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'powerlaw'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.calc_Smin_KStest" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py function">
@@ -4848,6 +5007,21 @@ exceedance probability (‘EP’) columns.</p></li>
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.ccdf_exponential">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">ccdf_exponential</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.ccdf_exponential" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.ccdf_powerlaw_bounded">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">ccdf_powerlaw_bounded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.ccdf_powerlaw_bounded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.ccdf_stretched">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">ccdf_stretched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Si</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.ccdf_stretched" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.cmap_peril">
@@ -4977,6 +5151,16 @@ code representing the state:</p>
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.fit_powerlaw_bounded">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">fit_powerlaw_bounded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmax</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.fit_powerlaw_bounded" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.fit_powerlaw_expoTruncation">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">fit_powerlaw_expoTruncation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xmin</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.fit_powerlaw_expoTruncation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.gen_convmap4fp">
@@ -5272,6 +5456,11 @@ logarithmic space, or repeat a value a specified number of times.</p>
 </dl>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.nearest_cell">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">nearest_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat_grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lon_grid</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.nearest_cell" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="GenMR.utils.norm_z">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">norm_z</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sealevel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">col_val</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.norm_z" title="Link to this definition"></a></dt>
@@ -5349,10 +5538,26 @@ arrays, km).</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.sample_exponential">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_exponential</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_exponential" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.sample_points_in_polygon">
 <span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_points_in_polygon</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">poly</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_points_in_polygon" title="Link to this definition"></a></dt>
 <dd><p>Uniform random sampling inside a shapely Polygon.</p>
 </dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.sample_powerlaw_bounded">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_powerlaw_bounded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Smax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_powerlaw_bounded" title="Link to this definition"></a></dt>
+<dd><p>Inverse Transform Sampling</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.sample_stretched">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_stretched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_stretched" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.save_class2pickle">
@@ -5394,6 +5599,11 @@ The file is saved in the ‘io/’ directory.</p></li>
 </dd>
 </dl>
 </dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.seasonal_harmonic">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">seasonal_harmonic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.seasonal_harmonic" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.xy_to_rc">

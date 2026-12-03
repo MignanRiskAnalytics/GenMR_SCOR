@@ -87,6 +87,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.p"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_T0_EBCM"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T0_EBCM()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_T_z"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T_z()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_p_hydrostatic"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_p_hydrostatic()</span></code></a></li>
@@ -309,6 +311,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_Lbd_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_Lbd_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_powerlaw()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_PET"><code class="docutils literal notranslate"><span class="pre">calc_PET()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_PET_old"><code class="docutils literal notranslate"><span class="pre">calc_PET_old()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_SU_seed"><code class="docutils literal notranslate"><span class="pre">calc_SU_seed()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_Sf"><code class="docutils literal notranslate"><span class="pre">calc_Sf()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_e0"><code class="docutils literal notranslate"><span class="pre">calc_e0()</span></code></a></li>
@@ -319,6 +322,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.gen_precipitation"><code class="docutils literal notranslate"><span class="pre">gen_precipitation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_Dr"><code class="docutils literal notranslate"><span class="pre">get_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_HR"><code class="docutils literal notranslate"><span class="pre">get_HR()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_atmo_regime"><code class="docutils literal notranslate"><span class="pre">get_atmo_regime()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_damaged_and_tripped"><code class="docutils literal notranslate"><span class="pre">get_damaged_and_tripped()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_peril_evID"><code class="docutils literal notranslate"><span class="pre">get_peril_evID()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_reachable_targets"><code class="docutils literal notranslate"><span class="pre">get_reachable_targets()</span></code></a></li>
@@ -337,14 +341,34 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../manual.html#module-GenMR.utils">GenMR.utils module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#genmr-utility-functions">GenMR Utility Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_exponential"><code class="docutils literal notranslate"><span class="pre">LL_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_stretched"><code class="docutils literal notranslate"><span class="pre">LL_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_truncated_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_truncated_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_alpha"><code class="docutils literal notranslate"><span class="pre">MLE_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_lambda"><code class="docutils literal notranslate"><span class="pre">MLE_lambda()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_lambda_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_lambda_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_EP"><code class="docutils literal notranslate"><span class="pre">calc_EP()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_empirical"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_empirical()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_expoTruncation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_stretched"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Smin_KStest"><code class="docutils literal notranslate"><span class="pre">calc_Smin_KStest()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_riskmetrics_fromELT"><code class="docutils literal notranslate"><span class="pre">calc_riskmetrics_fromELT()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.ccdf_exponential"><code class="docutils literal notranslate"><span class="pre">ccdf_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.ccdf_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">ccdf_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.ccdf_stretched"><code class="docutils literal notranslate"><span class="pre">ccdf_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.cmap_peril"><code class="docutils literal notranslate"><span class="pre">cmap_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.col_peril"><code class="docutils literal notranslate"><span class="pre">col_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.col_state_h"><code class="docutils literal notranslate"><span class="pre">col_state_h()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.def_distance_kernel"><code class="docutils literal notranslate"><span class="pre">def_distance_kernel()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.fetch_A0"><code class="docutils literal notranslate"><span class="pre">fetch_A0()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.fit_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.fit_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_expoTruncation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.gen_convmap4fp"><code class="docutils literal notranslate"><span class="pre">gen_convmap4fp()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.gen_convmap4pts"><code class="docutils literal notranslate"><span class="pre">gen_convmap4pts()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.get_S_ceil"><code class="docutils literal notranslate"><span class="pre">get_S_ceil()</span></code></a></li>
@@ -361,13 +385,18 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.load_json2dict"><code class="docutils literal notranslate"><span class="pre">load_json2dict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.load_pickle2class"><code class="docutils literal notranslate"><span class="pre">load_pickle2class()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.marker_peril"><code class="docutils literal notranslate"><span class="pre">marker_peril()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.nearest_cell"><code class="docutils literal notranslate"><span class="pre">nearest_cell()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.norm_z"><code class="docutils literal notranslate"><span class="pre">norm_z</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.partitioning"><code class="docutils literal notranslate"><span class="pre">partitioning()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.pooling"><code class="docutils literal notranslate"><span class="pre">pooling()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.rasterize_pts2grid"><code class="docutils literal notranslate"><span class="pre">rasterize_pts2grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_exponential"><code class="docutils literal notranslate"><span class="pre">sample_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.xy_to_rc"><code class="docutils literal notranslate"><span class="pre">xy_to_rc()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.zero_boundary_2d"><code class="docutils literal notranslate"><span class="pre">zero_boundary_2d()</span></code></a></li>
 </ul>
@@ -512,8 +541,8 @@
 <h1>Tutorial 1: Generating a virtual environment for the GenMR digital template<a class="headerlink" href="#tutorial-1-generating-a-virtual-environment-for-the-genmr-digital-template" title="Link to this heading"></a></h1>
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
-<strong>Version:</strong> 1.2.1<br />
-<strong>Last Updated:</strong> 2026-09-28<br />
+<strong>Version:</strong> 1.2.3<br />
+<strong>Last Updated:</strong> 2026-12-03<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>The <em>digital template</em>, first described in <a class="reference external" href="https://www.mdpi.com/1660-4601/19/23/16097">Mignan (2022)</a> and used in the CAT Risk Modelling Sandbox (<a class="reference external" href="https://github.com/amignan/Intro2CATriskModelling/blob/main/CATRiskModellingSandbox_tutorial.ipynb">Mignan, 2024</a>), is a microcosm simulation of the complex Earth system for catastrophe dynamics R&amp;D, multi-risk prototyping in the Generic Multi-Risk (GenMR) framework, and catastrophe risk eduction. It is defined as a virtual environment populated by loss-generating events that interact with each other and with the environment. The virtual environment, built in this tutorial, is composed of <em>environmental layers</em> that consist of sets of variables <span class="math notranslate nohighlight">\(\theta(x,y)\)</span> defined in a spatial grid of coordinates <span class="math notranslate nohighlight">\((x,y)\)</span>. Each layer may be altered by <em>environmental objects</em> located within the layer. The parsimonious complex Earth system finally consists of a stack of interacting environmental layers defined in the natural, technological and socio-economic systems. The loss-generating events that populate the virtual environment will be defined in the next tutorial, and their interactions potentially leading to compound catastrophes in a third and final tutorial.</p>
 <p>The modelled environmental layers and associated objects as listed in Table 1 (see also Fig. 1). This tutorial provides a concise overview of these layers using a default parameterisation, with alternative scenarios to be introduced later in How-To Guides. The outputs generated here will serve as input for hazard and risk assessment in the subsequent tutorials.</p>
@@ -761,10 +790,12 @@ The environmental layers are generated as follows:
 
 <span class="n">atmoPar</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">gridPar</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">],</span>
-    <span class="s1">&#39;lapse_rate_degC/km&#39;</span><span class="p">:</span> <span class="mf">6.5</span><span class="p">,</span>   <span class="c1"># rate at which temperature falls with altitude z</span>
+    <span class="s1">&#39;lapse_rate_degC/km&#39;</span><span class="p">:</span> <span class="mf">6.5</span><span class="p">,</span>   <span class="c1"># standard rate at which temperature falls with altitude z</span>
     <span class="s1">&#39;p0_kPa&#39;</span><span class="p">:</span> <span class="mf">101.3</span><span class="p">,</span>             <span class="c1"># standard mean sea-level atmospheric pressure (International Standard Atmosphere)</span>
-    <span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">:</span> <span class="p">[</span><span class="o">-</span><span class="mf">.001</span><span class="p">,</span> <span class="mf">.01</span><span class="p">],</span> <span class="c1"># large-scale vertical velocity (m/s), w &lt; 0: subside (anticyclone)</span>
-                                 <span class="c1">#                           w &gt; 0: ascent (cyclone), high in strong convection</span>
+    <span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">.005</span><span class="p">,</span> <span class="mf">.01</span><span class="p">],</span>   <span class="c1"># large-scale vertical velocity (m/s):</span>
+                                      <span class="c1">#      [anticyclone (subsidence, negative or zero equivalent, no rain),</span>
+                                      <span class="c1">#       neutral (spring/autumn),</span>
+                                      <span class="c1">#       cyclone (ascent, high in strong convection)]</span>
     <span class="s1">&#39;eta_rain&#39;</span><span class="p">:</span> <span class="mf">.5</span>               <span class="c1"># rain efficiency factor (NB: increase to .8 for organized systems?)</span>
 <span class="p">}</span>
 
@@ -1521,104 +1552,109 @@ Estimated silo footprint: ~2 grid cells
 <tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code></p></td>
 <td class="text-left"><p>Near-surface air temperature</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
-<td class="text-left"><p>Mean value (<span class="math notranslate nohighlight">\(^\circ\)</span>C) at <code class="docutils literal notranslate"><span class="pre">par['month']</span></code>, incl. freezing level</p></td>
+<td class="text-left"><p>Mean value (<span class="math notranslate nohighlight">\(^\circ\)</span>C) per month, incl. freezing level</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">soil</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code></p></td>
+<td class="text-left"><p>Surface air pressure</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">p</span></code></p></td>
+<td class="text-left"><p>Mean value (kPa) per month</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">soil</span></code></p></td>
 <td class="text-left"><p>Soil thickness</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
 <td class="text-left"><p>(m)</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">soil</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">soil</span></code></p></td>
 <td class="text-left"><p>Factor of safety value</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FS</span></code></p></td>
 <td class="text-left"><p>Stability level of the soil (stable, critical, unstable)</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">natLand</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">natLand</span></code></p></td>
 <td class="text-left"><p>Land use class</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
 <td class="text-left"><p>Water (<span class="math notranslate nohighlight">\(=-1\)</span>), grassland (<span class="math notranslate nohighlight">\(=0\)</span>), forest (<span class="math notranslate nohighlight">\(=1\)</span>)</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Land use class</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">S</span></code></p></td>
 <td class="text-left"><p>Occupancy class, potentially crop classes</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Road network</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">roadNet</span></code></p></td>
 <td class="text-left"><p>Road network</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Building block value</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bldg_blockValue</span></code></p></td>
 <td class="text-left"><p>Construction cost of entire block (EUR)</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Built year</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">built_yr</span></code></p></td>
 <td class="text-left"><p>Year in which the city block has been built</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Day population</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pop_day</span></code></p></td>
 <td class="text-left"><p>Population per block during the day</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Night population</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">pop_night</span></code></p></td>
 <td class="text-left"><p>Population per block during the night</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Industrial zone</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">industrialZones</span></code></p></td>
 <td class="text-left"><p>Harbor, riverside, inland zone polygons</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p>Commercial zone</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">commercialZones</span></code></p></td>
 <td class="text-left"><p>Coastal, riverside, inland zone polygons</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
 <td class="text-left"><p>Power grid</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">powergrid</span></code></p></td>
 <td class="text-left"><p>Power grid graph</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
 <td class="text-left"><p>Power grid</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">powergrid_wID</span></code></p></td>
 <td class="text-left"><p>Power grid graph with node identifier names</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
 <td class="text-left"><p>Power grid flows (day)</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">powerflows_day</span></code></p></td>
 <td class="text-left"><p>Flows in transmission lines to satisfy demand during the day</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">energy</span></code></p></td>
 <td class="text-left"><p>Power grid flows (night)</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">powerflows_night</span></code></p></td>
 <td class="text-left"><p>Flows in transmission lines to satisfy demand during the night</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
 <td class="text-left"><p>Economic output</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">O</span></code></p></td>
 <td class="text-left"><p>Economic output of IND &amp; COM businesses per block (EUR)</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
 <td class="text-left"><p>Wealth index</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">wealth_index</span></code></p></td>
 <td class="text-left"><p>Wealth distribution (0-1) in residential</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
 <td class="text-left"><p>Building block value</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">bldg_blockValue_modif</span></code></p></td>
 <td class="text-left"><p>Construction cost after wealth index correction (EUR)</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socioeco</span></code></p></td>
 <td class="text-left"><p>Social safety facilities</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">socialsafFacilities</span></code></p></td>
 <td class="text-left"><p>Locations of hospitals, police &amp; fire stations</p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p></p></td>
+<tr class="row-even"><td class="text-left"><p></p></td>
 <td class="text-left"><p></p></td>
 <td class="text-left"><p></p></td>
 <td class="text-left"><p></p></td>

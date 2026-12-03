@@ -1302,7 +1302,7 @@ def get_atmo_regime(DTadv_stoch, lat_deg, vz_subs_asc):
     DTadv_stoch : (Nsim,) one anomaly per year, or (12, Nsim) one per month
     Returns w (12, Nsim) in m/s and cloudy (12, Nsim) as boolean.
     '''
-    season_sign = np.array([-1, -1, 0, 0, 0, 1, 1, 1, 0, 0, 0, -1])   # Jan..Dec (N. hemisphere)
+    season_sign = np.array([-1, -1, 0, 0, 0, 1, 1, 1, 0, 0, 0, -1])    # Jan..Dec (N. hemisphere)
     if lat_deg < 0:
         season_sign = np.roll(season_sign, 6)
     warm = np.where(np.asarray(DTadv_stoch) >= 0, 1, -1)
@@ -1310,7 +1310,7 @@ def get_atmo_regime(DTadv_stoch, lat_deg, vz_subs_asc):
         warm = warm[np.newaxis, :]
     regime = season_sign[:, np.newaxis] * warm                         # +1 anticyclone, -1 cyclone, 0 neutral
     w = np.where(regime > 0, vz_subs_asc[0],
-                 np.where(regime < 0, vz_subs_asc[1], .5 * (vz_subs_asc[0] + vz_subs_asc[1])))
+                 np.where(regime < 0, vz_subs_asc[2], vz_subs_asc[1]))
     return w, regime < 0
 
 
@@ -1361,10 +1361,8 @@ def calc_lbd_Dr(par, atmo_par, soil_par, DTadv_stoch):
     Dr_S_list = np.zeros(Nsim)
     for sim in trange(Nsim, desc = 'Simulating droughts'):
         #evapotranspiration from soils
-#        ET0 = calc_PET(T0_mo_stoch[:,sim], par['lat_deg'], cloudy = cloudy[sim])
         ET0 = calc_PET(T0_mo_stoch[:, sim], par['lat_deg'], cloudy = cloudy[:, sim])
         # precipitation
-#        I_rain = gen_precipitation(T0_mo_stoch[:,sim], w[sim], par_rain)
         I_rain = gen_precipitation(T0_mo_stoch[:, sim], w[:, sim], par_rain)
         # standard bucket / vertical water balance model
         hw_mo = update_soil_moisture(I_rain, ET0, soil_par['hw0_m']*1e3, soil_par['hw_max_m']*1e3)   # (mm)

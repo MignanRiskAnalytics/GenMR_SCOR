@@ -82,6 +82,8 @@
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.p"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.calc_T0_EBCM"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T0_EBCM()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.calc_T_z"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T_z()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.calc_p_hydrostatic"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_p_hydrostatic()</span></code></a></li>
@@ -304,6 +306,7 @@
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_Lbd_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_Lbd_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_powerlaw()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_PET"><code class="docutils literal notranslate"><span class="pre">calc_PET()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_PET_old"><code class="docutils literal notranslate"><span class="pre">calc_PET_old()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_SU_seed"><code class="docutils literal notranslate"><span class="pre">calc_SU_seed()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_Sf"><code class="docutils literal notranslate"><span class="pre">calc_Sf()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_e0"><code class="docutils literal notranslate"><span class="pre">calc_e0()</span></code></a></li>
@@ -314,6 +317,7 @@
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.gen_precipitation"><code class="docutils literal notranslate"><span class="pre">gen_precipitation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_Dr"><code class="docutils literal notranslate"><span class="pre">get_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_HR"><code class="docutils literal notranslate"><span class="pre">get_HR()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_atmo_regime"><code class="docutils literal notranslate"><span class="pre">get_atmo_regime()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_damaged_and_tripped"><code class="docutils literal notranslate"><span class="pre">get_damaged_and_tripped()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_peril_evID"><code class="docutils literal notranslate"><span class="pre">get_peril_evID()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_reachable_targets"><code class="docutils literal notranslate"><span class="pre">get_reachable_targets()</span></code></a></li>
@@ -332,14 +336,34 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="manual.html#module-GenMR.utils">GenMR.utils module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#genmr-utility-functions">GenMR Utility Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.LL_exponential"><code class="docutils literal notranslate"><span class="pre">LL_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.LL_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.LL_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.LL_stretched"><code class="docutils literal notranslate"><span class="pre">LL_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.LL_truncated_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_truncated_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.MLE_alpha"><code class="docutils literal notranslate"><span class="pre">MLE_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.MLE_lambda"><code class="docutils literal notranslate"><span class="pre">MLE_lambda()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.MLE_lambda_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_lambda_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.MLE_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_EP"><code class="docutils literal notranslate"><span class="pre">calc_EP()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_Sdistr_empirical"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_empirical()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_Sdistr_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_Sdistr_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_Sdistr_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_Sdistr_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_expoTruncation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_Sdistr_stretched"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_Smin_KStest"><code class="docutils literal notranslate"><span class="pre">calc_Smin_KStest()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.calc_riskmetrics_fromELT"><code class="docutils literal notranslate"><span class="pre">calc_riskmetrics_fromELT()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.ccdf_exponential"><code class="docutils literal notranslate"><span class="pre">ccdf_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.ccdf_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">ccdf_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.ccdf_stretched"><code class="docutils literal notranslate"><span class="pre">ccdf_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.cmap_peril"><code class="docutils literal notranslate"><span class="pre">cmap_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.col_peril"><code class="docutils literal notranslate"><span class="pre">col_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.col_state_h"><code class="docutils literal notranslate"><span class="pre">col_state_h()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.def_distance_kernel"><code class="docutils literal notranslate"><span class="pre">def_distance_kernel()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.fetch_A0"><code class="docutils literal notranslate"><span class="pre">fetch_A0()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.fit_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.fit_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_expoTruncation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.gen_convmap4fp"><code class="docutils literal notranslate"><span class="pre">gen_convmap4fp()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.gen_convmap4pts"><code class="docutils literal notranslate"><span class="pre">gen_convmap4pts()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.get_S_ceil"><code class="docutils literal notranslate"><span class="pre">get_S_ceil()</span></code></a></li>
@@ -356,13 +380,18 @@
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.load_json2dict"><code class="docutils literal notranslate"><span class="pre">load_json2dict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.load_pickle2class"><code class="docutils literal notranslate"><span class="pre">load_pickle2class()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.marker_peril"><code class="docutils literal notranslate"><span class="pre">marker_peril()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.nearest_cell"><code class="docutils literal notranslate"><span class="pre">nearest_cell()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.norm_z"><code class="docutils literal notranslate"><span class="pre">norm_z</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.partitioning"><code class="docutils literal notranslate"><span class="pre">partitioning()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.pooling"><code class="docutils literal notranslate"><span class="pre">pooling()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.rasterize_pts2grid"><code class="docutils literal notranslate"><span class="pre">rasterize_pts2grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_exponential"><code class="docutils literal notranslate"><span class="pre">sample_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.xy_to_rc"><code class="docutils literal notranslate"><span class="pre">xy_to_rc()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.zero_boundary_2d"><code class="docutils literal notranslate"><span class="pre">zero_boundary_2d()</span></code></a></li>
 </ul>
@@ -626,6 +655,8 @@
 </li>
       <li><a href="manual.html#GenMR.perils.calc_PET">calc_PET() (in module GenMR.perils)</a>
 </li>
+      <li><a href="manual.html#GenMR.perils.calc_PET_old">calc_PET_old() (in module GenMR.perils)</a>
+</li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.calc_PI_growthrate">calc_PI_growthrate() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.calc_PI_I">calc_PI_I() (GenMR.perils.HazardFootprintGenerator static method)</a>
@@ -634,15 +665,27 @@
 </li>
       <li><a href="manual.html#GenMR.perils.calc_qsat">calc_qsat() (in module GenMR.perils)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.utils.calc_riskmetrics_fromELT">calc_riskmetrics_fromELT() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.calc_S_track">calc_S_track() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
       <li><a href="manual.html#GenMR.utils.calc_Sdistr_empirical">calc_Sdistr_empirical() (in module GenMR.utils)</a>
 </li>
+      <li><a href="manual.html#GenMR.utils.calc_Sdistr_exponential">calc_Sdistr_exponential() (in module GenMR.utils)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.utils.calc_Sdistr_powerlaw">calc_Sdistr_powerlaw() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.calc_Sdistr_powerlaw_bounded">calc_Sdistr_powerlaw_bounded() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.calc_Sdistr_powerlaw_expoTruncation">calc_Sdistr_powerlaw_expoTruncation() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.calc_Sdistr_stretched">calc_Sdistr_stretched() (in module GenMR.utils)</a>
+</li>
       <li><a href="manual.html#GenMR.perils.calc_Sf">calc_Sf() (in module GenMR.perils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.calc_Smin_KStest">calc_Smin_KStest() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.calc_SU_seed">calc_SU_seed() (in module GenMR.perils)</a>
 </li>
@@ -657,6 +700,12 @@
       <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.calc_z_freeze">calc_z_freeze() (GenMR.environment.EnvLayer_atmo static method)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.calc_z_tropopause">calc_z_tropopause() (GenMR.environment.EnvLayer_atmo static method)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.ccdf_exponential">ccdf_exponential() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.ccdf_powerlaw_bounded">ccdf_powerlaw_bounded() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.ccdf_stretched">ccdf_stretched() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.CellularAutomaton_FF">CellularAutomaton_FF (class in GenMR.perils)</a>
 </li>
@@ -756,8 +805,12 @@
 </li>
       <li><a href="manual.html#GenMR.perils.Src.FF_char">FF_char (GenMR.perils.Src property)</a>
 </li>
+      <li><a href="manual.html#GenMR.utils.fit_powerlaw_bounded">fit_powerlaw_bounded() (in module GenMR.utils)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.utils.fit_powerlaw_expoTruncation">fit_powerlaw_expoTruncation() (in module GenMR.utils)</a>
+</li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_soil.FS_state">FS_state (GenMR.environment.EnvLayer_soil property)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_soil.FS_value">FS_value (GenMR.environment.EnvLayer_soil property)</a>
@@ -815,6 +868,8 @@
         <li><a href="manual.html#module-GenMR.utils">module</a>
 </li>
       </ul></li>
+      <li><a href="manual.html#GenMR.perils.get_atmo_regime">get_atmo_regime() (in module GenMR.perils)</a>
+</li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_urbLand.get_d4mkd">get_d4mkd() (GenMR.environment.EnvLayer_urbLand method)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.get_damaged_and_tripped">get_damaged_and_tripped() (in module GenMR.perils)</a>
@@ -945,10 +1000,20 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.environment.EnvObj_roadNetwork.land">land (GenMR.environment.EnvObj_roadNetwork attribute)</a>
 </li>
-      <li><a href="manual.html#GenMR.environment.EnvLayer_socioeco.load_ID">load_ID (GenMR.environment.EnvLayer_socioeco attribute)</a>
+      <li><a href="manual.html#GenMR.utils.LL_exponential">LL_exponential() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.LL_powerlaw">LL_powerlaw() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.LL_powerlaw_bounded">LL_powerlaw_bounded() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.LL_stretched">LL_stretched() (in module GenMR.utils)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.utils.LL_truncated_powerlaw">LL_truncated_powerlaw() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.environment.EnvLayer_socioeco.load_ID">load_ID (GenMR.environment.EnvLayer_socioeco attribute)</a>
+</li>
       <li><a href="manual.html#GenMR.utils.load_json2dict">load_json2dict() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.utils.load_pickle2class">load_pickle2class() (in module GenMR.utils)</a>
@@ -967,18 +1032,26 @@
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_urbLand.max_roadsearch">max_roadsearch (GenMR.environment.EnvLayer_urbLand attribute)</a>
 </li>
+      <li><a href="manual.html#GenMR.utils.MLE_alpha">MLE_alpha() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.MLE_lambda">MLE_lambda() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.MLE_lambda_stretched">MLE_lambda_stretched() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.MLE_stretched">MLE_stretched() (in module GenMR.utils)</a>
+</li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_topo.model_cs_compoundbevel">model_cs_compoundbevel() (GenMR.environment.EnvLayer_topo method)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_topo.model_fr_diamondsquare">model_fr_diamondsquare() (GenMR.environment.EnvLayer_topo method)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.model_HW_threshold">model_HW_threshold() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.model_PI_analytical">model_PI_analytical() (GenMR.perils.HazardFootprintGenerator method)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_topo.model_rv_dampedsine">model_rv_dampedsine() (GenMR.environment.EnvLayer_topo method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub">model_SS_Bathtub() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_topo.model_th_ellipsoid">model_th_ellipsoid() (GenMR.environment.EnvLayer_topo method)</a>
@@ -1006,10 +1079,12 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.environment.CriticalInfrastructure.name">name (GenMR.environment.CriticalInfrastructure attribute)</a>
 </li>
-      <li><a href="manual.html#GenMR.environment.EnvObj_roadNetwork.net">net (GenMR.environment.EnvObj_roadNetwork attribute)</a>
+      <li><a href="manual.html#GenMR.utils.nearest_cell">nearest_cell() (in module GenMR.utils)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.environment.EnvObj_roadNetwork.net">net (GenMR.environment.EnvObj_roadNetwork attribute)</a>
+</li>
       <li><a href="manual.html#GenMR.environment.EnvObj_roadNetwork.nodeID">nodeID (GenMR.environment.EnvObj_roadNetwork attribute)</a>
 </li>
       <li><a href="manual.html#GenMR.utils.norm_z">norm_z (class in GenMR.utils)</a>
@@ -1020,6 +1095,10 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.p">p (GenMR.environment.EnvLayer_atmo attribute)</a>
+</li>
+      <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.p0">p0 (GenMR.environment.EnvLayer_atmo attribute)</a>
+</li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.par">par (GenMR.environment.EnvLayer_atmo attribute)</a>
 
       <ul>
@@ -1042,10 +1121,10 @@
 </li>
       <li><a href="manual.html#GenMR.environment.plot_EnvLayer_attr">plot_EnvLayer_attr() (in module GenMR.environment)</a>
 </li>
-      <li><a href="manual.html#GenMR.environment.plot_EnvLayers">plot_EnvLayers() (in module GenMR.environment)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.environment.plot_EnvLayers">plot_EnvLayers() (in module GenMR.environment)</a>
+</li>
       <li><a href="manual.html#GenMR.perils.plot_hazFootprints">plot_hazFootprints() (in module GenMR.perils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.plot_src">plot_src() (in module GenMR.perils)</a>
@@ -1132,7 +1211,13 @@
       </ul></li>
       <li><a href="manual.html#GenMR.perils.safe_normalise">safe_normalise() (in module GenMR.perils)</a>
 </li>
+      <li><a href="manual.html#GenMR.utils.sample_exponential">sample_exponential() (in module GenMR.utils)</a>
+</li>
       <li><a href="manual.html#GenMR.utils.sample_points_in_polygon">sample_points_in_polygon() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.sample_powerlaw_bounded">sample_powerlaw_bounded() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.sample_stretched">sample_stretched() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel">sample_T_advectivemodel() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
@@ -1140,13 +1225,15 @@
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process">sample_T_AR1process() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
-      <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process_DEPRECATED">sample_T_AR1process_DEPRECATED() (GenMR.perils.HazardFootprintGenerator static method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process_DEPRECATED">sample_T_AR1process_DEPRECATED() (GenMR.perils.HazardFootprintGenerator static method)</a>
+</li>
       <li><a href="manual.html#GenMR.utils.save_class2pickle">save_class2pickle() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.utils.save_dict2json">save_dict2json() (in module GenMR.utils)</a>
+</li>
+      <li><a href="manual.html#GenMR.utils.seasonal_harmonic">seasonal_harmonic() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.EventSetGenerator.sizeDistr">sizeDistr (GenMR.perils.EventSetGenerator attribute)</a>
 </li>

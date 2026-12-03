@@ -87,6 +87,8 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.p"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_T0_EBCM"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T0_EBCM()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_T_z"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_T_z()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_p_hydrostatic"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_p_hydrostatic()</span></code></a></li>
@@ -309,6 +311,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_Lbd_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_Lbd_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_powerlaw()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_PET"><code class="docutils literal notranslate"><span class="pre">calc_PET()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_PET_old"><code class="docutils literal notranslate"><span class="pre">calc_PET_old()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_SU_seed"><code class="docutils literal notranslate"><span class="pre">calc_SU_seed()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_Sf"><code class="docutils literal notranslate"><span class="pre">calc_Sf()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.calc_e0"><code class="docutils literal notranslate"><span class="pre">calc_e0()</span></code></a></li>
@@ -319,6 +322,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.gen_precipitation"><code class="docutils literal notranslate"><span class="pre">gen_precipitation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_Dr"><code class="docutils literal notranslate"><span class="pre">get_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_HR"><code class="docutils literal notranslate"><span class="pre">get_HR()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_atmo_regime"><code class="docutils literal notranslate"><span class="pre">get_atmo_regime()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_damaged_and_tripped"><code class="docutils literal notranslate"><span class="pre">get_damaged_and_tripped()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_peril_evID"><code class="docutils literal notranslate"><span class="pre">get_peril_evID()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.get_reachable_targets"><code class="docutils literal notranslate"><span class="pre">get_reachable_targets()</span></code></a></li>
@@ -337,14 +341,34 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../manual.html#module-GenMR.utils">GenMR.utils module</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#genmr-utility-functions">GenMR Utility Functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_exponential"><code class="docutils literal notranslate"><span class="pre">LL_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">LL_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_stretched"><code class="docutils literal notranslate"><span class="pre">LL_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.LL_truncated_powerlaw"><code class="docutils literal notranslate"><span class="pre">LL_truncated_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_alpha"><code class="docutils literal notranslate"><span class="pre">MLE_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_lambda"><code class="docutils literal notranslate"><span class="pre">MLE_lambda()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_lambda_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_lambda_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.MLE_stretched"><code class="docutils literal notranslate"><span class="pre">MLE_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_EP"><code class="docutils literal notranslate"><span class="pre">calc_EP()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_empirical"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_empirical()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_powerlaw_expoTruncation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Sdistr_stretched"><code class="docutils literal notranslate"><span class="pre">calc_Sdistr_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_Smin_KStest"><code class="docutils literal notranslate"><span class="pre">calc_Smin_KStest()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.calc_riskmetrics_fromELT"><code class="docutils literal notranslate"><span class="pre">calc_riskmetrics_fromELT()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.ccdf_exponential"><code class="docutils literal notranslate"><span class="pre">ccdf_exponential()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.ccdf_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">ccdf_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.ccdf_stretched"><code class="docutils literal notranslate"><span class="pre">ccdf_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.cmap_peril"><code class="docutils literal notranslate"><span class="pre">cmap_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.col_peril"><code class="docutils literal notranslate"><span class="pre">col_peril()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.col_state_h"><code class="docutils literal notranslate"><span class="pre">col_state_h()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.def_distance_kernel"><code class="docutils literal notranslate"><span class="pre">def_distance_kernel()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.fetch_A0"><code class="docutils literal notranslate"><span class="pre">fetch_A0()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.fit_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.fit_powerlaw_expoTruncation"><code class="docutils literal notranslate"><span class="pre">fit_powerlaw_expoTruncation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.gen_convmap4fp"><code class="docutils literal notranslate"><span class="pre">gen_convmap4fp()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.gen_convmap4pts"><code class="docutils literal notranslate"><span class="pre">gen_convmap4pts()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.get_S_ceil"><code class="docutils literal notranslate"><span class="pre">get_S_ceil()</span></code></a></li>
@@ -361,13 +385,18 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.load_json2dict"><code class="docutils literal notranslate"><span class="pre">load_json2dict()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.load_pickle2class"><code class="docutils literal notranslate"><span class="pre">load_pickle2class()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.marker_peril"><code class="docutils literal notranslate"><span class="pre">marker_peril()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.nearest_cell"><code class="docutils literal notranslate"><span class="pre">nearest_cell()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.norm_z"><code class="docutils literal notranslate"><span class="pre">norm_z</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.partitioning"><code class="docutils literal notranslate"><span class="pre">partitioning()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.pooling"><code class="docutils literal notranslate"><span class="pre">pooling()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.rasterize_pts2grid"><code class="docutils literal notranslate"><span class="pre">rasterize_pts2grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_exponential"><code class="docutils literal notranslate"><span class="pre">sample_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.xy_to_rc"><code class="docutils literal notranslate"><span class="pre">xy_to_rc()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.zero_boundary_2d"><code class="docutils literal notranslate"><span class="pre">zero_boundary_2d()</span></code></a></li>
 </ul>
@@ -512,8 +541,8 @@
 <h1>Tutorial 2: Implementing perils in the GenMR digital template<a class="headerlink" href="#tutorial-2-implementing-perils-in-the-genmr-digital-template" title="Link to this heading"></a></h1>
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
-<strong>Version:</strong> 1.2.1<br />
-<strong>Last Updated:</strong> 2026-09-28<br />
+<strong>Version:</strong> 1.2.3<br />
+<strong>Last Updated:</strong> 2026-12-03<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>Once a virtual environment has been generated (see previous tutorial), stochastic events are modelled to populate it. Table 1 lists the perils included in version 1.1.2.</p>
 <br>
@@ -1647,7 +1676,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo1</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1655,7 +1684,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo2</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1663,7 +1692,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo3</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1671,7 +1700,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo4</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1679,7 +1708,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo5</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1687,7 +1716,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo6</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1695,7 +1724,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo7</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1703,7 +1732,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo8</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1711,7 +1740,7 @@
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo9</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1890,15 +1919,18 @@
 <p><strong>Note:</strong> The correlation between <code class="docutils literal notranslate"><span class="pre">Dr</span></code>, <code class="docutils literal notranslate"><span class="pre">HW</span></code>, <code class="docutils literal notranslate"><span class="pre">PI</span></code>, and the anticorrelation with <code class="docutils literal notranslate"><span class="pre">RS</span></code>, will be examined in Tutorial 3.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## optional cell / better constrained in Tutorial 3 ##</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## optional cell ##</span>
 
-<span class="n">rates_Dr</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_lbd_Dr</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">],</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">)</span>
+<span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e5</span><span class="p">)</span>     <span class="c1"># ad-hoc for test, just high enough to get non-zero drought rates</span>
+<span class="n">DTadv_stoch</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_advectivemodel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">Nsim</span><span class="p">),</span> 
+                                                                            <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">])</span>
+<span class="n">rates_Dr</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_lbd_Dr</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">],</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">DTadv_stoch</span><span class="p">)</span>
 <span class="n">evtable</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">evtable</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;Dr&#39;</span><span class="p">,</span> <span class="s1">&#39;lbd&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rates_Dr</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|██████████| 1000000/1000000 [05:52&lt;00:00, 2835.94it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|████████████| 100000/100000 [00:56&lt;00:00, 1775.88it/s]
 </pre></div>
 </div>
 </div>
@@ -2071,7 +2103,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/51878c009d5c25aa331d8fd8aa022142430fbb5096c2bc1b6649b48b0e53116f.png" src="../_images/51878c009d5c25aa331d8fd8aa022142430fbb5096c2bc1b6649b48b0e53116f.png" />
+<img alt="../_images/f88dfb9d265e19442e29e6b1e6d68963dfd2514667369fb035c4915c61686410.png" src="../_images/f88dfb9d265e19442e29e6b1e6d68963dfd2514667369fb035c4915c61686410.png" />
 </div>
 </div>
 <p><strong>Note:</strong> Observe the <code class="docutils literal notranslate"><span class="pre">TC</span></code> footprint boundary effect (cyclonic eye), which is due to the track artificially starting at <code class="docutils literal notranslate"><span class="pre">grid.xmin</span></code>.</p>
@@ -2203,7 +2235,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>soil</td>
       <td>Dr1</td>
       <td>3.000000</td>
-      <td>NaN</td>
+      <td>8.630000e-03</td>
     </tr>
     <tr>
       <th>11</th>
@@ -2211,7 +2243,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>soil</td>
       <td>Dr2</td>
       <td>6.000000</td>
-      <td>NaN</td>
+      <td>5.000000e-05</td>
     </tr>
     <tr>
       <th>12</th>
@@ -2219,7 +2251,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>soil</td>
       <td>Dr3</td>
       <td>9.000000</td>
-      <td>NaN</td>
+      <td>0.000000e+00</td>
     </tr>
     <tr>
       <th>13</th>
@@ -2674,7 +2706,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo1</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2682,7 +2714,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo2</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2690,7 +2722,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo3</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2698,7 +2730,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo4</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2706,7 +2738,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo5</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2714,7 +2746,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo6</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2722,7 +2754,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo7</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2730,7 +2762,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo8</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -2738,7 +2770,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo9</td>
-      <td>13.811900</td>
+      <td>13.812000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -4206,131 +4238,80 @@ TVaR_q [$ B.]: 182.4887275479712
 <h3>B. Stochastic event set<a class="headerlink" href="#b-stochastic-event-set" title="Link to this heading"></a></h3>
 <section id="b-1-drought-case">
 <h4>B.1. Drought case<a class="headerlink" href="#b-1-drought-case" title="Link to this heading"></a></h4>
-<p>The next code cell illustrates how droughts emerge from the coupling between the atmospheric and soil layers. Four scenarios are considered: an anticyclonic regime with extreme temperatures (also characteristic of heatwaves) and a cyclonic regime (addressed in Tutorial 3 in the context of rainstorms), each evaluated under two soil water storage conditions: normal and stressed.</p>
+<p>The next code cell illustrates how droughts emerge from the coupling between the atmospheric and soil layers. Three representative years are drawn from the stochastic sample of the advective temperature anomaly, <code class="docutils literal notranslate"><span class="pre">DTadv_stoch</span></code>. In Tutorial 3, <code class="docutils literal notranslate"><span class="pre">DTadv_stoch</span></code> will instead be provided by the heatwave model.</p>
+<p>For each year, the atmospheric regime is defined month by month from the sign of the anomaly and the season. In summer, a warm spell corresponds to an anticyclone (subsidence, no rain) and a cold spell to a cyclone (ascent, rain). In winter the relation is reversed. In spring and autumn, no link to the temperature anomaly is assumed and an intermediate vertical velocity is used, which avoids extreme rainfall. The regime controls both precipitation, through the vertical velocity <code class="docutils literal notranslate"><span class="pre">w</span></code>, and potential evapotranspiration, through cloud cover. These drive a monthly soil water balance starting from an initial soil water level <code class="docutils literal notranslate"><span class="pre">hw0</span></code> (a fraction of field capacity), which can be lowered to represent stress carried over from the previous year. A drought is identified when soil water drops below the threshold <code class="docutils literal notranslate"><span class="pre">hw_th</span></code>.</p>
+<p>Cyclonic regimes are further addressed in Tutorial 3 in the context of rainstorms.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">DTadv_anti</span> <span class="o">=</span> <span class="mf">10.</span>      <span class="c1"># anticyclone case (possible drought, heatwave)</span>
-<span class="n">DTadv_cycl</span> <span class="o">=</span> <span class="o">-</span><span class="mf">5.</span>      <span class="c1"># cyclone case (precipitation, possible rainstorm)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e5</span><span class="p">)</span>
+<span class="n">DTadv_stoch</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_advectivemodel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">Nsim</span><span class="p">),</span> 
+                                                                            <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">])</span>
 
-<span class="n">moni</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span>
-<span class="n">T0_mo</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_T0_EBCM</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">],</span> <span class="n">moni</span><span class="p">)</span>   <span class="c1"># mean monthly temperature</span>
-<span class="n">T_mo_anti</span> <span class="o">=</span> <span class="n">T0_mo</span> <span class="o">+</span> <span class="n">DTadv_anti</span>       <span class="c1"># at z = 0: extreme advection (i.e. HW potential during summer)</span>
-<span class="n">T_mo_cycl</span> <span class="o">=</span> <span class="n">T0_mo</span> <span class="o">+</span> <span class="n">DTadv_cycl</span>       <span class="c1"># at z = 0: cold front (i.e., precipitation)</span>
+<span class="c1">## three representative years drawn from the stochastic sample ##</span>
+<span class="n">DTadv_runs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">DTadv_stoch</span><span class="p">,</span> <span class="p">[</span><span class="mf">.01</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mf">.99</span><span class="p">])</span>
+<span class="n">run_labels</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;cold year (1%)&#39;</span><span class="p">,</span> <span class="s1">&#39;median year&#39;</span><span class="p">,</span> <span class="s1">&#39;hot year (99%)&#39;</span><span class="p">]</span>
+<span class="n">run_colors</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="s1">&#39;red&#39;</span><span class="p">]</span>
 
-<span class="c1">## evapotranspiration from soils ##</span>
-<span class="n">ET0_anti</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">T_mo_anti</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">],</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
-<span class="n">ET0_cycl</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">T_mo_cycl</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">],</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="c1"># initial soil moisture at start of year, expressed as a percentage of maximum water content:</span>
+<span class="n">Dr_precond_pct</span> <span class="o">=</span> <span class="mf">.5</span>
+<span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]</span>   <span class="c1"># overwritten for test</span>
 
-<span class="c1">## precipitation ##</span>
-<span class="n">w_anti</span> <span class="o">=</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>      <span class="c1"># large-scale vertical velocity (m/s), w &lt; 0: subside (anticyclone)</span>
-<span class="n">w_cycl</span> <span class="o">=</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>      <span class="c1"># w &gt; 0: ascent (cyclone), high amplitude in strong convection</span>
 
-<span class="n">z_tropopause</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_z_tropopause</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">])</span>
+
+<span class="c1"># as in the function calc_lbd_Dr()</span>
+<span class="n">lat</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]</span>
+<span class="n">moni</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">T0_mo</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_T0_EBCM</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">moni</span><span class="p">)</span>
+<span class="n">ndays_inMonth</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_ndays_inMonth</span><span class="p">()</span>
+
+<span class="n">z_tropopause</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_z_tropopause</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span>
 <span class="n">par_rain</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;p0&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;p0_kPa&#39;</span><span class="p">],</span> <span class="s1">&#39;lapse_rate&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lapse_rate_degC/km&#39;</span><span class="p">],</span> \
             <span class="s1">&#39;eta_rain&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;eta_rain&#39;</span><span class="p">],</span> <span class="s1">&#39;zmax_km&#39;</span><span class="p">:</span> <span class="n">z_tropopause</span><span class="p">}</span>
-<span class="n">I_rain_anti</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">T_mo_anti</span><span class="p">,</span> <span class="n">w_anti</span><span class="p">,</span> <span class="n">par_rain</span><span class="p">)</span>
-<span class="n">I_rain_cycl</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">T_mo_cycl</span><span class="p">,</span> <span class="n">w_cycl</span><span class="p">,</span> <span class="n">par_rain</span><span class="p">)</span>
 
-<span class="c1">## soil water storage ##</span>
-<span class="n">hw_max</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_max_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>            <span class="c1"># (mm)</span>
-<span class="n">hw0_normal</span> <span class="o">=</span> <span class="mf">.7</span> <span class="o">*</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>     <span class="c1"># well-watered soil</span>
-<span class="n">hw0_stress</span> <span class="o">=</span> <span class="mf">.3</span> <span class="o">*</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>     <span class="c1"># drought-prone initial state</span>
+<span class="n">hw_max</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_max_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>                                  <span class="c1"># (mm)</span>
+<span class="n">hw0</span> <span class="o">=</span> <span class="n">Dr_precond_pct</span> <span class="o">*</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>                     <span class="c1"># initial soil moisture condition</span>
+<span class="n">hw_th</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">]</span>           <span class="c1"># drought effective threshold (mm)</span>
 
-<span class="n">hw_mo_anti_normal</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">I_rain_anti</span><span class="p">,</span> <span class="n">ET0_anti</span><span class="p">,</span> <span class="n">hw0_normal</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
-<span class="n">hw_mo_cycl_normal</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">I_rain_cycl</span><span class="p">,</span> <span class="n">ET0_cycl</span><span class="p">,</span> <span class="n">hw0_normal</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
-<span class="n">hw_mo_anti_stress</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">I_rain_anti</span><span class="p">,</span> <span class="n">ET0_anti</span><span class="p">,</span> <span class="n">hw0_stress</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
-<span class="n">hw_mo_cycl_stress</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">I_rain_cycl</span><span class="p">,</span> <span class="n">ET0_cycl</span><span class="p">,</span> <span class="n">hw0_stress</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;18&#39;</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="n">sharex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span> <span class="o">=</span> <span class="s1">&#39;row&#39;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">dT</span><span class="p">,</span> <span class="n">lab</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">DTadv_runs</span><span class="p">,</span> <span class="n">run_labels</span><span class="p">,</span> <span class="n">run_colors</span><span class="p">)):</span>
+    <span class="n">T_mo</span> <span class="o">=</span> <span class="n">T0_mo</span> <span class="o">+</span> <span class="n">dT</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_atmo_regime</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">dT</span><span class="p">]),</span> <span class="n">lat</span><span class="p">,</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">])</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">w</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">cloudy</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">ET0</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">T_mo</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">cloudy</span><span class="p">)</span>
+    <span class="n">I_rain</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">T_mo</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">par_rain</span><span class="p">)</span> <span class="o">*</span> <span class="n">ndays_inMonth</span>   <span class="c1"># (mm/month)</span>
+    <span class="n">hw_mo</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">I_rain</span> <span class="o">/</span> <span class="n">ndays_inMonth</span><span class="p">,</span> <span class="n">ET0</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
+    <span class="n">Dr_ti</span><span class="p">,</span> <span class="n">Dr_S</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw_mo</span><span class="p">,</span> <span class="n">hw_th</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s1"> (DTadv = </span><span class="si">{</span><span class="n">dT</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> °C): drought durations = </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">Dr_S</span><span class="p">)</span><span class="si">}</span><span class="s1"> months&#39;</span><span class="p">)</span>
 
-<span class="c1">## drought emergence ##</span>
-<span class="n">Dr_ti_normal</span><span class="p">,</span> <span class="n">Dr_S_normal</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw_mo_anti_normal</span><span class="p">,</span> \
-                                                <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">])</span>
-<span class="n">Dr_ti_stress</span><span class="p">,</span> <span class="n">Dr_S_stress</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw_mo_anti_stress</span><span class="p">,</span> \
-                                                <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;In anticyclone regime, drought duration = </span><span class="si">{</span><span class="n">Dr_S_normal</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> months in normal soil water conditions&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;In anticyclone regime, drought duration = </span><span class="si">{</span><span class="n">Dr_S_stress</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1"> months in stressed soil water conditions&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">T0_mo</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">T_mo</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">col</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">ET0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">col</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">I_rain</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">col</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.6</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">hw_mo</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">col</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw_th</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">Dr_ti</span><span class="p">:</span>
+        <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">moni</span><span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">moni</span><span class="p">[</span><span class="n">end</span><span class="p">]</span> <span class="o">+</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="se">\n</span><span class="s1">$</span><span class="se">\\</span><span class="s1">Delta T_</span><span class="se">{{</span><span class="s1">adv</span><span class="se">}}</span><span class="s1">$ = </span><span class="si">{</span><span class="n">dT</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> °C&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
 
-<span class="n">ndays_inMonth</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_ndays_inMonth</span><span class="p">()</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;16&#39;</span>
-<span class="n">eps</span> <span class="o">=</span> <span class="mi">100</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">10</span><span class="p">))</span>
-
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">T0_mo</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;Average $T$&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">T_mo_anti</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;Heat wave&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">T_mo_cycl</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;Cold front&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$T$ (°C)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Average temperature&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">ET0_anti</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">ET0_cycl</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;ET$_0$ (mm/month)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Potential evapotranspiration&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">I_rain_anti</span> <span class="o">*</span> <span class="n">ndays_inMonth</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">I_rain_cycl</span> <span class="o">*</span> <span class="n">ndays_inMonth</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$I_</span><span class="si">{rain}</span><span class="s1">$ (mm/month)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Precipitation&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">hw_mo_cycl_normal</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;normal&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">hw_mo_cycl_stress</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;stressed&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0_normal</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0_stress</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Soil water level (cyclone)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="o">-</span><span class="n">eps</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_max_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span><span class="o">+</span><span class="n">eps</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">hw_mo_anti_normal</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;normal&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0_normal</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> \
-                <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;drought threshold&#39;</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">Dr_ti_normal</span><span class="p">:</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">moni</span><span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">moni</span><span class="p">[</span><span class="n">end</span><span class="p">]</span> <span class="o">+</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Soil water level (anticyclone)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="o">-</span><span class="n">eps</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_max_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span><span class="o">+</span><span class="n">eps</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">hw_mo_anti_stress</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;stressed&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0_stress</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> \
-                <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;drought threshold&#39;</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">Dr_ti_stress</span><span class="p">:</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">moni</span><span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">moni</span><span class="p">[</span><span class="n">end</span><span class="p">]</span> <span class="o">+</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Soil water level (anticyclone)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="o">-</span><span class="n">eps</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_max_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span><span class="o">+</span><span class="n">eps</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">yl</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s1">&#39;$T$ (°C)&#39;</span><span class="p">,</span> <span class="s1">&#39;ET$_0$ (mm/month)&#39;</span><span class="p">,</span> <span class="s1">&#39;$I_</span><span class="si">{rain}</span><span class="s1">$ (mm/month)&#39;</span><span class="p">,</span> <span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">yl</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">flat</span><span class="p">:</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>In anticyclone regime, drought duration = 4 months in normal soil water conditions
-In anticyclone regime, drought duration = 7 months in stressed soil water conditions
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cold year (1%) (DTadv = -4.3 °C): drought durations = [] months
+median year (DTadv = 1.5 °C): drought durations = [] months
+hot year (99%) (DTadv = 8.3 °C): drought durations = [4] months
 </pre></div>
 </div>
-<img alt="../_images/5c1d077a32e2fbc423a1cbc15b988dd9ef358664b1c6a8b10a0bc0a71c1b346b.png" src="../_images/5c1d077a32e2fbc423a1cbc15b988dd9ef358664b1c6a8b10a0bc0a71c1b346b.png" />
+<img alt="../_images/d11a6dc5d2932717e48b89fd43e5840a225606be2da17b9e9d6fb45bc4f82d81.png" src="../_images/d11a6dc5d2932717e48b89fd43e5840a225606be2da17b9e9d6fb45bc4f82d81.png" />
 </div>
 </div>
 </section>
