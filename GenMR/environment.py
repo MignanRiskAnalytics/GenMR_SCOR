@@ -866,6 +866,7 @@ class EnvLayer_atmo:
             a0, a1, a2, a3, a4, a5 = 8.499, 7.823, 26.73, -1.58, .098, -.126
             #doy = (mon-.5) / 12 * 365.
             z_tropopause = a0 + a1 / (1 + np.exp(-(lat - a2)/a3))**a4 #+ a5 * np.cos(2*np.pi * (doy))
+        z_tropopause = np.round(z_tropopause, decimals = 3)
         return z_tropopause   # km
 
     
