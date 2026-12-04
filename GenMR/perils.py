@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-03
+:Date: 2026-12-04
 :License: AGPL-3
 """
 
@@ -1314,7 +1314,7 @@ def get_atmo_regime(DTadv_stoch, lat_deg, vz_subs_asc):
     return w, regime < 0
 
 
-def calc_lbd_Dr(par, atmo_par, soil_par, DTadv_stoch):
+def calc_lbd_Dr(par, atmo_par, soil_par, DT0_stoch, DTadv_stoch):
     '''
     Estimate drought event rates via Monte Carlo simulation.
 
@@ -1334,6 +1334,9 @@ def calc_lbd_Dr(par, atmo_par, soil_par, DTadv_stoch):
     soil_par : dict
         Soil parameters from the soil environmental layer.
 
+    DT0_stoch : ndarray
+        Yearly temperature variability.
+
     DTadv_stoch : ndarray
         Advective temperature anomaly.
 
@@ -1347,12 +1350,10 @@ def calc_lbd_Dr(par, atmo_par, soil_par, DTadv_stoch):
     DTadv_mo = DTadv_stoch if DTadv_stoch.ndim == 2 else DTadv_stoch[np.newaxis, :]
     moni = np.arange(12)+1
     T0_mo, _, _ = GenMR_env.EnvLayer_atmo.calc_T0_EBCM(par['lat_deg'], moni)   # mean monthly temperature
-    DT0_stoch = np.random.normal(0, par['sigmaT_yearly'], Nsim)
     T0_mo_stoch = T0_mo[:, np.newaxis] + DT0_stoch[np.newaxis, :] + DTadv_mo
 
     # atmospheric regime per month: anticyclone vs cyclone
     w, cloudy = get_atmo_regime(DTadv_stoch, par['lat_deg'], atmo_par['vz_subs_asc'])
-
 
     z_tropopause = GenMR_env.EnvLayer_atmo.calc_z_tropopause(par['lat_deg'])
     par_rain = {'p0': atmo_par['p0_kPa'], 'lapse_rate': atmo_par['lapse_rate_degC/km'], \
@@ -1946,36 +1947,6 @@ class HazardFootprintGenerator:
         components = {'pdf0': pdf0, 'pdf_c': pdf_c, 'pdf_w': pdf_w, 'sigma_hat': sigma_hat}
         return pdf, sigma_pdf, components
 
-    @staticmethod
-    def sample_T_advectivemodel_OLD(mu0_stoch, lat, seed = None):
-        '''
-        Sample stochastic temperatures from the 3-Gaussian advective PDF.
-
-        Parameters
-        ----------
-        mu0_stoch : ndarray
-            Array of mean surface temperatures (°C) at the location(s). Each entry is
-            treated independently to generate a stochastic temperature sample.
-        lat : float
-            Latitude (°) of the region.
-        seed : int, optional
-            Random seed for reproducibility.
-
-        Returns
-        -------
-        T_stoch : ndarray
-            Array of length Nsim containing stochastic temperature realizations (°C).
-        '''
-        if seed is not None:
-            np.random.seed(seed)
-        Nsim = len(mu0_stoch)
-        Ti = np.linspace(-30, 50, 801)
-        T_stoch = np.empty(Nsim)
-        for i, T0_sampled in enumerate(mu0_stoch):
-            pdf, _, _ = HazardFootprintGenerator.pdf_T_advectivemodel(Ti, T0_sampled, lat)
-            pdf = pdf / pdf.sum()
-            T_stoch[i] = np.random.choice(Ti, p = pdf)
-        return T_stoch
 
     @staticmethod
     def sample_T_advectivemodel(mu0_stoch, lat, seed = None):
@@ -2081,53 +2052,6 @@ class HazardFootprintGenerator:
             T[t] = mu[t] + phi * (T[t-1] - mu[t-1]) + eps[t]
 
         return T
-
-
-    @staticmethod
-    def sample_T_AR1process_DEPRECATED(mu, N, phi, sigma, seed = None):
-        '''
-        Generate a stationary AR(1) time series around a fixed mean.
-
-        This function simulates an autoregressive process of order 1 (AR(1))
-        with Gaussian innovations and mean reversion toward a constant mean μ.
-
-        The process follows:
-
-        .. math::
-
-            T_t = \\mu + \\phi (T_{t-1} - \\mu) + \\epsilon_t,
-
-        where \\epsilon_t \\sim \\mathcal{N}(0, \\sigma^2).
-
-        Parameters
-        ----------
-        mu : float
-            Equilibrium mean (long-term average state of the process).
-        N : int
-            Length of the time series to generate.
-        phi : float
-            AR(1) persistence parameter.
-        sigma : float
-            Standard deviation of the Gaussian innovation term.
-        seed : int, optional
-            Random seed for reproducibility.
-
-        Returns
-        -------
-        T : ndarray of shape (N,)
-            Simulated AR(1) time series.
-        '''
-        rng = np.random.default_rng(seed)
-
-        eps = rng.normal(0, sigma, N)
-        T = np.empty(N)
-
-        T[0] = mu              # start at equilibrium mean
-        for t in range(1, N):
-            T[t] = mu + phi * (T[t-1] - mu) + eps[t]
-
-        return T
-
 
 
     @staticmethod
@@ -2304,32 +2228,27 @@ class HazardFootprintGenerator:
         mon_i = src.par['HW']['month'] - 1
         T0 = np.max(atmoLayer.T[mon_i])
 
-        T0_sim = np.random.normal(T0, src.par['HW']['sigmaT_yearly'], Nsim)
-        Tadv_sim = HazardFootprintGenerator.sample_T_advectivemodel(T0_sim, src.par['HW']['lat_deg'])
-        DTadv_sim = Tadv_sim - T0
+        DT0_sim = np.random.normal(0, src.par['HW']['sigmaT_yearly'], Nsim)
+        DTadv_sim = HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(Nsim), src.par['HW']['lat_deg'])
+        Tadv_sim = T0 + DT0_sim + DTadv_sim
 
-        nx, ny = atmoLayer.T[mon_i,:,:].shape
-#        catalog_hazFootprints_HW = {}
+#        nx, ny = atmoLayer.T[mon_i,:,:].shape
         k = 1
         for sim in range(Nsim):
             if sim % 1000 == 0:
                 print(f'{sim}/{Nsim}', end = '\r', flush = True)
             if Tadv_sim[sim] > Tmin_compute:
-                T_map_mean = atmoLayer.T[mon_i,:,:] + DTadv_sim[sim]
+                T_map_mean = atmoLayer.T[mon_i,:,:] + DT0_sim[sim] + DTadv_sim[sim]
 
                 T_daily_stoch = HazardFootprintGenerator.sample_T_AR1process(Tadv_sim[sim], Ndays, src.par['HW']['T_AR1'][0], src.par['HW']['T_AR1'][1])
                 dT_daily_stoch = T_daily_stoch - Tadv_sim[sim]
 
-#                T_map_daily_stoch = np.empty((Ndays, nx, ny))
-#                for t in range(Ndays):
-#                    T_map_daily_stoch[t] = T_map_mean + dT_daily_stoch[t]
                 T_map_daily_stoch = T_map_mean[None, :, :] + dT_daily_stoch[:, None, None]
 
                 HW_ti_stoch, _ = HazardFootprintGenerator.get_HW_atloc(T_daily_stoch, T_th_HW, Dt_HW)
                 HW_fp_stoch, HW_S_stoch = HazardFootprintGenerator.get_HW_footprint(T_map_daily_stoch, Tth = T_th_HW, Dt = Dt_HW)
                 if HW_S_stoch >= Dt_HW:
                     evID = 'HW' + str(k)
-#                    catalog_hazFootprints_HW[evID] = HW_fp_stoch
                     np.save(f'{path_HW_stochset_data}/HW_fp_event_{evID}_{HW_S_stoch}.npy', HW_fp_stoch)
                     k += 1
                     if plot_HWprocess:
