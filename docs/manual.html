@@ -286,9 +286,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process_DEPRECATED"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process_DEPRECATED()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel_OLD"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel_OLD()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.RiskFootprintGenerator"><code class="docutils literal notranslate"><span class="pre">RiskFootprintGenerator</span></code></a></li>
@@ -2877,7 +2875,7 @@ as well as intensity and loss footprint calculations.</p>
 <dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-12-03</p>
+<dd class="field-odd"><p>2026-12-04</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -3741,61 +3739,10 @@ constant value, or an array giving a different mean at each timestep
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.sample_T_AR1process_DEPRECATED">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_T_AR1process_DEPRECATED</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process_DEPRECATED" title="Link to this definition"></a></dt>
-<dd><p>Generate a stationary AR(1) time series around a fixed mean.</p>
-<p>This function simulates an autoregressive process of order 1 (AR(1))
-with Gaussian innovations and mean reversion toward a constant mean μ.</p>
-<p>The process follows:</p>
-<div class="math notranslate nohighlight">
-\[T_t = \mu + \phi (T_{t-1} - \mu) + \epsilon_t,\]</div>
-<p>where epsilon_t sim mathcal{N}(0, sigma^2).</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mu</strong> (<em>float</em>) – Equilibrium mean (long-term average state of the process).</p></li>
-<li><p><strong>N</strong> (<em>int</em>) – Length of the time series to generate.</p></li>
-<li><p><strong>phi</strong> (<em>float</em>) – AR(1) persistence parameter.</p></li>
-<li><p><strong>sigma</strong> (<em>float</em>) – Standard deviation of the Gaussian innovation term.</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Random seed for reproducibility.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>T</strong> – Simulated AR(1) time series.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray of shape (N,)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel">
 <em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_T_advectivemodel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu0_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel" title="Link to this definition"></a></dt>
 <dd><p>Sample stochastic temperatures from the 3-Gaussian advective PDF according to Tamarin-Brodsky et al. (2022).
 see pdf_T_advectivemodel() for details.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mu0_stoch</strong> (<em>ndarray</em>) – Array of mean surface temperatures (°C) at the location(s). Each entry is
-treated independently to generate a stochastic temperature sample.</p></li>
-<li><p><strong>lat</strong> (<em>float</em>) – Latitude (°) of the region.</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Random seed for reproducibility.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>T_stoch</strong> – Array of length Nsim containing stochastic temperature realizations (°C).</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel_OLD">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_T_advectivemodel_OLD</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu0_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel_OLD" title="Link to this definition"></a></dt>
-<dd><p>Sample stochastic temperatures from the 3-Gaussian advective PDF.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -4319,7 +4266,7 @@ according to the August–Roche–Magnus formula.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.perils.calc_lbd_Dr">
-<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_lbd_Dr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atmo_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soil_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DTadv_stoch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_lbd_Dr" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_lbd_Dr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atmo_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soil_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DT0_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DTadv_stoch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_lbd_Dr" title="Link to this definition"></a></dt>
 <dd><p>Estimate drought event rates via Monte Carlo simulation.</p>
 <p>This function performs simulations of monthly soil water balance driven by
 stochastic temperature variability and atmospheric circulation regimes.
@@ -4331,6 +4278,7 @@ severity to an upper-tail discretization.</p>
 <li><p><strong>par</strong> (<em>dict</em>) – Drought source parameters.</p></li>
 <li><p><strong>atmo_par</strong> (<em>dict</em>) – Atmospheric parameters from the atmospheric environmental layer.</p></li>
 <li><p><strong>soil_par</strong> (<em>dict</em>) – Soil parameters from the soil environmental layer.</p></li>
+<li><p><strong>DT0_stoch</strong> (<em>ndarray</em>) – Yearly temperature variability.</p></li>
 <li><p><strong>DTadv_stoch</strong> (<em>ndarray</em>) – Advective temperature anomaly.</p></li>
 </ul>
 </dd>

@@ -286,9 +286,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process_DEPRECATED"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process_DEPRECATED()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel_OLD"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel_OLD()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.perils.RiskFootprintGenerator"><code class="docutils literal notranslate"><span class="pre">RiskFootprintGenerator</span></code></a></li>
@@ -542,7 +540,7 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-03<br />
+<strong>Last Updated:</strong> 2026-12-04<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>Once a virtual environment has been generated (see previous tutorial), stochastic events are modelled to populate it. Table 1 lists the perils included in version 1.1.2.</p>
 <br>
@@ -830,7 +828,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/db37f898fb9ae286a9f5093813a131f945fd0e0ec36291c178df6c7a8c7ec81e.png" src="../_images/db37f898fb9ae286a9f5093813a131f945fd0e0ec36291c178df6c7a8c7ec81e.png" />
+<img alt="../_images/29a57cb56831431b7437e6991cfec37f5159c5ec24c8eff2fb8249ba92e4db87.png" src="../_images/29a57cb56831431b7437e6991cfec37f5159c5ec24c8eff2fb8249ba92e4db87.png" />
 </div>
 </div>
 <p>Note that the configuration of the digital template environment may be changed through Tutorial 1.</p>
@@ -867,7 +865,7 @@
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">][</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">z_tropopause</span> <span class="o">-</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">][</span><span class="s1">&#39;dH_CS2tropopause_km&#39;</span><span class="p">]</span> <span class="c1"># size as cloud top height (km)</span>
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;soil&#39;</span><span class="p">,</span>
                  <span class="s1">&#39;hw_th&#39;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span>                     <span class="c1"># 10% of normal soil water content hw_fc_m</span>
-                 <span class="s1">&#39;Si_mo&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>              <span class="c1"># Fixed event sizes (months) - for sake of illustration</span>
+                 <span class="s1">&#39;Si_mo&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span>              <span class="c1"># Fixed event sizes (months) - for sake of illustration</span>
                  <span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">:</span> <span class="mf">.55</span><span class="p">,</span>            <span class="c1"># Temp. std. dev. - value from Olonscheck et al. (2021)</span>
                  <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]}</span>
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;atmosphere&#39;</span><span class="p">,</span>
@@ -1212,7 +1210,7 @@
       <td>Dr</td>
       <td>soil</td>
       <td>Dr2</td>
-      <td>6.000000</td>
+      <td>4.000000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1220,7 +1218,7 @@
       <td>Dr</td>
       <td>soil</td>
       <td>Dr3</td>
-      <td>9.000000</td>
+      <td>5.000000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1920,17 +1918,17 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## optional cell ##</span>
-
-<span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e5</span><span class="p">)</span>     <span class="c1"># ad-hoc for test, just high enough to get non-zero drought rates</span>
+<span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e5</span><span class="p">)</span>     <span class="c1"># just high enough to get non-zero drought rates</span>
+<span class="n">DT0_stoch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">],</span> <span class="n">Nsim</span><span class="p">)</span>       <span class="c1"># yearly variability, (Nsim,)</span>
 <span class="n">DTadv_stoch</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_advectivemodel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">12</span> <span class="o">*</span> <span class="n">Nsim</span><span class="p">),</span> 
                                                             <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">Nsim</span><span class="p">)</span>
-<span class="n">rates_Dr</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_lbd_Dr</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">],</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">DTadv_stoch</span><span class="p">)</span>
+<span class="n">rates_Dr</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_lbd_Dr</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">],</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">DT0_stoch</span><span class="p">,</span> <span class="n">DTadv_stoch</span><span class="p">)</span>
 <span class="n">evtable</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">evtable</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;Dr&#39;</span><span class="p">,</span> <span class="s1">&#39;lbd&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rates_Dr</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|████████████| 100000/100000 [01:05&lt;00:00, 1533.02it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|████████████| 100000/100000 [00:36&lt;00:00, 2706.73it/s]
 </pre></div>
 </div>
 </div>
@@ -2235,23 +2233,23 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>soil</td>
       <td>Dr1</td>
       <td>3.000000</td>
-      <td>8.630000e-03</td>
+      <td>3.117000e-01</td>
     </tr>
     <tr>
       <th>11</th>
       <td>Dr</td>
       <td>soil</td>
       <td>Dr2</td>
-      <td>6.000000</td>
-      <td>5.000000e-05</td>
+      <td>4.000000</td>
+      <td>2.290000e-02</td>
     </tr>
     <tr>
       <th>12</th>
       <td>Dr</td>
       <td>soil</td>
       <td>Dr3</td>
-      <td>9.000000</td>
-      <td>0.000000e+00</td>
+      <td>5.000000</td>
+      <td>4.300000e-04</td>
     </tr>
     <tr>
       <th>13</th>
@@ -4255,13 +4253,6 @@ TVaR_q [$ B.]: 182.4887275479712
 <span class="n">idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">order</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">q</span> <span class="o">*</span> <span class="p">(</span><span class="n">Nsim</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))]</span> <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">.01</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mf">.99</span><span class="p">)]</span>
 <span class="n">DTadv_runs</span> <span class="o">=</span> <span class="n">DTadv_stoch</span><span class="p">[:,</span> <span class="n">idx</span><span class="p">]</span>                              <span class="c1"># (12, 3): one monthly series per run</span>
 
-<span class="c1"># initial soil moisture at start of year, expressed as a percentage of maximum water content:</span>
-<span class="n">Dr_precond_pct</span> <span class="o">=</span> <span class="mf">.4</span>
-<span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]</span>   <span class="c1"># overwritten for test, decides rain intensity per season</span>
-                                                    <span class="c1"># [winter, spring/autumn, summer]</span>
-
-
-
 <span class="c1"># same steps as in the function calc_lbd_Dr()</span>
 <span class="n">lat</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]</span>
 <span class="n">moni</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
@@ -4273,20 +4264,20 @@ TVaR_q [$ B.]: 182.4887275479712
             <span class="s1">&#39;eta_rain&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;eta_rain&#39;</span><span class="p">],</span> <span class="s1">&#39;zmax_km&#39;</span><span class="p">:</span> <span class="n">z_tropopause</span><span class="p">}</span>
 
 <span class="n">hw_max</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_max_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>                                  <span class="c1"># (mm)</span>
-<span class="n">hw0</span> <span class="o">=</span> <span class="n">Dr_precond_pct</span> <span class="o">*</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>                     <span class="c1"># initial soil moisture condition</span>
+<span class="n">hw0</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw0_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>                                       <span class="c1"># initial soil moisture condition</span>
 <span class="n">hw_th</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_fc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">]</span>           <span class="c1"># drought effective threshold (mm)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;18&#39;</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="n">sharex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">sharey</span> <span class="o">=</span> <span class="s1">&#39;row&#39;</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">dT</span><span class="p">,</span> <span class="n">lab</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">DTadv_runs</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">run_labels</span><span class="p">,</span> <span class="n">run_colors</span><span class="p">)):</span>  <span class="c1"># dT: (12,) monthly anomalies</span>
-    <span class="n">T_mo</span> <span class="o">=</span> <span class="n">T0_mo</span> <span class="o">+</span> <span class="n">dT</span>
-    <span class="n">w</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_atmo_regime</span><span class="p">(</span><span class="n">dT</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">lat</span><span class="p">,</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">DTadv</span><span class="p">,</span> <span class="n">lab</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">DTadv_runs</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="n">run_labels</span><span class="p">,</span> <span class="n">run_colors</span><span class="p">)):</span>  <span class="c1"># dT: (12,) monthly anomalies</span>
+    <span class="n">T_mo</span> <span class="o">=</span> <span class="n">T0_mo</span> <span class="o">+</span> <span class="n">DTadv</span>
+    <span class="n">w</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_atmo_regime</span><span class="p">(</span><span class="n">DTadv</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">lat</span><span class="p">,</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">])</span>
     <span class="n">w</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">w</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">cloudy</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span>                                             <span class="c1"># one simulation modelled only</span>
     <span class="n">ET0</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">T_mo</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">cloudy</span><span class="p">)</span>
     <span class="n">I_rain</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">T_mo</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">par_rain</span><span class="p">)</span> <span class="o">*</span> <span class="n">ndays_inMonth</span>  <span class="c1"># (mm/month)</span>
     <span class="n">hw_mo</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">I_rain</span> <span class="o">/</span> <span class="n">ndays_inMonth</span><span class="p">,</span> <span class="n">ET0</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
     <span class="n">Dr_ti</span><span class="p">,</span> <span class="n">Dr_S</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw_mo</span><span class="p">,</span> <span class="n">hw_th</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s1"> (JJA DTadv = </span><span class="si">{</span><span class="n">dT</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> °C): drought durations = </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">Dr_S</span><span class="p">)</span><span class="si">}</span><span class="s1"> months&#39;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s1"> (JJA DTadv = </span><span class="si">{</span><span class="n">DTadv</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> °C): drought durations = </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">Dr_S</span><span class="p">)</span><span class="si">}</span><span class="s1"> months&#39;</span><span class="p">)</span>
     
     <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">T0_mo</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">moni</span><span class="p">,</span> <span class="n">T_mo</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">col</span><span class="p">)</span>
@@ -4297,7 +4288,7 @@ TVaR_q [$ B.]: 182.4887275479712
     <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw_th</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">Dr_ti</span><span class="p">:</span>
         <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">moni</span><span class="p">[</span><span class="n">start</span><span class="p">]</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">moni</span><span class="p">[</span><span class="n">end</span><span class="p">]</span> <span class="o">+</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.2</span><span class="p">)</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="se">\n</span><span class="s1">$</span><span class="se">\\</span><span class="s1">Delta T_</span><span class="se">{{</span><span class="s1">adv</span><span class="se">}}</span><span class="s1">$(JJA) = </span><span class="si">{</span><span class="n">dT</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> °C&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="se">\n</span><span class="s1">$</span><span class="se">\\</span><span class="s1">Delta T_</span><span class="se">{{</span><span class="s1">adv</span><span class="se">}}</span><span class="s1">$(JJA) = </span><span class="si">{</span><span class="n">DTadv</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> °C&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">yl</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s1">&#39;$T$ (°C)&#39;</span><span class="p">,</span> <span class="s1">&#39;ET$_0$ (mm/month)&#39;</span><span class="p">,</span> <span class="s1">&#39;$I_</span><span class="si">{rain}</span><span class="s1">$ (mm/month)&#39;</span><span class="p">,</span> <span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">]):</span>
@@ -4315,7 +4306,7 @@ median summer (JJA DTadv = 1.6 °C): drought durations = [] months
 hot summer (99%) (JJA DTadv = 5.6 °C): drought durations = [3] months
 </pre></div>
 </div>
-<img alt="../_images/f54612942b651151a587e54dcec52e313e141d0fbcbec1b53d574cc863bb972a.png" src="../_images/f54612942b651151a587e54dcec52e313e141d0fbcbec1b53d574cc863bb972a.png" />
+<img alt="../_images/184e9ac16d71f7150a00e9dcc5eb383a1304797b905996605d3e1de064d37601.png" src="../_images/184e9ac16d71f7150a00e9dcc5eb383a1304797b905996605d3e1de064d37601.png" />
 </div>
 </div>
 </section>
@@ -4615,9 +4606,8 @@ hot summer (99%) (JJA DTadv = 5.6 °C): drought durations = [3] months
 
 <span class="c1"># advection model (3-Gaussian model)</span>
 <span class="n">Tadv_pdf</span><span class="p">,</span> <span class="n">Tadv_sigma</span><span class="p">,</span> <span class="n">advection_comp</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">pdf_T_advectivemodel</span><span class="p">(</span><span class="n">Ti</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">lat</span><span class="p">)</span>
-
 <span class="n">Tadv_nsig</span> <span class="o">=</span> <span class="n">T0</span> <span class="o">+</span> <span class="n">nsig</span> <span class="o">*</span> <span class="n">Tadv_sigma</span>             <span class="c1"># nsigma advective event</span>
-                                               <span class="c1"># note: the stochastic version also includes sigmaT_yearly role</span>
+
 <span class="c1"># temperature daily variations over Ndays</span>
 <span class="n">T_plt</span> <span class="o">=</span> <span class="n">Tadv_nsig</span>   <span class="c1"># close enough to HW threshold to observe HW periods</span>
 <span class="n">Tdaily_stoch_plt</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_AR1process</span><span class="p">(</span><span class="n">T_plt</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">,</span> \
