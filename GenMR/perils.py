@@ -1992,7 +1992,7 @@ class HazardFootprintGenerator:
 
         means = np.empty(N)
         sigmas = np.empty(N)
-        means[component == 0] = mu0_stoch[component == 0] + dT_cold
+        means[component == 0] = mu0_stoch[component == 0] - dT_cold
         means[component == 1] = mu0_stoch[component == 1] + dT_neutral
         means[component == 2] = mu0_stoch[component == 2] + dT_warm
         sigmas[component==0] = sigma_hat
