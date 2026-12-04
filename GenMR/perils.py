@@ -1349,7 +1349,8 @@ def calc_lbd_Dr(par, atmo_par, soil_par, DT0_stoch, DTadv_stoch):
     Nsim = DTadv_stoch.shape[-1]
     DTadv_mo = DTadv_stoch if DTadv_stoch.ndim == 2 else DTadv_stoch[np.newaxis, :]
     moni = np.arange(12)+1
-    T0_mo, _, _ = GenMR_env.EnvLayer_atmo.calc_T0_EBCM(par['lat_deg'], moni)   # mean monthly temperature
+    ti = (moni - .5) / 12
+    T0_mo, _, _ = GenMR_env.EnvLayer_atmo.calc_T0_EBCM(par['lat_deg'], ti)   # mean monthly temperature
     T0_mo_stoch = T0_mo[:, np.newaxis] + DT0_stoch[np.newaxis, :] + DTadv_mo
 
     # atmospheric regime per month: anticyclone vs cyclone
