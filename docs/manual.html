@@ -486,26 +486,23 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html">Tutorial 3: Dynamic risk modelling</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#time-series-modelling">1. Time-series modelling</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#standard-year-loss-table-ylt-generation">1.1. Standard year loss table (YLT) generation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#time-occurrence-implementation">1.2. Time occurrence implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-chains-of-events-and-risk-drivers">1. Simulation of chains-of-events and risk drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#compound-event-analysis">2. Compound Event Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#appendix">Appendix</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#a-ylt-from-elt-direct-connection-to-tutorial-2">A. YLT from ELT (direct connection to Tutorial 2)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#a-1-event-count-distribution">A.1. Event count distribution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#a-2-time-occurrence-implementation">A.2. Time occurrence implementation</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#compound-event-modelling">2. Compound event modelling</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#common-environmental-drivers">2.1. Common environmental drivers</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#temperature-water-content-as-external-forcing-factor">2.1.1. Temperature (&amp; water content) as external forcing factor</a></li>
-<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#other-external-forcing-factors">2.1.2. Other external forcing factors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#b-components-of-compound-event-modelling">B. Components of compound event modelling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#b-1-common-environmental-drivers">B.1. Common environmental drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#b-2-event-interaction-modelling-markov-process-integration">B.2. Event interaction modelling (Markov process integration)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#b-3-event-interaction-modelling-non-markovian-process-integration">B.3. Event interaction modelling (Non-Markovian process integration)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#b-4-long-term-drivers-coming-later">B.4. Long-term drivers (coming later)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#event-interaction-modelling-markov-process-integration">2.2. Event interaction modelling (Markov process integration)</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#adjacency-matrix-encoding-peril-resolution">2.2.1. Adjacency matrix encoding (peril resolution)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#transition-matrix-encoding-event-resolution">2.2.2. Transition matrix encoding (event resolution)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#event-interaction-modelling-non-markovian-process-integration">2.3. Event interaction modelling (Non-Markovian process integration)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#long-term-drivers-coming-later">3. Long-term drivers (coming later)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#references">References</a></li>
 </ul>
 </li>
@@ -740,7 +737,7 @@ defined as classes or methods.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.calc_T0_EBCM">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">calc_T0_EBCM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mon</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.141592653589793</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.calc_T0_EBCM" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">calc_T0_EBCM</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.141592653589793</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.calc_T0_EBCM" title="Link to this definition"></a></dt>
 <dd><p>Calculate the zonal and seasonal surface temperature in a simple Energy Balance Climate Model (EBCM).</p>
 <p>This function implements a 1-D diffusive EBM with constant albedo, solved analytically
 following North et al. (1981). It includes:</p>
@@ -753,7 +750,7 @@ following North et al. (1981). It includes:</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>lat</strong> (<em>float</em><em> or </em><em>ndarray</em>) – Latitude in degrees (−90° to 90°). Positive for Northern Hemisphere.</p></li>
-<li><p><strong>mon</strong> (<em>int</em>) – Calendar month (1 = January, 12 = December). Used to compute the seasonal phase.</p></li>
+<li><p><strong>t</strong> (<em>int</em>) – Time as fraction of year [0,1]. Used to compute the seasonal phase.</p></li>
 <li><p><strong>phase</strong> (<em>float</em><em>, </em><em>optional</em>) – Phase shift of the seasonal cycle in radians. Default is π,
 which aligns Northern Hemisphere summer with month ~6 (June).</p></li>
 <li><p><strong>s</strong> (<em>float</em><em>, </em><em>optional</em>) – Calibration factor applied to the seasonal component of the EBCM.

@@ -486,26 +486,23 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html">Tutorial 3: Dynamic risk modelling</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#time-series-modelling">1. Time-series modelling</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#standard-year-loss-table-ylt-generation">1.1. Standard year loss table (YLT) generation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#time-occurrence-implementation">1.2. Time occurrence implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#simulation-of-chains-of-events-and-risk-drivers">1. Simulation of chains-of-events and risk drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#compound-event-analysis">2. Compound Event Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#appendix">Appendix</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#a-ylt-from-elt-direct-connection-to-tutorial-2">A. YLT from ELT (direct connection to Tutorial 2)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#a-1-event-count-distribution">A.1. Event count distribution</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#a-2-time-occurrence-implementation">A.2. Time occurrence implementation</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#compound-event-modelling">2. Compound event modelling</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#common-environmental-drivers">2.1. Common environmental drivers</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#temperature-water-content-as-external-forcing-factor">2.1.1. Temperature (&amp; water content) as external forcing factor</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#other-external-forcing-factors">2.1.2. Other external forcing factors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-components-of-compound-event-modelling">B. Components of compound event modelling</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-1-common-environmental-drivers">B.1. Common environmental drivers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-2-event-interaction-modelling-markov-process-integration">B.2. Event interaction modelling (Markov process integration)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-3-event-interaction-modelling-non-markovian-process-integration">B.3. Event interaction modelling (Non-Markovian process integration)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-4-long-term-drivers-coming-later">B.4. Long-term drivers (coming later)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#event-interaction-modelling-markov-process-integration">2.2. Event interaction modelling (Markov process integration)</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#adjacency-matrix-encoding-peril-resolution">2.2.1. Adjacency matrix encoding (peril resolution)</a></li>
-<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#transition-matrix-encoding-event-resolution">2.2.2. Transition matrix encoding (event resolution)</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#event-interaction-modelling-non-markovian-process-integration">2.3. Event interaction modelling (Non-Markovian process integration)</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#long-term-drivers-coming-later">3. Long-term drivers (coming later)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#references">References</a></li>
 </ul>
 </li>
@@ -1924,11 +1921,16 @@
                                                             <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">Nsim</span><span class="p">)</span>
 <span class="n">rates_Dr</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_lbd_Dr</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">],</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">DT0_stoch</span><span class="p">,</span> <span class="n">DTadv_stoch</span><span class="p">)</span>
 <span class="n">evtable</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">evtable</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;Dr&#39;</span><span class="p">,</span> <span class="s1">&#39;lbd&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">rates_Dr</span>
+
+<span class="n">rates_Dr</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|████████████| 100000/100000 [00:36&lt;00:00, 2706.73it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|████████████| 100000/100000 [00:35&lt;00:00, 2829.73it/s]
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([0.06149, 0.00098, 0.     ])
 </pre></div>
 </div>
 </div>
@@ -2101,7 +2103,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f88dfb9d265e19442e29e6b1e6d68963dfd2514667369fb035c4915c61686410.png" src="../_images/f88dfb9d265e19442e29e6b1e6d68963dfd2514667369fb035c4915c61686410.png" />
+<img alt="../_images/86e363856d60cd094f472b91bada8076f766baf00b90d1f75333d25cd3d412a8.png" src="../_images/86e363856d60cd094f472b91bada8076f766baf00b90d1f75333d25cd3d412a8.png" />
 </div>
 </div>
 <p><strong>Note:</strong> Observe the <code class="docutils literal notranslate"><span class="pre">TC</span></code> footprint boundary effect (cyclonic eye), which is due to the track artificially starting at <code class="docutils literal notranslate"><span class="pre">grid.xmin</span></code>.</p>
@@ -2233,7 +2235,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>soil</td>
       <td>Dr1</td>
       <td>3.000000</td>
-      <td>3.117000e-01</td>
+      <td>6.149000e-02</td>
     </tr>
     <tr>
       <th>11</th>
@@ -2241,7 +2243,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>soil</td>
       <td>Dr2</td>
       <td>4.000000</td>
-      <td>2.290000e-02</td>
+      <td>9.800000e-04</td>
     </tr>
     <tr>
       <th>12</th>
@@ -2249,7 +2251,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>soil</td>
       <td>Dr3</td>
       <td>5.000000</td>
-      <td>4.300000e-04</td>
+      <td>0.000000e+00</td>
     </tr>
     <tr>
       <th>13</th>
@@ -3020,12 +3022,12 @@ No FF movie created.
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>generating footprints for:
-Computing potential footprints
-iteration 99000 / 100000
+Loading from cache potential footprints
+
 Fetching footprints from potential footprints
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching WF footprints from cache: 100%|████████| 10/10 [00:00&lt;00:00, 59.49it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching WF footprints from cache: 100%|███████| 10/10 [00:00&lt;00:00, 207.63it/s]
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FF_fromRS1 (loaded from cache)
@@ -3035,6 +3037,9 @@ LS_fromRS1 (loaded from cache)
 LS_fromRS2 (loaded from cache)
 LS_fromRS3 (loaded from cache)
 ... catalogue completed
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_keys([&#39;WF1&#39;, &#39;WF2&#39;, &#39;WF3&#39;, &#39;WF4&#39;, &#39;WF5&#39;, &#39;WF6&#39;, &#39;WF7&#39;, &#39;WF8&#39;, &#39;WF9&#39;, &#39;WF10&#39;, &#39;FF_fromRS1&#39;, &#39;FF_fromRS2&#39;, &#39;FF_fromRS3&#39;, &#39;LS_fromRS1&#39;, &#39;LS_fromRS2&#39;, &#39;LS_fromRS3&#39;])
@@ -3057,7 +3062,7 @@ LS_fromRS3 (loaded from cache)
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b116d1b4f517f5be883c2a4b39432276060a3b921e837e9a2653ae703f262c26.png" src="../_images/b116d1b4f517f5be883c2a4b39432276060a3b921e837e9a2653ae703f262c26.png" />
+<img alt="../_images/68e70d3c6faf54f74683ec56a8d0be4e9430b30cb576ac448caeecd03c3885b4.png" src="../_images/68e70d3c6faf54f74683ec56a8d0be4e9430b30cb576ac448caeecd03c3885b4.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -4256,7 +4261,8 @@ TVaR_q [$ B.]: 182.4887275479712
 <span class="c1"># same steps as in the function calc_lbd_Dr()</span>
 <span class="n">lat</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]</span>
 <span class="n">moni</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="n">T0_mo</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_T0_EBCM</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">moni</span><span class="p">)</span>
+<span class="n">ti</span> <span class="o">=</span> <span class="p">(</span><span class="n">moni</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">)</span> <span class="o">/</span> <span class="mi">12</span>
+<span class="n">T0_mo</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_T0_EBCM</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">ti</span><span class="p">)</span>
 <span class="n">ndays_inMonth</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_ndays_inMonth</span><span class="p">()</span>
 
 <span class="n">z_tropopause</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_z_tropopause</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span>
@@ -4301,12 +4307,12 @@ TVaR_q [$ B.]: 182.4887275479712
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cold summer (1%) (JJA DTadv = -2.0 °C): drought durations = [] months
-median summer (JJA DTadv = 1.6 °C): drought durations = [] months
-hot summer (99%) (JJA DTadv = 5.6 °C): drought durations = [3] months
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cold summer (1%) (JJA DTadv = -4.7 °C): drought durations = [] months
+median summer (JJA DTadv = 0.0 °C): drought durations = [] months
+hot summer (99%) (JJA DTadv = 4.2 °C): drought durations = [3] months
 </pre></div>
 </div>
-<img alt="../_images/184e9ac16d71f7150a00e9dcc5eb383a1304797b905996605d3e1de064d37601.png" src="../_images/184e9ac16d71f7150a00e9dcc5eb383a1304797b905996605d3e1de064d37601.png" />
+<img alt="../_images/93afe4485445bfcc0560365f3dd6960a8f04acb6ffdd19147d057b978c161daf.png" src="../_images/93afe4485445bfcc0560365f3dd6960a8f04acb6ffdd19147d057b978c161daf.png" />
 </div>
 </div>
 </section>
