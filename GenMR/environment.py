@@ -714,7 +714,8 @@ class EnvLayer_atmo:
         self.par = par
         self.grid = self.topo.grid
         moni = np.arange(12)+1
-        self.T0, _, _ = self.calc_T0_EBCM(self.par['lat_deg'], moni, phase = np.pi) # phase hardcoded
+        ti = (moni - .5) / 12
+        self.T0, _, _ = self.calc_T0_EBCM(self.par['lat_deg'], ti, phase = np.pi) # phase hardcoded
         topo_z_corr = self.topo.z.copy() * 1e-3  # m to km
         topo_z_corr[topo_z_corr < 0.] = 0        # water surface at z=0
         self.T = self.calc_T_z(topo_z_corr[None, :, :], self.T0[:, None, None], lapse_rate=self.par['lapse_rate_degC/km'])
@@ -732,7 +733,7 @@ class EnvLayer_atmo:
     
     
     @staticmethod
-    def calc_T0_EBCM(lat, mon, phase = np.pi, s = 1.):
+    def calc_T0_EBCM(lat, t, phase = np.pi, s = 1.):
         '''
         Calculate the zonal and seasonal surface temperature in a simple Energy Balance Climate Model (EBCM).
 
@@ -747,8 +748,8 @@ class EnvLayer_atmo:
         ----------
         lat : float or ndarray
             Latitude in degrees (−90° to 90°). Positive for Northern Hemisphere.
-        mon : int
-            Calendar month (1 = January, 12 = December). Used to compute the seasonal phase.
+        t : int
+            Time as fraction of year [0,1]. Used to compute the seasonal phase.
         phase : float, optional
             Phase shift of the seasonal cycle in radians. Default is π, 
             which aligns Northern Hemisphere summer with month ~6 (June).
@@ -792,7 +793,6 @@ class EnvLayer_atmo:
         T_zonal = T0 + T2 * P2              # eq.32, see also eq.25 - no seasonality implemented
 
         # temporal effect (seasonality)
-        t = (mon - .5)/12                   # time as fraction of year [0,1]
         P1 = x                              # first Legendre polynomial
         T = T0 + s * T0 * np.cos(2*np.pi * t - phase) * P1 + T2 * P2      # eq.168 with s=1 added
 
