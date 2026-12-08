@@ -534,10 +534,10 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-04<br />
+<strong>Last Updated:</strong> 2026-12-08<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>A tutorial on catastrophe dynamics, demonstrating how to model temporal event occurrence, chains of events, and their cascading impacts within the GenMR framework.</p>
-<p>⚠️ <strong>WORK IN PROGRESS — Please revisit later.</strong></p>
+<p>⚠️ <strong>WORK IN PROGRESS — Please revisit later.</strong> This section is currently under active development and is not yet ready for end users.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -687,7 +687,7 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/4ccea4b0617829f21f13b9caa111b4f8a43449d796134b5f8281b6c9d0ce840d.png" src="../_images/4ccea4b0617829f21f13b9caa111b4f8a43449d796134b5f8281b6c9d0ce840d.png" />
+<img alt="../_images/95762c4ec99728068c9c34d4d03f4324620472edf71ddfd2638702f85b7fb465.png" src="../_images/95762c4ec99728068c9c34d4d03f4324620472edf71ddfd2638702f85b7fb465.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -810,41 +810,43 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>annual rain = 560 mm | ascent days = 0.30 | 99th pct daily rain = 37 mm/day
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>annual rain = 559 mm | ascent days = 0.30 | 99th pct daily rain = 37 mm/day
 </pre></div>
 </div>
-<img alt="../_images/5d6408b9533bb40b52e2906ee6bac696349e76350a16865a2faa623c6e0519fb.png" src="../_images/5d6408b9533bb40b52e2906ee6bac696349e76350a16865a2faa623c6e0519fb.png" />
+<img alt="../_images/177a534e3c0e4ff6bf09e48ee15f684c9f483f0d03491f8053307c4679599647.png" src="../_images/177a534e3c0e4ff6bf09e48ee15f684c9f483f0d03491f8053307c4679599647.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check RS events generated from precipitation field</span>
-<span class="n">Si</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">50.</span><span class="p">,</span> <span class="mf">75.</span><span class="p">,</span> <span class="mf">100.</span><span class="p">,</span> <span class="mf">125.</span><span class="p">])</span>           <span class="c1"># lower bounds (mm/day) of RS1..RS3, upper bound of RS3: placeholders</span>
+<span class="c1">#Si = np.array([50., 75., 100., 125.])           # lower bounds (mm/day) of RS1..RS3, upper bound of RS3: placeholders</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">get_RS_events</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_RS_events</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    RS events from daily rain (Nyr, Ndays): days with rain &gt;= Si[0]; consecutive days form one event,</span>
-<span class="sd">    size = max. daily rain. Classes RS1.. are defined by the lower bounds Si (last class open-ended).</span>
+<span class="sd">    RS events: spells of consecutive ascent days whose cumulative rain &gt;= Si[0].</span>
+<span class="sd">    S_raw = cumulative rain (mm), dur = spell length (days), t = first day of the spell.</span>
+<span class="sd">    S = floor class in Si (last class open-ended), evID = RS1, RS2, ...</span>
 <span class="sd">    &#39;&#39;&#39;</span>
     <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">sim</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rain</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
-        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">rain</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">asc</span><span class="p">[</span><span class="n">sim</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">continue</span>
         <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">ti</span> <span class="o">=</span> <span class="n">run</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">rain</span><span class="p">[</span><span class="n">sim</span><span class="p">,</span> <span class="n">run</span><span class="p">])]</span>
-            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sim</span><span class="p">,</span> <span class="n">ti</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rain</span><span class="p">[</span><span class="n">sim</span><span class="p">,</span> <span class="n">ti</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">run</span><span class="p">)))</span>
-    <span class="n">ev</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">])</span>
+            <span class="n">S_raw</span> <span class="o">=</span> <span class="n">rain</span><span class="p">[</span><span class="n">sim</span><span class="p">,</span> <span class="n">run</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">S_raw</span> <span class="o">&gt;=</span> <span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sim</span><span class="p">,</span> <span class="n">run</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">run</span><span class="p">),</span> <span class="n">S_raw</span><span class="p">))</span>
+    <span class="n">ev</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">])</span>
     <span class="n">ev</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_S_floor</span><span class="p">(</span><span class="n">ev</span><span class="p">[</span><span class="s1">&#39;S_raw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">Si</span><span class="p">)</span>
     <span class="n">ev</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;RS&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ev</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]]</span>
     <span class="k">return</span> <span class="n">ev</span>
 
 
-<span class="n">Si_RS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">50.</span><span class="p">,</span> <span class="mf">75.</span><span class="p">,</span> <span class="mf">100.</span><span class="p">])</span>                    <span class="c1"># lower bounds (mm/day) of RS1, RS2, RS3 (&gt;= 100)</span>
+<span class="n">Si_RS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">75.</span><span class="p">,</span> <span class="mf">100.</span><span class="p">,</span> <span class="mf">125.</span><span class="p">])</span>                   <span class="c1"># lower bounds (mm/day) of RS1, RS2, RS3 (&gt;= 100)</span>
 <span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;k_w&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">.5</span>
 <span class="n">rain</span><span class="p">,</span> <span class="n">asc</span> <span class="o">=</span> <span class="n">sim_P</span><span class="p">(</span><span class="n">par_P</span><span class="p">)</span>
-<span class="n">RS_ev</span> <span class="o">=</span> <span class="n">get_RS_events</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">Si_RS</span><span class="p">)</span>
+<span class="n">RS_ev</span> <span class="o">=</span> <span class="n">get_RS_events</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">Si_RS</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="n">RS_ev</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;evID&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">/</span> <span class="n">Nyr</span><span class="p">)</span>             <span class="c1"># rate per year</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">RS_ev</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
@@ -861,19 +863,19 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evID
-RS1    0.30543
-RS2    0.04438
-RS3    0.00987
+RS1    0.36914
+RS2    0.11368
+RS3    0.05543
 dtype: float64
-   simID    t       S_raw  dur      S evID
-0      1  173   59.683159    1   50.0  RS1
-1      2  215   77.907008    1   75.0  RS2
-2      6   65   60.365984    1   50.0  RS1
-3      7  192   52.416174    1   50.0  RS1
-4     10  172  151.983578    1  100.0  RS3
+   simID    t  dur       S_raw      S evID
+0      2  202    4   78.301014   75.0  RS1
+1      4  298   10   91.325964   75.0  RS1
+2      5  177    6   80.413229   75.0  RS1
+3      9  185   12  117.957941  100.0  RS2
+4     10  193   21  177.268496  125.0  RS3
 </pre></div>
 </div>
-<img alt="../_images/2b5b23b22c38841537ea2ed6de53d56ed816aea0c9d89ca3641c60d860b26e6b.png" src="../_images/2b5b23b22c38841537ea2ed6de53d56ed816aea0c9d89ca3641c60d860b26e6b.png" />
+<img alt="../_images/4c168a01d623ac8c6a57831403af2ea00fdb408f2352f4e124a4257a619121ae.png" src="../_images/4c168a01d623ac8c6a57831403af2ea00fdb408f2352f4e124a4257a619121ae.png" />
 </div>
 </div>
 </section>
