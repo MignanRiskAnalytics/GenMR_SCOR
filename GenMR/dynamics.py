@@ -39,9 +39,142 @@ from GenMR import perils as GenMR_perils
 from GenMR import utils as GenMR_utils
 
 
+
 ###########################
 ## TIME SERIES MODELLING ##
 ###########################
+
+def get_consecutive_days(mask):
+    '''
+    Split a boolean daily mask into runs of consecutive True days.
+
+    Parameters
+    ----------
+    mask : ndarray of bool, shape (Ndays,)
+        Daily condition (e.g., T >= T_th, ascent day).
+
+    Returns
+    -------
+    list_True : list of ndarray
+        Zero-based day indices of each run.
+    '''
+    ind_True = np.where(mask)[0]
+    list_True = np.split(ind_True, np.where(np.diff(ind_True) > 1)[0] + 1) if len(ind_True) else []
+    return list_True
+
+
+## TEMPERATURE TIME SERIES ##
+
+def sample_DT_adv_daily(par_HW, Ndays = 365):
+    '''
+    Sample daily advective temperature anomalies with persistent regime blocks.
+
+    Each block has a geometrically distributed duration (mean given by
+    ``block_days``) and a single anomaly sampled from the 3-Gaussian
+    advective model.
+
+    Parameters
+    ----------
+    par_HW : dict
+        Heatwave parameters. Must contain:
+        - ``lat_deg`` : float
+            Latitude (degrees), used by the advective model.
+        - ``block_days`` : float
+            Mean regime persistence (days).
+    Ndays : int, optional
+        Number of days to simulate (default: 365).
+
+    Returns
+    -------
+    DT_adv : ndarray, shape (Ndays,)
+        Daily advective temperature anomalies (°C).
+    '''
+    nblk = int(3 * Ndays / par_HW['block_days'])   #  safety buffer to ensure full-year coverage
+    Dt_anom = np.random.geometric(1. / par_HW['block_days'], size = nblk)
+    Dt_anom = Dt_anom[:np.searchsorted(np.cumsum(Dt_anom), Ndays) + 1]
+    val = GenMR_perils.HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(len(Dt_anom)), par_HW['lat_deg'])
+    return np.repeat(val, Dt_anom)[:Ndays]
+
+def gen_T_daily(T0, par_HW):
+    '''
+    Generate daily temperatures for one year at the reference location.
+
+    Daily temperature is composed of a seasonal reference temperature,
+    a yearly temperature shift, persistent advective regime anomalies,
+    and daily AR(1) temperature fluctuations.
+
+    Parameters
+    ----------
+    T0 : ndarray, shape (Ndays,)
+        Seasonal reference temperature (°C).
+    par_HW : dict
+        Heatwave model parameters. Must contain:
+        - ``sigmaT_yearly`` : float
+            Standard deviation of the yearly temperature shift (°C).
+        - ``T_AR1`` : sequence of float
+            AR(1) parameters: [correlation phi, innovation standard deviation (°C)].
+        - ``lat`` : float
+            Latitude (degrees), used by the advective model.
+        - ``block_days`` : float
+            Mean persistence of the advective regime (days).
+
+    Returns
+    -------
+    T : ndarray, shape (Ndays,)
+        Daily temperatures (°C).
+    DT_adv : ndarray, shape (Ndays,)
+        Daily advective temperature anomalies (°C), which drive the rain regime.
+    '''
+    Ndays = len(T0)
+    DT_yr = np.random.normal(0, par_HW['sigmaT_yearly'])
+    DT_adv = sample_DT_adv_daily(par_HW, Ndays = Ndays)
+    DT_day = GenMR_perils.HazardFootprintGenerator.sample_T_AR1process(
+        0., Ndays, par_HW['T_AR1'][0], par_HW['T_AR1'][1]
+    )
+    return T0 + DT_yr + DT_adv + DT_day, DT_adv
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+##############################################################################################
+#### OLD - DEPRECATED 
+##############################################################################################
+
 def gen_YLT_1block(ELT, Nsim, distr, phi = 0.):
     '''
     Generate a Year Loss Table (YLT) from an Event Loss Table (ELT) using a
