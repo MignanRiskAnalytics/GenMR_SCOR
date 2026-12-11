@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-04
+:Date: 2026-12-11
 :License: AGPL-3
 """
 
@@ -1361,22 +1361,26 @@ def calc_lbd_Dr(par, atmo_par, soil_par, DT0_stoch, DTadv_stoch):
                 'eta_rain': atmo_par['eta_rain'], 'zmax_km': z_tropopause}
 
     Dr_S_list = np.zeros(Nsim)
+    ndays_inMonth = GenMR_utils.get_ndays_inMonth()
     for sim in trange(Nsim, desc = 'Simulating droughts'):
         #evapotranspiration from soils
         ET0 = calc_PET(T0_mo_stoch[:, sim], par['lat_deg'], cloudy = cloudy[:, sim])
         # precipitation
-        I_rain = gen_precipitation(T0_mo_stoch[:, sim], w[:, sim], par_rain)
+        I_rain = gen_precipitation(T0_mo_stoch[:, sim], w[:, sim], par_rain) * ndays_inMonth              # (mm/month)
         # standard bucket / vertical water balance model
-        hw_mo = update_soil_moisture(I_rain, ET0, soil_par['hw0_m']*1e3, soil_par['hw_max_m']*1e3)   # (mm)
+        hw_mo = update_soil_moisture(I_rain, ET0, soil_par['hw0_root_m']*1e3, soil_par['hw_awc_m']*1e3)   # (mm)
         # get drought (none if Dr_S empty)
-        _, Dr_S = get_Dr(hw_mo, soil_par['hw_fc_m']*1e3 * par['hw_th'])
+        _, Dr_S = get_Dr(hw_mo, soil_par['hw_awc_m']*1e3 * par['hw_th'])
         if len(Dr_S) != 0:
             Dr_S_list[sim] = Dr_S[0]  # only one possible per year by construction
-    
+
+
     # retrieve rates
     Si = par['Si_mo']
+    Dr_S_list[Dr_S_list < Si[0]] = 0.          # droughts shorter than the minimum size are not events
     S_map = pd.DataFrame({'S_raw': Dr_S_list[Dr_S_list > 0.]})
     S_map['S'] = S_map['S_raw'].apply(lambda s: GenMR_utils.get_S_floor(s, Si))
+
     nS = len(Si)
     lbdi = np.zeros(nS)
     for i in range(nS):

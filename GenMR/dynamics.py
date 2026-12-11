@@ -22,8 +22,8 @@ GenMR Dynamics Modelling
 This module provides functions to quantify peril interactions and temporal dependencies - IN CONSTRUCTION.
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
-:Version: 1.2.1
-:Date: 2026-09-16
+:Version: 1.2.3
+:Date: 2026-12-11
 :License: AGPL-3
 """
 
@@ -394,8 +394,8 @@ def gen_YET_Dr_HR(T0_mo, par, atmo_par, soil_par, DT_peryr, DT_adv_month, Dr_str
     z_tropo = GenMR_env.EnvLayer_atmo.calc_z_tropopause(par['lat_deg'])
     par_rain = {'p0': atmo_par['p0_kPa'], 'lapse_rate': atmo_par['lapse_rate_degC/km'],
                 'eta_rain': atmo_par['eta_rain'], 'zmax_km': z_tropo}
-    Smax = soil_par['hw_max_m'] * 1e3
-    Dr_th = soil_par['hw_fc_m'] * 1e3 * par['hw_th']
+    Smax = soil_par['hw_awc_m'] * 1e3
+    Dr_th = soil_par['hw_awc_m'] * 1e3 * par['hw_th']
 
     YET_Dr_list, YET_HR_list = [], []
     evID_Dr, evID_HR = 0, 0
@@ -414,7 +414,7 @@ def gen_YET_Dr_HR(T0_mo, par, atmo_par, soil_par, DT_peryr, DT_adv_month, Dr_str
         ET0 = GenMR_perils.calc_PET(T_mo_stoch, par['lat_deg'], cloudy = cyclonic)
         I_rain = GenMR_perils.gen_precipitation(T_mo_stoch, w_mo, par_rain)    # mm/day
         I_rain_mon = I_rain * GenMR_utils.days_per_mon 
-        hw0 = (1. - Dr_stress[sim]) * soil_par['hw_fc_m'] * 1000. 
+        hw0 = (1. - Dr_stress[sim]) * soil_par['hw_awc_m'] * 1000.
                                         # fraction of stable maximum water content (mm)
         S_t = GenMR_perils.update_soil_moisture(I_rain_mon, ET0, hw0, Smax)
         I_rain_saved[sim,:] = I_rain_mon
