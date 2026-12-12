@@ -524,9 +524,6 @@ def sample_Dr_stress(par, Nsim):
 
 def gen_YET_Dr_HR(T0_mo, par, atmo_par, soil_par, DT_peryr, DT_adv_month, Dr_stress, Nsim):
     w_subs, w_asc = atmo_par['vz_subs_asc']
-    z_tropo = GenMR_env.EnvLayer_atmo.calc_z_tropopause(par['lat_deg'])
-    par_rain = {'p0': atmo_par['p0_kPa'], 'lapse_rate': atmo_par['lapse_rate_degC/km'],
-                'eta_rain': atmo_par['eta_rain'], 'zmax_km': z_tropo}
     Smax = soil_par['hw_awc_m'] * 1e3
     Dr_th = soil_par['hw_awc_m'] * 1e3 * par['hw_th']
 
@@ -545,7 +542,7 @@ def gen_YET_Dr_HR(T0_mo, par, atmo_par, soil_par, DT_peryr, DT_adv_month, Dr_str
         w_mo = np.where(cyclonic, w_asc, w_subs)
 
         ET0 = GenMR_perils.calc_PET(T_mo_stoch, par['lat_deg'], cloudy = cyclonic)
-        I_rain = GenMR_perils.gen_precipitation(T_mo_stoch, w_mo, par_rain)    # mm/day
+        I_rain = GenMR_perils.gen_precipitation(T_mo_stoch, w_mo, atmo_par)    # mm/day
         I_rain_mon = I_rain * GenMR_utils.days_per_mon 
         hw0 = (1. - Dr_stress[sim]) * soil_par['hw_awc_m'] * 1000.
                                         # fraction of stable maximum water content (mm)

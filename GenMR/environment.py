@@ -687,8 +687,9 @@ class EnvLayer_atmo:
     def __init__(self, topo, par):
         self.ID = 'atmo'
         self.topo = copy.copy(topo)
-        self.par = par
         self.grid = self.topo.grid
+        self.par = copy.copy(par)
+        self.par['z_tropopause_km'] = self.calc_z_tropopause(self.grid.lat_deg)       # tropopause altitude (km)
 
         days_per_mon = GenMR_utils.days_per_mon                                       # 365 days, no leap year
         Ndoy = sum(days_per_mon)
@@ -705,9 +706,9 @@ class EnvLayer_atmo:
                                          self.par['lapse_rate_degC/km'] * 1e-3,       # K/m
                                          self.T0[:, None, None],                      # sea-level T (°C), monthly mean
                                          self.p0)
-    @property
-    def z_tropopause(self):
-        return self.calc_z_tropopause(self.grid.lat_deg)
+        self.T = self.T.astype(np.float32)
+        self.p = self.p.astype(np.float32)
+
     @property
     def z_freezinglevel(self):
         return self.calc_z_freeze(self.T0, self.par['lapse_rate_degC/km'])

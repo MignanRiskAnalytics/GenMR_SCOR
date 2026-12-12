@@ -1080,15 +1080,15 @@ def gen_precipitation(Ti, w, par):
         Vertical velocity profile (positive upward, m/s).
 
     par : dict
-        Dictionary of physical parameters with required keys:
+        Atmosphere layer parameters with required keys:
 
-        lapse_rate : float
-            Environmental lapse rate (K/km).
-        p0 : float
+        lapse_rate_degC/km : float
+            Environmental lapse rate (°C/km).
+        p0_kPa : float
             Surface pressure (kPa).
         eta_rain : float
             Precipitation efficiency (dimensionless).
-        zmax_km : float
+        z_tropopause_km : float
             Tropopause altitude (km).
 
     Returns
@@ -1097,7 +1097,7 @@ def gen_precipitation(Ti, w, par):
         Daily precipitation rate for each temperature profile (mm/day).
     '''
     Ti = np.atleast_1d(np.asarray(Ti, dtype=float)) 
-    z_tropopause_m = np.round(par['zmax_km'], decimals = 1) * 1e3
+    z_tropopause_m = np.round(par['z_tropopause_km'], decimals = 1) * 1e3
     zi_m = np.arange(0,z_tropopause_m,100)    # atmosphere profile
 
     w = np.atleast_1d(w)
@@ -1110,8 +1110,8 @@ def gen_precipitation(Ti, w, par):
     rain = np.zeros(nT)
     trapz = getattr(np, 'trapezoid', None) or np.trapz     # np.trapz is deprecated in NumPy 2.x
     for i in range(nT):
-        pz[i,:] = GenMR_env.EnvLayer_atmo.calc_p_hydrostatic(zi_m, par['lapse_rate'] * 1e-3, Ti[i], par['p0'])
-        Tz = GenMR_env.EnvLayer_atmo.calc_T_z(zi_m * 1e-3, Ti[i], lapse_rate = par['lapse_rate'])
+        pz[i,:] = GenMR_env.EnvLayer_atmo.calc_p_hydrostatic(zi_m, par['lapse_rate_degC/km'] * 1e-3, Ti[i], par['p0_kPa'])
+        Tz = GenMR_env.EnvLayer_atmo.calc_T_z(zi_m * 1e-3, Ti[i], lapse_rate = par['lapse_rate_degC/km'])
         qsat[i,:] = calc_qsat(Tz, pz[i,:])
         dqsdz = np.gradient(qsat[i,:], zi_m)
         C = np.maximum(0., -w[i] * dqsdz)                                # condensation rate kg/kg/s
@@ -1356,17 +1356,13 @@ def calc_lbd_Dr(par, atmo_par, soil_par, DT0_stoch, DTadv_stoch):
     # atmospheric regime per month: anticyclone vs cyclone
     w, cloudy = get_atmo_regime(DTadv_stoch, par['lat_deg'], atmo_par['vz_subs_asc'])
 
-    z_tropopause = GenMR_env.EnvLayer_atmo.calc_z_tropopause(par['lat_deg'])
-    par_rain = {'p0': atmo_par['p0_kPa'], 'lapse_rate': atmo_par['lapse_rate_degC/km'], \
-                'eta_rain': atmo_par['eta_rain'], 'zmax_km': z_tropopause}
-
     Dr_S_list = np.zeros(Nsim)
     ndays_inMonth = GenMR_utils.get_ndays_inMonth()
     for sim in trange(Nsim, desc = 'Simulating droughts'):
         #evapotranspiration from soils
         ET0 = calc_PET(T0_mo_stoch[:, sim], par['lat_deg'], cloudy = cloudy[:, sim])
         # precipitation
-        I_rain = gen_precipitation(T0_mo_stoch[:, sim], w[:, sim], par_rain) * ndays_inMonth              # (mm/month)
+        I_rain = gen_precipitation(T0_mo_stoch[:, sim], w[:, sim], atmo_par) * ndays_inMonth              # (mm/month)
         # standard bucket / vertical water balance model
         hw_mo = update_soil_moisture(I_rain, ET0, soil_par['hw0_root_m']*1e3, soil_par['hw_awc_m']*1e3)   # (mm)
         # get drought (none if Dr_S empty)
