@@ -85,6 +85,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.topo"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.topo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.par"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.par</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0_day"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0_day</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
@@ -95,7 +96,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_z_freeze"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_freeze()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_tropopause()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.z_freezinglevel"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_freezinglevel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_tropopause</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_energy"><code class="docutils literal notranslate"><span class="pre">EnvLayer_energy</span></code></a><ul>
@@ -285,7 +285,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_SS_Bathtub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel()</span></code></a></li>
 </ul>
 </li>
@@ -392,6 +391,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_x_AR1process"><code class="docutils literal notranslate"><span class="pre">sample_x_AR1process()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
@@ -537,7 +537,7 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-11<br />
+<strong>Last Updated:</strong> 2026-12-12<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>The <em>digital template</em>, first described in <a class="reference external" href="https://www.mdpi.com/1660-4601/19/23/16097">Mignan (2022)</a> and used in the CAT Risk Modelling Sandbox (<a class="reference external" href="https://github.com/amignan/Intro2CATriskModelling/blob/main/CATRiskModellingSandbox_tutorial.ipynb">Mignan, 2024</a>), is a microcosm simulation of the complex Earth system for catastrophe dynamics R&amp;D, multi-risk prototyping in the Generic Multi-Risk (GenMR) framework, and catastrophe risk eduction. It is defined as a virtual environment populated by loss-generating events that interact with each other and with the environment. The virtual environment, built in this tutorial, is composed of <em>environmental layers</em> that consist of sets of variables <span class="math notranslate nohighlight">\(\theta(x,y)\)</span> defined in a spatial grid of coordinates <span class="math notranslate nohighlight">\((x,y)\)</span>. Each layer may be altered by <em>environmental objects</em> located within the layer. The parsimonious complex Earth system finally consists of a stack of interacting environmental layers defined in the natural, technological and socio-economic systems. The loss-generating events that populate the virtual environment will be defined in the next tutorial, and their interactions potentially leading to compound catastrophes in a third and final tutorial.</p>
 <p>The modelled environmental layers and associated objects as listed in Table 1 (see also Fig. 1). This tutorial provides a concise overview of these layers using a default parameterisation, with alternative scenarios to be introduced later in How-To Guides. The outputs generated here will serve as input for hazard and risk assessment in the subsequent tutorials.</p>
@@ -787,7 +787,6 @@ The environmental layers are generated as follows:
 
 <span class="c1">## ATMOSPHERE ##</span>
 <span class="n">atmoPar</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">gridPar</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">],</span>
     <span class="s1">&#39;lapse_rate_degC/km&#39;</span><span class="p">:</span> <span class="mf">6.5</span><span class="p">,</span>              <span class="c1"># standard rate at which temperature falls with altitude z</span>
     <span class="s1">&#39;p0_kPa&#39;</span><span class="p">:</span> <span class="mf">101.3</span><span class="p">,</span>             <span class="c1"># standard mean sea-level atmospheric pressure (International Standard Atmosphere)</span>
     <span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.</span><span class="p">,</span> <span class="mf">.008</span><span class="p">,</span> <span class="mf">.010</span><span class="p">],</span>        <span class="c1"># large-scale vertical velocity (m/s):</span>
@@ -848,6 +847,36 @@ The environmental layers are generated as follows:
 </div>
 </div>
 </div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># temporary cell</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">layer_mem</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="n">seen</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;Memory (MB) of all numpy arrays nested in an object, counting each array once.&#39;&#39;&#39;</span>
+    <span class="n">seen</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span> <span class="k">if</span> <span class="n">seen</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">seen</span>
+    <span class="n">tot</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">obj</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+                <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">v</span><span class="p">))</span>
+                <span class="n">tot</span> <span class="o">+=</span> <span class="n">v</span><span class="o">.</span><span class="n">nbytes</span>
+        <span class="k">elif</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="s1">&#39;__dict__&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="nb">type</span><span class="p">):</span>
+            <span class="n">tot</span> <span class="o">+=</span> <span class="n">layer_mem</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">seen</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">tot</span> <span class="o">/</span> <span class="mf">1e6</span>
+
+<span class="k">for</span> <span class="n">L</span> <span class="ow">in</span> <span class="p">[</span><span class="n">topoLayer</span><span class="p">,</span> <span class="n">atmoLayer</span><span class="p">,</span> <span class="n">soilLayer</span><span class="p">,</span> <span class="n">natLandLayer</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">L</span><span class="o">.</span><span class="n">ID</span><span class="si">:</span><span class="s1">10s</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">layer_mem</span><span class="p">(</span><span class="n">L</span><span class="p">)</span><span class="si">:</span><span class="s1">8.0f</span><span class="si">}</span><span class="s1"> MB&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>topo             13 MB
+atmo            162 MB
+soil             13 MB
+natLand          27 MB
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="environmental-layer-variable-properties-plotting">
 <h3>1.4. Environmental layer variable &amp; properties plotting<a class="headerlink" href="#environmental-layer-variable-properties-plotting" title="Link to this heading"></a></h3>
@@ -860,7 +889,7 @@ The environmental layers are generated as follows:
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/6ecb39a74bce430163ce3560bea2476d15a503ff1373cf472f0f54337c18e539.png" src="../_images/6ecb39a74bce430163ce3560bea2476d15a503ff1373cf472f0f54337c18e539.png" />
+<img alt="../_images/3d676760db6ee5b24baffd7cb16eecab76784edc65f795adc8cf98c97ddaeafa.png" src="../_images/3d676760db6ee5b24baffd7cb16eecab76784edc65f795adc8cf98c97ddaeafa.png" />
 </div>
 </div>
 <p>The function <code class="docutils literal notranslate"><span class="pre">plot_EnvLayer_attr()</span></code> plots individual variables and properties from environmental layers. If the elevation is given in the argument <code class="docutils literal notranslate"><span class="pre">hillshading_z</span></code>, hill shading is added in the background. An optional argument <code class="docutils literal notranslate"><span class="pre">box</span> <span class="pre">=</span> <span class="pre">[xmin,</span> <span class="pre">xmax,</span> <span class="pre">ymin,</span> <span class="pre">ymax]</span></code> can be provided to restrict the plot to a specified spatial subset of the domain. The list of possible attributes is given in Tab. A2.</p>
@@ -874,8 +903,8 @@ The environmental layers are generated as follows:
 </div>
 <div class="cell_output docutils container">
 <img alt="../_images/acadfe0b53cfb913980c49a2419999ef29a8942b800668b41a2b37d0a311baa3.png" src="../_images/acadfe0b53cfb913980c49a2419999ef29a8942b800668b41a2b37d0a311baa3.png" />
-<img alt="../_images/39e5762a85dd0306911e6c8598bba720905986c2ebd9de44baa2c3888ceafd1c.png" src="../_images/39e5762a85dd0306911e6c8598bba720905986c2ebd9de44baa2c3888ceafd1c.png" />
-<img alt="../_images/3e407b0ac8f690cb43ddcd769d284dfa046e5d3df7903f2dc9a9a02e32cd20c3.png" src="../_images/3e407b0ac8f690cb43ddcd769d284dfa046e5d3df7903f2dc9a9a02e32cd20c3.png" />
+<img alt="../_images/978f5390e4e634bcb29ed29cfce3c9e7a81fb638d085729db8a7168e388d6b01.png" src="../_images/978f5390e4e634bcb29ed29cfce3c9e7a81fb638d085729db8a7168e388d6b01.png" />
+<img alt="../_images/cca74db7c99597dd5cc112d579c195fd3d1754f8b18137615352edee1e011c48.png" src="../_images/cca74db7c99597dd5cc112d579c195fd3d1754f8b18137615352edee1e011c48.png" />
 </div>
 </div>
 </section>

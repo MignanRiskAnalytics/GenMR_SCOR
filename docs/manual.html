@@ -85,6 +85,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.topo"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.topo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.par"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.par</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.T0_day"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0_day</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
@@ -95,7 +96,6 @@
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.calc_z_freeze"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_freeze()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.calc_z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_tropopause()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.z_freezinglevel"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_freezinglevel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#GenMR.environment.EnvLayer_atmo.z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_tropopause</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.EnvLayer_energy"><code class="docutils literal notranslate"><span class="pre">EnvLayer_energy</span></code></a><ul>
@@ -285,7 +285,6 @@
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_SS_Bathtub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel()</span></code></a></li>
 </ul>
 </li>
@@ -392,6 +391,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.sample_x_AR1process"><code class="docutils literal notranslate"><span class="pre">sample_x_AR1process()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
@@ -571,7 +571,7 @@ defined as classes or methods.</p>
 <dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-12-11</p>
+<dd class="field-odd"><p>2026-12-12</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -634,15 +634,31 @@ defined as classes or methods.</p>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Environmental layer representing atmospheric properties over a raster grid.</p>
 <p>The state variable is near-surface air temperature <cite>T</cite>. IN CONSTRUCTION</p>
+<p>Space-time resolution:
+- Sea-level reference temperature <cite>T0_day</cite>: daily (Ndoy = 365, no leap year), single location</p>
+<blockquote>
+<div><p>(latitude of the grid), used for daily events (e.g., heatwaves, droughts, rainstorms).</p>
+</div></blockquote>
+<ul class="simple">
+<li><p>Spatial fields <cite>T</cite> and <cite>p</cite>: monthly (12 layers) on the (ny, nx) grid, built from the monthly
+mean of <cite>T0_day</cite> and the topography. Daily spatial fields are not stored for memory reasons.</p></li>
+</ul>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>topo</strong> (<a class="reference internal" href="#GenMR.environment.EnvLayer_topo" title="GenMR.environment.EnvLayer_topo"><em>EnvLayer_topo</em></a>) – The topography layer used as reference for the atmosphere layer.</p></li>
 <li><p><strong>par</strong> (<em>dict</em>) – <p>Dictionary of parameters for the atmosphere layer. Expected keys include:
-- ‘month’ : int</p>
+- ‘lapse_rate_degC/km’ : float</p>
 <blockquote>
-<div><p>Calendar month (1 = January, 12 = December). Used to compute the seasonal phase.</p>
+<div><p>Temperature lapse rate (°C/km).</p>
 </div></blockquote>
+<ul>
+<li><dl class="simple">
+<dt>’p0_kPa’<span class="classifier">float</span></dt><dd><p>Mean sea-level atmospheric pressure (kPa).</p>
+</dd>
+</dl>
+</li>
+</ul>
 </p></li>
 </ul>
 </dd>
@@ -683,7 +699,7 @@ defined as classes or methods.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.grid">
 <span class="sig-name descname"><span class="pre">grid</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.grid" title="Link to this definition"></a></dt>
-<dd><p>Grid associated with the topography layer.</p>
+<dd><p>Grid associated with the topography layer (provides lat_deg).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference internal" href="#GenMR.environment.RasterGrid" title="GenMR.environment.RasterGrid">RasterGrid</a></p>
@@ -692,12 +708,23 @@ defined as classes or methods.</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.T0">
-<span class="sig-name descname"><span class="pre">T0</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.T0" title="Link to this definition"></a></dt>
-<dd><p>Reference near-surface air temperature at z=0.</p>
+<dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.T0_day">
+<span class="sig-name descname"><span class="pre">T0_day</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.T0_day" title="Link to this definition"></a></dt>
+<dd><p>Daily reference near-surface air temperature (°C) at z=0 (EBCM), one value per day of year.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>float</p>
+<dd class="field-odd"><p>ndarray, shape (365,)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.T0">
+<span class="sig-name descname"><span class="pre">T0</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.T0" title="Link to this definition"></a></dt>
+<dd><p>Monthly mean of <cite>T0_day</cite> (°C) at z=0, one value per calendar month.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray, shape (12,)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -705,10 +732,10 @@ defined as classes or methods.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.T">
 <span class="sig-name descname"><span class="pre">T</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.T" title="Link to this definition"></a></dt>
-<dd><p>Near-surface air temperature at z(x,y).</p>
+<dd><p>Monthly near-surface air temperature (°C) at z(x,y), from <cite>T0</cite> and the lapse rate.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray, shape (grid.nx, grid.ny)</p>
+<dd class="field-odd"><p>ndarray, shape (12, grid.ny, grid.nx)</p>
 </dd>
 </dl>
 </dd></dl>
@@ -727,7 +754,7 @@ defined as classes or methods.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.p">
 <span class="sig-name descname"><span class="pre">p</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.p" title="Link to this definition"></a></dt>
-<dd><p>Surface pressure (kPa) at z(x,y), hydrostatic from (T0, p0) at z=0.</p>
+<dd><p>Monthly surface pressure (kPa) at z(x,y), hydrostatic from (T0, p0) at z=0.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>ndarray, shape (12, grid.ny, grid.nx)</p>
@@ -901,11 +928,6 @@ as its impact is negligible.</p></li>
 <dl class="py property">
 <dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.z_freezinglevel">
 <em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">z_freezinglevel</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.z_freezinglevel" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="GenMR.environment.EnvLayer_atmo.z_tropopause">
-<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">z_tropopause</span></span><a class="headerlink" href="#GenMR.environment.EnvLayer_atmo.z_tropopause" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2579,40 +2601,20 @@ Environment and Planning B: Planning and Design, 36, 602-624</p>
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GenMR.environment.</span></span><span class="sig-name descname"><span class="pre">RasterGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">par</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.environment.RasterGrid" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Define the coordinates (x, y) of the square pixels of a 2D raster grid.</p>
-<p class="rubric">Notes</p>
-<p>If <cite>x0</cite>, <cite>xbuffer</cite>, <cite>ybuffer</cite>, and/or <cite>lat_deg</cite> are not provided by the user,
-they are set to defaults: <cite>x0 = xmin</cite>, <cite>xbuffer = 0</cite>, <cite>ybuffer = 0</cite>, <cite>lat_deg = 45</cite>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>par</strong> (<em>dict</em>) – Dictionary containing the input parameters:
-- w (float)        : Pixel width in km
-- xmin (float)     : Minimum abscissa of buffer box
-- xmax (float)     : Maximum abscissa of buffer box
-- ymin (float)     : Minimum ordinate of buffer box
-- ymax (float)     : Maximum ordinate of buffer box
-- xbuffer (float, optional) : Buffer width in x direction (default 0)
-- ybuffer (float, optional) : Buffer width in y direction (default 0)
-- x0 (float, optional)      : Abscissa of reference N-S coastline (default xmin)
-- lat_deg (float, optional) : Latitude at center of grid (default 45)</p>
+- w (float) : Pixel width in km
+- xmin (float) : Minimum abscissa of buffer box
+- xmax (float) : Maximum abscissa of buffer box
+- ymin (float) : Minimum ordinate of buffer box
+- ymax (float) : Maximum ordinate of buffer box
+- xbuffer (float) : Buffer width in x direction
+- ybuffer (float) : Buffer width in y direction
+- x0 (float) : Abscissa of reference N-S coastline
+- lat_deg (float) : Latitude at center of grid</p>
 </dd>
 </dl>
-<p class="rubric">Examples</p>
-<p>Create a grid</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span> <span class="o">=</span> <span class="n">RasterGrid</span><span class="p">({</span><span class="s1">&#39;w&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;xmin&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;xmax&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;ymin&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;ymax&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span><span class="o">.</span><span class="n">x</span>
-<span class="go">array([0., 1., 2.])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span><span class="o">.</span><span class="n">y</span>
-<span class="go">array([0., 1., 2., 3.])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span><span class="o">.</span><span class="n">xx</span>
-<span class="go">array([[0., 0., 0., 0.],</span>
-<span class="go">       [1., 1., 1., 1.],</span>
-<span class="go">       [2., 2., 2., 2.]])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span><span class="o">.</span><span class="n">yy</span>
-<span class="go">array([[0., 1., 2., 3.],</span>
-<span class="go">       [0., 1., 2., 3.],</span>
-<span class="go">       [0., 1., 2., 3.]])</span>
-</pre></div>
-</div>
 </dd></dl>
 
 <dl class="py function">
@@ -2766,7 +2768,7 @@ variables, and continuous variables display colorbars.</p>
 <li><p><strong>envLayer</strong> (<em>object</em>) – Instance of an environmental layer class (e.g., EnvLayer_topo, EnvLayer_atmo, EnvLayer_soil, EnvLayer_natLand, EnvLayer_urbLand).</p></li>
 <li><p><strong>attr</strong> (<em>str</em>) – Name of the attribute to plot. Examples:
 - Topography: ‘z’, ‘slope’, ‘aspect’
-- Topography: ‘T’
+- Atmosphere: ‘T’
 - Soil: ‘h’, ‘FS’
 - Natural/Urban Land: ‘S’, ‘roadNet’, ‘bldg_blockValue’, ‘built_yr’, ‘industrialZones’</p></li>
 <li><p><strong>hillshading_z</strong> (<em>ndarray</em><em>, </em><em>optional</em>) – 2D array of elevation values for hillshading overlay. Default is empty string, meaning no hillshading.</p></li>
@@ -3704,38 +3706,6 @@ Higher-Order Changes. J. Climate 35, 387-403.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.sample_T_AR1process">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_T_AR1process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process" title="Link to this definition"></a></dt>
-<dd><p>Generate a stationary AR(1) time series around a time-varying (or constant) mean.</p>
-<p>This function simulates an autoregressive process of order 1 (AR(1))
-with Gaussian innovations and mean reversion toward a time-varying (or constant) mean μ.</p>
-<p>The process follows:</p>
-<div class="math notranslate nohighlight">
-\[T_t = \mu_t + \phi (T_{t-1} - \mu_{t-1}) + \epsilon_t,\]</div>
-<p>where epsilon_t sim mathcal{N}(0, sigma^2). When mu is scalar, this reduces
-to a constant-mean AR(1) process.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>mu</strong> (<em>float</em><em> or </em><em>ndarray</em><em> of </em><em>shape</em><em> (</em><em>N</em><em>,</em><em>)</em>) – Equilibrium mean (long-term average state of the process). Can be a single
-constant value, or an array giving a different mean at each timestep
-(e.g. a monthly-varying advective offset).</p></li>
-<li><p><strong>N</strong> (<em>int</em>) – Length of the time series to generate.</p></li>
-<li><p><strong>phi</strong> (<em>float</em>) – AR(1) persistence parameter.</p></li>
-<li><p><strong>sigma</strong> (<em>float</em>) – Standard deviation of the Gaussian innovation term.</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Random seed for reproducibility.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>T</strong> – Simulated AR(1) time series.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray of shape (N,)</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel">
 <em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_T_advectivemodel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu0_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel" title="Link to this definition"></a></dt>
 <dd><p>Sample stochastic temperatures from the 3-Gaussian advective PDF according to Tamarin-Brodsky et al. (2022).
@@ -4387,15 +4357,15 @@ precipitation using a constant precipitation efficiency.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>Ti</strong> (<em>array_like</em>) – Near-surface air temperature (°C).</p></li>
 <li><p><strong>w</strong> (<em>array_like</em>) – Vertical velocity profile (positive upward, m/s).</p></li>
-<li><p><strong>par</strong> (<em>dict</em>) – <p>Dictionary of physical parameters with required keys:</p>
+<li><p><strong>par</strong> (<em>dict</em>) – <p>Atmosphere layer parameters with required keys:</p>
 <dl class="simple">
-<dt>lapse_rate<span class="classifier">float</span></dt><dd><p>Environmental lapse rate (K/km).</p>
+<dt>lapse_rate_degC/km<span class="classifier">float</span></dt><dd><p>Environmental lapse rate (°C/km).</p>
 </dd>
-<dt>p0<span class="classifier">float</span></dt><dd><p>Surface pressure (kPa).</p>
+<dt>p0_kPa<span class="classifier">float</span></dt><dd><p>Surface pressure (kPa).</p>
 </dd>
 <dt>eta_rain<span class="classifier">float</span></dt><dd><p>Precipitation efficiency (dimensionless).</p>
 </dd>
-<dt>zmax_km<span class="classifier">float</span></dt><dd><p>Tropopause altitude (km).</p>
+<dt>z_tropopause_km<span class="classifier">float</span></dt><dd><p>Tropopause altitude (km).</p>
 </dd>
 </dl>
 </p></li>
@@ -4817,7 +4787,7 @@ core GenMR workflows by streamlining data handling, computation, and visualisati
 <dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-10-08</p>
+<dd class="field-odd"><p>2026-12-12</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -5503,6 +5473,45 @@ arrays, km).</p></li>
 <dt class="sig sig-object py" id="GenMR.utils.sample_stretched">
 <span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_stretched</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Smin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lbd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_stretched" title="Link to this definition"></a></dt>
 <dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="GenMR.utils.sample_x_AR1process">
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_x_AR1process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nspin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_x_AR1process" title="Link to this definition"></a></dt>
+<dd><p>Generate a stationary AR(1) time series around a time-varying (or constant) mean.</p>
+<p>The process follows:</p>
+<div class="math notranslate nohighlight">
+\[x_t = \mu_t + d_t, \qquad d_t = \phi\, d_{t-1} + \epsilon_t,\]</div>
+<p>where <span class="math notranslate nohighlight">\(\epsilon_t \sim \mathcal{N}(0, \sigma^2)\)</span>, i.e. a deviation d_t mean-reverting
+to zero around the mean <span class="math notranslate nohighlight">\(\mu_t\)</span> (scalar or time series). The stationary std. dev. of
+d_t is <span class="math notranslate nohighlight">\(\sigma / \sqrt{1 - \phi^2}\)</span>; for a unit-variance process use
+<span class="math notranslate nohighlight">\(\sigma = \sqrt{1 - \phi^2}\)</span>.</p>
+<p>The recursion starts from d = 0, so the first values are not yet stationary (variance
+<span class="math notranslate nohighlight">\(\sigma^2\)</span> instead of <span class="math notranslate nohighlight">\(\sigma^2 / (1 - \phi^2)\)</span>). To remove this transient, the
+process is run for <code class="docutils literal notranslate"><span class="pre">nspin</span></code> extra steps (spin-up) which are discarded. The memory of the
+initial condition decays as <span class="math notranslate nohighlight">\(\phi^t\)</span> (e-folding time <span class="math notranslate nohighlight">\(1 / (1 - |\phi|)\)</span>), so by
+default <code class="docutils literal notranslate"><span class="pre">nspin</span></code> = 5 e-folding times, which leaves &lt; 1% of the initial condition.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mu</strong> (<em>float</em><em> or </em><em>ndarray</em><em> of </em><em>shape</em><em> (</em><em>N</em><em>,</em><em>)</em>) – Equilibrium mean (long-term average state of the process). Can be a single
+constant value, or an array giving a different mean at each timestep
+(e.g. a monthly-varying advective offset).</p></li>
+<li><p><strong>N</strong> (<em>int</em>) – Length of the time series to generate.</p></li>
+<li><p><strong>phi</strong> (<em>float</em>) – AR(1) persistence parameter, <a href="#id1"><span class="problematic" id="id2">|phi|</span></a> &lt; 1.</p></li>
+<li><p><strong>sigma</strong> (<em>float</em>) – Standard deviation of the Gaussian innovation term.</p></li>
+<li><p><strong>nspin</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of spin-up steps discarded before the series starts
+(default: ceil(5 / (1 - <a href="#id3"><span class="problematic" id="id4">|phi|</span></a>))).</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Random seed for reproducibility.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>x</strong> – Simulated AR(1) time series.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray of shape (N,)</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.save_class2pickle">

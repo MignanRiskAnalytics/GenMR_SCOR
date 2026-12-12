@@ -85,6 +85,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.topo"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.topo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.par"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.par</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0_day"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0_day</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
@@ -95,7 +96,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_z_freeze"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_freeze()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_tropopause()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.z_freezinglevel"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_freezinglevel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_tropopause</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_energy"><code class="docutils literal notranslate"><span class="pre">EnvLayer_energy</span></code></a><ul>
@@ -285,7 +285,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_SS_Bathtub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel()</span></code></a></li>
 </ul>
 </li>
@@ -392,6 +391,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_x_AR1process"><code class="docutils literal notranslate"><span class="pre">sample_x_AR1process()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
@@ -537,7 +537,7 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-11<br />
+<strong>Last Updated:</strong> 2026-12-12<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>Once a virtual environment has been generated (see previous tutorial), stochastic events are modelled to populate it. Table 1 lists the perils included in version 1.1.2.</p>
 <br>
@@ -825,7 +825,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/cf97154deb6a272720162ab8e5dd0990b6f8c87c2b56d45f2dbfb5387610d601.png" src="../_images/cf97154deb6a272720162ab8e5dd0990b6f8c87c2b56d45f2dbfb5387610d601.png" />
+<img alt="../_images/5aebd4c3948cdc5399c8ad66a184f53a67338505985801a2f13aabe18a192614.png" src="../_images/5aebd4c3948cdc5399c8ad66a184f53a67338505985801a2f13aabe18a192614.png" />
 </div>
 </div>
 <p>Note that the configuration of the digital template environment may be changed through Tutorial 1.</p>
@@ -853,13 +853,15 @@
 <span class="c1"># define new perils (&#39;EQ&#39;, &#39;FF&#39;, &#39;VE&#39; already initiated in Tutorial 1)</span>
 <span class="c1">## NATURAL ##</span>
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;AI&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;impact&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">}</span>     <span class="c1"># random uniform asteroid impacts (point sources)</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;supercell&#39;</span><span class="p">,</span>           <span class="c1"># as trigger of lightnings and tornadoes</span>
                  <span class="s1">&#39;R_km&#39;</span><span class="p">:</span> <span class="mf">10.</span><span class="p">,</span>                     <span class="c1"># path conditioned on tornado path (better constrained)</span>
                  <span class="s1">&#39;dH_CS2tropopause_km&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">,</span>       <span class="c1"># distance between cloud top and tropopause (km)</span>
-                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">],</span>
+                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">,</span>
                  <span class="s1">&#39;vforward_m/s&#39;</span><span class="p">:</span> <span class="mf">20.</span>              <span class="c1"># forward storm speed (m/s)</span>
                 <span class="p">}</span>
-<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">][</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">z_tropopause</span> <span class="o">-</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">][</span><span class="s1">&#39;dH_CS2tropopause_km&#39;</span><span class="p">]</span> <span class="c1"># size as cloud top height (km)</span>
+<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">][</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;z_tropopause_km&#39;</span><span class="p">]</span> <span class="o">-</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">][</span><span class="s1">&#39;dH_CS2tropopause_km&#39;</span><span class="p">]</span>
+                                                  <span class="c1"># size as cloud top height (km)</span>
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;soil&#39;</span><span class="p">,</span>
                  <span class="s1">&#39;hw_th&#39;</span><span class="p">:</span> <span class="mf">.4</span><span class="p">,</span>                     <span class="c1"># Dr threshold: % of plant-available water capacity hw_awc_m</span>
                                                   <span class="c1"># i.e., agricultural Dr: water stress and yield losses begin </span>
@@ -867,37 +869,50 @@
                                                   <span class="c1"># FAO-56 depletion fraction p = 1 - hw_th = .6)</span>
                  <span class="s1">&#39;Si_mo&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span>              <span class="c1"># Fixed event sizes (months) - for sake of illustration</span>
                  <span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">:</span> <span class="mf">.55</span><span class="p">,</span>            <span class="c1"># Temp. std. dev. - value from Olonscheck et al. (2021)</span>
-                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]}</span>
+                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">}</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;atmosphere&#39;</span><span class="p">,</span>
                  <span class="s1">&#39;T_th&#39;</span><span class="p">:</span> <span class="mf">35.</span><span class="p">,</span>                     <span class="c1"># Minimum temperature threshold (°C)</span>
                  <span class="s1">&#39;Dt_da&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>                      <span class="c1"># Minimum duration (days)</span>
-                 <span class="s1">&#39;Si_da&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>                <span class="c1"># Fixed event sizes (days) - for sake of illustration</span>
+                 <span class="s1">&#39;Si_da&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">14</span><span class="p">],</span>             <span class="c1"># Fixed event sizes (days)</span>
                  <span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">:</span> <span class="mf">.55</span><span class="p">,</span>            <span class="c1"># Temp. std. dev. - value from Olonscheck et al. (2021)</span>
-                 <span class="s1">&#39;T_AR1&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">.8</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span>              <span class="c1"># AR(1) process 0: corr. phi, 1: std dev</span>
-                 <span class="s1">&#39;Dt_max_da&#39;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>                 <span class="c1"># for Tutorial 2: HW defined over a month max</span>
-                 <span class="s1">&#39;month&#39;</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span>                      <span class="c1"># Calendar month (July = 7) when heatwave occurrence explored</span>
-                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]}</span>
+                 <span class="s1">&#39;block_days&#39;</span><span class="p">:</span> <span class="mf">10.</span><span class="p">,</span>               <span class="c1"># Mean persistence of a synoptic regime (days)</span>
+                 <span class="s1">&#39;AR1&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">.8</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">],</span>              <span class="c1"># AR(1) process 0: corr. phi, 1: std dev</span>
+                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">,</span>
+                 <span class="s1">&#39;Dt_max_da&#39;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>                 <span class="c1"># TMP for Tutorial 2: HW defined over a month max</span>
+                 <span class="s1">&#39;month&#39;</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span>                      <span class="c1"># TMP calendar month (July = 7) when HW occurrence explored </span>
+                <span class="p">}</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Li&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;supercell&#39;</span><span class="p">}</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;terrain&#39;</span><span class="p">}</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;PI&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;crops&#39;</span><span class="p">,</span>
                  <span class="s1">&#39;Si_yieldloss&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">50</span><span class="p">,</span><span class="mi">65</span><span class="p">],</span>         <span class="c1"># event size def. as mean crop loss %tage in entire region</span>
                  <span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">:</span> <span class="mf">.55</span><span class="p">,</span>            <span class="c1"># Temp. std. dev. - value from Olonscheck et al. (2021)</span>
                  <span class="s1">&#39;month&#39;</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span>                      <span class="c1"># Calendar month (July = 7) when pest occurrence explored</span>
                  <span class="s1">&#39;Tmin_compute&#39;</span><span class="p">:</span> <span class="mf">30.</span><span class="p">,</span>             <span class="c1"># Minimum temperature (°C) to compute PI emergence</span>
-                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">],</span>
+                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">,</span>
                  <span class="s1">&#39;landuse&#39;</span><span class="p">:</span> <span class="n">urbLandLayer</span><span class="o">.</span><span class="n">S</span><span class="o">.</span><span class="n">copy</span><span class="p">()}</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;atmosphere&#39;</span><span class="p">,</span>          <span class="c1"># as trigger of landslides</span>
                  <span class="s1">&#39;duration&#39;</span><span class="p">:</span> <span class="mi">24</span><span class="p">}</span>                  <span class="c1"># (hr) to calc. soil wetness that triggers LS &amp; FF discharge</span>
                                                   <span class="c1"># somewhat ad-hoc, see Tutorial 3 for heavy rain (HR) model</span>
 
-<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;SS&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;coastline&#39;</span><span class="p">}</span>
+<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;SS&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;coastline&#39;</span><span class="p">,</span>
+                 <span class="s1">&#39;bathy&#39;</span><span class="p">:</span> <span class="s1">&#39;New York harbor&#39;</span><span class="p">}</span>      <span class="c1"># &#39;generic&#39; (Saffir-Simpson, Mignan, 2024:eq. 2.16)</span>
+                                                  <span class="c1"># &#39;New York harbor&#39; (eq. in Mignan, 2024:fig. 2.7)</span>
 <span class="n">SS_src_xi</span><span class="p">,</span> <span class="n">SS_src_yi</span> <span class="o">=</span> <span class="n">topoLayer</span><span class="o">.</span><span class="n">coastline_coord</span>
 <span class="n">src</span><span class="o">.</span><span class="n">SS_char</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="n">SS_src_xi</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">:</span> <span class="n">SS_src_yi</span><span class="p">}</span>
-
+    
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;TC&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;stormtrack&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>  <span class="c1"># pseudo-random track sources moving from West to East</span>
                  <span class="s1">&#39;npt&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>      <span class="c1"># number of points along track, which crosses the grid from West to East</span>
                  <span class="s1">&#39;max_dev&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>   <span class="c1"># random uniform deviation along the y-axis at each track point</span>
-                 <span class="s1">&#39;bin_km&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">}</span>   <span class="c1"># track spatial resolution</span>
+                 <span class="s1">&#39;bin_km&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">,</span>                    <span class="c1"># track spatial resolution</span>
+                 <span class="s1">&#39;vforward_m/s&#39;</span><span class="p">:</span> <span class="mf">10.</span><span class="p">,</span>             <span class="c1"># forward storm speed (m/s)</span>
+                 <span class="s1">&#39;pn_mbar&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;p0_kPa&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">10.</span><span class="p">,</span>            <span class="c1"># ambient pressure (mbar)</span>
+                 <span class="s1">&#39;B_Holland&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>                  <span class="c1"># Holland&#39;s parameter (see Fig. 2.10 of textbook)</span>
+                 <span class="s1">&#39;lat_deg&#39;</span><span class="p">:</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">}</span>         <span class="c1"># average latitude of digital template (see Tutorial 1)</span>
 
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;To&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;vortexline&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span>  <span class="c1"># random uniform vortex-line initiation points</span>
                  <span class="s1">&#39;seed_xmax&#39;</span><span class="p">:</span> <span class="mf">30.</span><span class="p">,</span>                <span class="c1"># initiates within [xmin+xbuffer, seed_xmax], i.e. warmer area</span>
@@ -906,9 +921,12 @@
                  <span class="s1">&#39;L_alpha_beta_Lmax_EF3&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">.744</span><span class="p">,</span> <span class="mf">2.87</span><span class="p">,</span> <span class="mf">100.</span><span class="p">],</span>
                  <span class="s1">&#39;L_alpha_beta_Lmax_EF4&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.077</span><span class="p">,</span> <span class="mf">2.36</span><span class="p">,</span> <span class="mf">100.</span><span class="p">],</span>
                  <span class="s1">&#39;L_alpha_beta_Lmax_EF5&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.222</span><span class="p">,</span> <span class="mf">1.767</span><span class="p">,</span> <span class="mf">100.</span><span class="p">],</span>
-                 <span class="s1">&#39;bin_km&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">}</span>   <span class="c1"># line spatial resolution</span>
+                 <span class="s1">&#39;bin_km&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">,</span>                    <span class="c1"># line spatial resolution</span>
+                 <span class="s1">&#39;Rmax_m&#39;</span><span class="p">:</span> <span class="mf">300.</span><span class="p">}</span>                  <span class="c1"># user-defined, independent of EF scale since no model available</span>
+                                                  <span class="c1">#      (high value used for illustration)</span>
 
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;WF&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;forest&#39;</span><span class="p">}</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;WS&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;atmosphere&#39;</span><span class="p">}</span>          <span class="c1"># area source instead of track source due to lack of simple model</span>
                                                   <span class="c1"># constant vmax for all (x,y) reasonable because grid small</span>
 
@@ -916,6 +934,7 @@
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;BO&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;power grid&#39;</span><span class="p">,</span>
                  <span class="s1">&#39;tolerance&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>                  <span class="c1"># tolerance to overload (≥ 0)</span>
                  <span class="s1">&#39;min_capacity_MW&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">}</span>           <span class="c1"># minimum powergrid branch capacity</span>
+
 <span class="n">CI_x</span><span class="p">,</span> <span class="n">CI_y</span> <span class="o">=</span> <span class="n">energyLayer</span><span class="o">.</span><span class="n">CI_refinery</span><span class="o">.</span><span class="n">centroid</span>
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Ex&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;refinery&#39;</span><span class="p">,</span> <span class="s1">&#39;N&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="n">CI_x</span><span class="p">,</span> <span class="s1">&#39;y&#39;</span><span class="p">:</span> <span class="n">CI_y</span><span class="p">}</span>  <span class="c1"># harbor refinery as source of explosions</span>
 
@@ -938,6 +957,7 @@
 
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Sf&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;urban footprint&#39;</span><span class="p">,</span>
                  <span class="s1">&#39;MDR_th&#39;</span><span class="p">:</span> <span class="mf">.6</span><span class="p">}</span>                    <span class="c1"># Sf when CIs (e.g., hospitals) when buildings heavily damaged</span>
+
 <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;SU&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;object&#39;</span><span class="p">:</span> <span class="s1">&#39;population&#39;</span><span class="p">,</span>
                  <span class="c1">## seed ##</span>
                  <span class="s1">&#39;Maslow_w&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">.2</span><span class="p">,</span><span class="mf">.3</span><span class="p">,</span><span class="mf">.5</span><span class="p">],</span>          <span class="c1"># weights for job loss, safety loss, food loss</span>
@@ -956,7 +976,8 @@
                  <span class="s1">&#39;plot_steps&#39;</span><span class="p">:</span> <span class="kc">True</span>
                 <span class="p">}</span>
 
-<span class="n">GenMR_perils</span><span class="o">.</span><span class="n">plot_src</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">hillshading_z</span> <span class="o">=</span> <span class="n">topoLayer</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">file_ext</span> <span class="o">=</span> <span class="s1">&#39;jpg&#39;</span><span class="p">)</span>
+<span class="n">GenMR_perils</span><span class="o">.</span><span class="n">plot_src</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">hillshading_z</span> <span class="o">=</span> <span class="n">topoLayer</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">file_ext</span> <span class="o">=</span> <span class="s1">&#39;jpg&#39;</span><span class="p">)</span>    <span class="c1"># overwrite src file of tutorial 1</span>
+<span class="n">GenMR_utils</span><span class="o">.</span><span class="n">save_class2pickle</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">filename</span> <span class="o">=</span> <span class="s1">&#39;src&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -995,6 +1016,7 @@
     <span class="s1">&#39;primary&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;AI&#39;</span><span class="p">,</span><span class="s1">&#39;EQ&#39;</span><span class="p">,</span><span class="s1">&#39;RS&#39;</span><span class="p">,</span><span class="s1">&#39;TC&#39;</span><span class="p">,</span><span class="s1">&#39;To&#39;</span><span class="p">,</span><span class="s1">&#39;VE&#39;</span><span class="p">,</span><span class="s1">&#39;WF&#39;</span><span class="p">,</span><span class="s1">&#39;WS&#39;</span><span class="p">],</span>
     <span class="s1">&#39;special&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;CS&#39;</span><span class="p">,</span><span class="s1">&#39;Dr&#39;</span><span class="p">,</span><span class="s1">&#39;HW&#39;</span><span class="p">,</span><span class="s1">&#39;PI&#39;</span><span class="p">],</span>
     <span class="s1">&#39;secondary&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;FF&#39;</span><span class="p">,</span><span class="s1">&#39;Li&#39;</span><span class="p">,</span><span class="s1">&#39;LS&#39;</span><span class="p">,</span><span class="s1">&#39;SS&#39;</span><span class="p">,</span> <span class="s1">&#39;Ex&#39;</span><span class="p">],</span>
+    
     <span class="c1"># primary perils</span>
     <span class="s1">&#39;AI&#39;</span><span class="p">:{</span>
         <span class="s1">&#39;Nstoch&#39;</span><span class="p">:</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;AI&#39;</span><span class="p">][</span><span class="s1">&#39;N&#39;</span><span class="p">],</span> <span class="s1">&#39;Sunit&#39;</span><span class="p">:</span> <span class="s1">&#39;Bolide energy $E$ (kton)&#39;</span><span class="p">,</span>
@@ -1056,6 +1078,7 @@
         <span class="s1">&#39;calibration_source&#39;</span><span class="p">:</span> <span class="s1">&#39;Copernicus 1986-2011 Synthetic windstorm events for Europe&#39;</span><span class="p">,</span>
         <span class="s1">&#39;reference&#39;</span><span class="p">:</span> <span class="s1">&#39;10.24381/cds.ce973f02&#39;</span>
     <span class="p">},</span>
+    
     <span class="c1"># special perils</span>
     <span class="s1">&#39;CS&#39;</span><span class="p">:{</span>                <span class="c1"># CS triggers To but To param better constrained, backpropagating to CS</span>
         <span class="s1">&#39;Nstoch&#39;</span><span class="p">:</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;To&#39;</span><span class="p">][</span><span class="s1">&#39;N&#39;</span><span class="p">]</span>
@@ -1386,7 +1409,7 @@
       <td>HW</td>
       <td>atmosphere</td>
       <td>HW1</td>
-      <td>7.000000</td>
+      <td>3.000000</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -1394,11 +1417,19 @@
       <td>HW</td>
       <td>atmosphere</td>
       <td>HW2</td>
-      <td>14.000000</td>
+      <td>7.000000</td>
       <td>NaN</td>
     </tr>
     <tr>
       <th>35</th>
+      <td>HW</td>
+      <td>atmosphere</td>
+      <td>HW3</td>
+      <td>14.000000</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>36</th>
       <td>PI</td>
       <td>crops</td>
       <td>PI1</td>
@@ -1406,7 +1437,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>36</th>
+      <th>37</th>
       <td>PI</td>
       <td>crops</td>
       <td>PI2</td>
@@ -1414,7 +1445,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>37</th>
+      <th>38</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS1</td>
@@ -1422,7 +1453,7 @@
       <td>1.000793e-03</td>
     </tr>
     <tr>
-      <th>38</th>
+      <th>39</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS2</td>
@@ -1430,7 +1461,7 @@
       <td>8.172054e-05</td>
     </tr>
     <tr>
-      <th>39</th>
+      <th>40</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS3</td>
@@ -1438,7 +1469,7 @@
       <td>4.562873e-06</td>
     </tr>
     <tr>
-      <th>40</th>
+      <th>41</th>
       <td>TC</td>
       <td>stormtrack1</td>
       <td>TC1</td>
@@ -1446,7 +1477,7 @@
       <td>2.841439e-04</td>
     </tr>
     <tr>
-      <th>41</th>
+      <th>42</th>
       <td>TC</td>
       <td>stormtrack2</td>
       <td>TC2</td>
@@ -1454,7 +1485,7 @@
       <td>1.637893e-04</td>
     </tr>
     <tr>
-      <th>42</th>
+      <th>43</th>
       <td>TC</td>
       <td>stormtrack3</td>
       <td>TC3</td>
@@ -1462,7 +1493,7 @@
       <td>4.064719e-05</td>
     </tr>
     <tr>
-      <th>43</th>
+      <th>44</th>
       <td>TC</td>
       <td>stormtrack4</td>
       <td>TC4</td>
@@ -1470,7 +1501,7 @@
       <td>4.064719e-05</td>
     </tr>
     <tr>
-      <th>44</th>
+      <th>45</th>
       <td>TC</td>
       <td>stormtrack5</td>
       <td>TC5</td>
@@ -1478,7 +1509,7 @@
       <td>3.110718e-05</td>
     </tr>
     <tr>
-      <th>45</th>
+      <th>46</th>
       <td>To</td>
       <td>vortexline1</td>
       <td>To1</td>
@@ -1486,7 +1517,7 @@
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>46</th>
+      <th>47</th>
       <td>To</td>
       <td>vortexline2</td>
       <td>To2</td>
@@ -1494,7 +1525,7 @@
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>47</th>
+      <th>48</th>
       <td>To</td>
       <td>vortexline3</td>
       <td>To3</td>
@@ -1502,7 +1533,7 @@
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>48</th>
+      <th>49</th>
       <td>To</td>
       <td>vortexline4</td>
       <td>To4</td>
@@ -1510,7 +1541,7 @@
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>49</th>
+      <th>50</th>
       <td>To</td>
       <td>vortexline5</td>
       <td>To5</td>
@@ -1518,7 +1549,7 @@
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>50</th>
+      <th>51</th>
       <td>To</td>
       <td>vortexline6</td>
       <td>To6</td>
@@ -1526,7 +1557,7 @@
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>51</th>
+      <th>52</th>
       <td>To</td>
       <td>vortexline7</td>
       <td>To7</td>
@@ -1534,7 +1565,7 @@
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>52</th>
+      <th>53</th>
       <td>To</td>
       <td>vortexline8</td>
       <td>To8</td>
@@ -1542,7 +1573,7 @@
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>53</th>
+      <th>54</th>
       <td>To</td>
       <td>vortexline9</td>
       <td>To9</td>
@@ -1550,7 +1581,7 @@
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>54</th>
+      <th>55</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE1</td>
@@ -1558,7 +1589,7 @@
       <td>7.303024e-07</td>
     </tr>
     <tr>
-      <th>55</th>
+      <th>56</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE2</td>
@@ -1566,7 +1597,7 @@
       <td>3.415881e-07</td>
     </tr>
     <tr>
-      <th>56</th>
+      <th>57</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE3</td>
@@ -1574,7 +1605,7 @@
       <td>1.597728e-07</td>
     </tr>
     <tr>
-      <th>57</th>
+      <th>58</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF1</td>
@@ -1582,7 +1613,7 @@
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>58</th>
+      <th>59</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF2</td>
@@ -1590,7 +1621,7 @@
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>59</th>
+      <th>60</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF3</td>
@@ -1598,7 +1629,7 @@
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>60</th>
+      <th>61</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF4</td>
@@ -1606,7 +1637,7 @@
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>61</th>
+      <th>62</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF5</td>
@@ -1614,7 +1645,7 @@
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>62</th>
+      <th>63</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF6</td>
@@ -1622,7 +1653,7 @@
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>63</th>
+      <th>64</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF7</td>
@@ -1630,7 +1661,7 @@
       <td>5.158744e-03</td>
     </tr>
     <tr>
-      <th>64</th>
+      <th>65</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF8</td>
@@ -1638,7 +1669,7 @@
       <td>5.158744e-03</td>
     </tr>
     <tr>
-      <th>65</th>
+      <th>66</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF9</td>
@@ -1646,7 +1677,7 @@
       <td>5.158744e-03</td>
     </tr>
     <tr>
-      <th>66</th>
+      <th>67</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF10</td>
@@ -1654,7 +1685,7 @@
       <td>3.755478e-03</td>
     </tr>
     <tr>
-      <th>67</th>
+      <th>68</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS1</td>
@@ -1662,7 +1693,7 @@
       <td>2.741867e-03</td>
     </tr>
     <tr>
-      <th>68</th>
+      <th>69</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS2</td>
@@ -1670,7 +1701,7 @@
       <td>1.746819e-05</td>
     </tr>
     <tr>
-      <th>69</th>
+      <th>70</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo1</td>
@@ -1678,7 +1709,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>70</th>
+      <th>71</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo2</td>
@@ -1686,7 +1717,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>71</th>
+      <th>72</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo3</td>
@@ -1694,7 +1725,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>72</th>
+      <th>73</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo4</td>
@@ -1702,7 +1733,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>73</th>
+      <th>74</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo5</td>
@@ -1710,7 +1741,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>74</th>
+      <th>75</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo6</td>
@@ -1718,7 +1749,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>75</th>
+      <th>76</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo7</td>
@@ -1726,7 +1757,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>76</th>
+      <th>77</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo8</td>
@@ -1734,7 +1765,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>77</th>
+      <th>78</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo9</td>
@@ -1742,7 +1773,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>78</th>
+      <th>79</th>
       <td>Ex</td>
       <td>refinery</td>
       <td>Ex_fromCIf</td>
@@ -1750,7 +1781,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>79</th>
+      <th>80</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS1</td>
@@ -1758,7 +1789,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>80</th>
+      <th>81</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS2</td>
@@ -1766,7 +1797,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>81</th>
+      <th>82</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS3</td>
@@ -1774,7 +1805,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>82</th>
+      <th>83</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS1</td>
@@ -1782,7 +1813,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>83</th>
+      <th>84</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS2</td>
@@ -1790,7 +1821,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>84</th>
+      <th>85</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS3</td>
@@ -1798,7 +1829,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>85</th>
+      <th>86</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS4</td>
@@ -1806,7 +1837,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>86</th>
+      <th>87</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS5</td>
@@ -1814,7 +1845,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>87</th>
+      <th>88</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS6</td>
@@ -1822,7 +1853,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>88</th>
+      <th>89</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS7</td>
@@ -1830,7 +1861,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>89</th>
+      <th>90</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS8</td>
@@ -1838,7 +1869,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>90</th>
+      <th>91</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS9</td>
@@ -1846,7 +1877,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>91</th>
+      <th>92</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS1</td>
@@ -1854,7 +1885,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>92</th>
+      <th>93</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS2</td>
@@ -1862,7 +1893,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>93</th>
+      <th>94</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS3</td>
@@ -1870,7 +1901,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>94</th>
+      <th>95</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC1</td>
@@ -1878,7 +1909,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>95</th>
+      <th>96</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC2</td>
@@ -1886,7 +1917,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>96</th>
+      <th>97</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC3</td>
@@ -1894,7 +1925,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>97</th>
+      <th>98</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC4</td>
@@ -1902,7 +1933,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>98</th>
+      <th>99</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC5</td>
@@ -1930,7 +1961,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|████████████| 100000/100000 [00:35&lt;00:00, 2801.28it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Simulating droughts: 100%|████████████| 100000/100000 [00:35&lt;00:00, 2811.51it/s]
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([0.14682, 0.06794, 0.00134])
@@ -2053,19 +2084,7 @@
 <p>The catalogue of hazard footprints is generated via the <code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator(()</span></code> class and is visualised with <code class="docutils literal notranslate"><span class="pre">plot_hazFootprints()</span></code>.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;TC&#39;</span><span class="p">][</span><span class="s1">&#39;vforward_m/s&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">10.</span>         <span class="c1"># forward storm speed (m/s)</span>
-<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;TC&#39;</span><span class="p">][</span><span class="s1">&#39;pn_mbar&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1005.</span>            <span class="c1"># ambient pressure (mbar) - NB: consider using atm. layer p0</span>
-<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;TC&#39;</span><span class="p">][</span><span class="s1">&#39;B_Holland&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>              <span class="c1"># Holland&#39;s parameter (see Fig. 2.10 of textbook)</span>
-<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;TC&#39;</span><span class="p">][</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span>     <span class="c1"># average latitude of digital template (see Tutorial 1)</span>
-
-<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;To&#39;</span><span class="p">][</span><span class="s1">&#39;Rmax_m&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">300.</span>              <span class="c1"># user-defined, independent of EF scale since no model available</span>
-                                            <span class="c1"># high value used for illustration</span>
-
-<span class="c1"># virtual region bathymetry characteristics for SS height given storm wind speed</span>
-<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;SS&#39;</span><span class="p">][</span><span class="s1">&#39;bathy&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;New York harbor&#39;</span>  <span class="c1"># &#39;generic&#39; (Saffir-Simpson, Mignan, 2024:eq. 2.16) </span>
-                                            <span class="c1"># &#39;New York harbor&#39; (eq. in Mignan, 2024:fig. 2.7)</span>
-
-<span class="c1">## TO ADD in a future version: site-specific conditions ##</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## TO ADD in a future version: site-specific conditions ##</span>
 <span class="c1"># surface friction -&gt; reduce windspeed (TC, WS)</span>
 <span class="c1"># soil amplification -&gt; increase ground shaking (EQ)</span>
 <span class="c1"># urban heat island -&gt; increase temperature (HW)</span>
@@ -2106,7 +2125,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/86e363856d60cd094f472b91bada8076f766baf00b90d1f75333d25cd3d412a8.png" src="../_images/86e363856d60cd094f472b91bada8076f766baf00b90d1f75333d25cd3d412a8.png" />
+<img alt="../_images/5f165a2b4e935a35b68f7d529b64e6d3c05b75c4fec45f20e0de1686a2db6110.png" src="../_images/5f165a2b4e935a35b68f7d529b64e6d3c05b75c4fec45f20e0de1686a2db6110.png" />
 </div>
 </div>
 <p><strong>Note:</strong> Observe the <code class="docutils literal notranslate"><span class="pre">TC</span></code> footprint boundary effect (cyclonic eye), which is due to the track artificially starting at <code class="docutils literal notranslate"><span class="pre">grid.xmin</span></code>.</p>
@@ -2421,19 +2440,27 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>HW</td>
       <td>atmosphere</td>
       <td>HW1</td>
-      <td>7.000000</td>
-      <td>5.100000e-03</td>
+      <td>3.000000</td>
+      <td>3.400000e-03</td>
     </tr>
     <tr>
       <th>34</th>
       <td>HW</td>
       <td>atmosphere</td>
       <td>HW2</td>
-      <td>14.000000</td>
-      <td>1.700000e-03</td>
+      <td>7.000000</td>
+      <td>4.000000e-03</td>
     </tr>
     <tr>
       <th>35</th>
+      <td>HW</td>
+      <td>atmosphere</td>
+      <td>HW3</td>
+      <td>14.000000</td>
+      <td>2.200000e-03</td>
+    </tr>
+    <tr>
+      <th>36</th>
       <td>PI</td>
       <td>crops</td>
       <td>PI1</td>
@@ -2441,7 +2468,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>3.950000e-03</td>
     </tr>
     <tr>
-      <th>36</th>
+      <th>37</th>
       <td>PI</td>
       <td>crops</td>
       <td>PI2</td>
@@ -2449,7 +2476,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>37</th>
+      <th>38</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS1</td>
@@ -2457,7 +2484,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.000793e-03</td>
     </tr>
     <tr>
-      <th>38</th>
+      <th>39</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS2</td>
@@ -2465,7 +2492,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>8.172054e-05</td>
     </tr>
     <tr>
-      <th>39</th>
+      <th>40</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS3</td>
@@ -2473,7 +2500,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>4.562873e-06</td>
     </tr>
     <tr>
-      <th>40</th>
+      <th>41</th>
       <td>TC</td>
       <td>stormtrack1</td>
       <td>TC1</td>
@@ -2481,7 +2508,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>2.841439e-04</td>
     </tr>
     <tr>
-      <th>41</th>
+      <th>42</th>
       <td>TC</td>
       <td>stormtrack2</td>
       <td>TC2</td>
@@ -2489,7 +2516,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.637893e-04</td>
     </tr>
     <tr>
-      <th>42</th>
+      <th>43</th>
       <td>TC</td>
       <td>stormtrack3</td>
       <td>TC3</td>
@@ -2497,7 +2524,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>4.064719e-05</td>
     </tr>
     <tr>
-      <th>43</th>
+      <th>44</th>
       <td>TC</td>
       <td>stormtrack4</td>
       <td>TC4</td>
@@ -2505,7 +2532,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>4.064719e-05</td>
     </tr>
     <tr>
-      <th>44</th>
+      <th>45</th>
       <td>TC</td>
       <td>stormtrack5</td>
       <td>TC5</td>
@@ -2513,7 +2540,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>3.110718e-05</td>
     </tr>
     <tr>
-      <th>45</th>
+      <th>46</th>
       <td>To</td>
       <td>vortexline1</td>
       <td>To1</td>
@@ -2521,7 +2548,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>46</th>
+      <th>47</th>
       <td>To</td>
       <td>vortexline2</td>
       <td>To2</td>
@@ -2529,7 +2556,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>47</th>
+      <th>48</th>
       <td>To</td>
       <td>vortexline3</td>
       <td>To3</td>
@@ -2537,7 +2564,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>48</th>
+      <th>49</th>
       <td>To</td>
       <td>vortexline4</td>
       <td>To4</td>
@@ -2545,7 +2572,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>49</th>
+      <th>50</th>
       <td>To</td>
       <td>vortexline5</td>
       <td>To5</td>
@@ -2553,7 +2580,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>50</th>
+      <th>51</th>
       <td>To</td>
       <td>vortexline6</td>
       <td>To6</td>
@@ -2561,7 +2588,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>51</th>
+      <th>52</th>
       <td>To</td>
       <td>vortexline7</td>
       <td>To7</td>
@@ -2569,7 +2596,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>52</th>
+      <th>53</th>
       <td>To</td>
       <td>vortexline8</td>
       <td>To8</td>
@@ -2577,7 +2604,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>53</th>
+      <th>54</th>
       <td>To</td>
       <td>vortexline9</td>
       <td>To9</td>
@@ -2585,7 +2612,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>54</th>
+      <th>55</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE1</td>
@@ -2593,7 +2620,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>7.303024e-07</td>
     </tr>
     <tr>
-      <th>55</th>
+      <th>56</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE2</td>
@@ -2601,7 +2628,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>3.415881e-07</td>
     </tr>
     <tr>
-      <th>56</th>
+      <th>57</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE3</td>
@@ -2609,7 +2636,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.597728e-07</td>
     </tr>
     <tr>
-      <th>57</th>
+      <th>58</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF1</td>
@@ -2617,7 +2644,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>58</th>
+      <th>59</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF2</td>
@@ -2625,7 +2652,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>59</th>
+      <th>60</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF3</td>
@@ -2633,7 +2660,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>60</th>
+      <th>61</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF4</td>
@@ -2641,7 +2668,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>61</th>
+      <th>62</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF5</td>
@@ -2649,7 +2676,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>62</th>
+      <th>63</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF6</td>
@@ -2657,7 +2684,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.062953e-02</td>
     </tr>
     <tr>
-      <th>63</th>
+      <th>64</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF7</td>
@@ -2665,7 +2692,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>5.158744e-03</td>
     </tr>
     <tr>
-      <th>64</th>
+      <th>65</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF8</td>
@@ -2673,7 +2700,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>5.158744e-03</td>
     </tr>
     <tr>
-      <th>65</th>
+      <th>66</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF9</td>
@@ -2681,7 +2708,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>5.158744e-03</td>
     </tr>
     <tr>
-      <th>66</th>
+      <th>67</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF10</td>
@@ -2689,7 +2716,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>3.755478e-03</td>
     </tr>
     <tr>
-      <th>67</th>
+      <th>68</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS1</td>
@@ -2697,7 +2724,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>2.741867e-03</td>
     </tr>
     <tr>
-      <th>68</th>
+      <th>69</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS2</td>
@@ -2705,7 +2732,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>1.746819e-05</td>
     </tr>
     <tr>
-      <th>69</th>
+      <th>70</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo1</td>
@@ -2713,7 +2740,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>70</th>
+      <th>71</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo2</td>
@@ -2721,7 +2748,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>71</th>
+      <th>72</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo3</td>
@@ -2729,7 +2756,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>72</th>
+      <th>73</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo4</td>
@@ -2737,7 +2764,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>73</th>
+      <th>74</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo5</td>
@@ -2745,7 +2772,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>74</th>
+      <th>75</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo6</td>
@@ -2753,7 +2780,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>75</th>
+      <th>76</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo7</td>
@@ -2761,7 +2788,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>76</th>
+      <th>77</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo8</td>
@@ -2769,7 +2796,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>77</th>
+      <th>78</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo9</td>
@@ -2777,7 +2804,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>78</th>
+      <th>79</th>
       <td>Ex</td>
       <td>refinery</td>
       <td>Ex_fromCIf</td>
@@ -2785,7 +2812,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>79</th>
+      <th>80</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS1</td>
@@ -2793,7 +2820,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>80</th>
+      <th>81</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS2</td>
@@ -2801,7 +2828,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>81</th>
+      <th>82</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS3</td>
@@ -2809,7 +2836,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>82</th>
+      <th>83</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS1</td>
@@ -2817,7 +2844,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>83</th>
+      <th>84</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS2</td>
@@ -2825,7 +2852,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>84</th>
+      <th>85</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS3</td>
@@ -2833,7 +2860,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>85</th>
+      <th>86</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS4</td>
@@ -2841,7 +2868,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>86</th>
+      <th>87</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS5</td>
@@ -2849,7 +2876,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>87</th>
+      <th>88</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS6</td>
@@ -2857,7 +2884,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>88</th>
+      <th>89</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS7</td>
@@ -2865,7 +2892,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>89</th>
+      <th>90</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS8</td>
@@ -2873,7 +2900,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>90</th>
+      <th>91</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS9</td>
@@ -2881,7 +2908,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>91</th>
+      <th>92</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS1</td>
@@ -2889,7 +2916,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>92</th>
+      <th>93</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS2</td>
@@ -2897,7 +2924,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>93</th>
+      <th>94</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS3</td>
@@ -2905,7 +2932,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>94</th>
+      <th>95</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC1</td>
@@ -2913,7 +2940,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>95</th>
+      <th>96</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC2</td>
@@ -2921,7 +2948,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>96</th>
+      <th>97</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC3</td>
@@ -2929,7 +2956,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>97</th>
+      <th>98</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC4</td>
@@ -2937,7 +2964,7 @@ RS... TC... To... VE... WF... WS... CS... BI... BO... Ex... FF... Li... LS... Sf
       <td>NaN</td>
     </tr>
     <tr>
-      <th>98</th>
+      <th>99</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC5</td>
@@ -3030,7 +3057,7 @@ Loading from cache potential footprints
 Fetching footprints from potential footprints
 </pre></div>
 </div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching WF footprints from cache: 100%|████████| 10/10 [00:00&lt;00:00, 86.61it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Fetching WF footprints from cache: 100%|████████| 10/10 [00:00&lt;00:00, 72.41it/s]
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>FF_fromRS1 (loaded from cache)
@@ -3065,7 +3092,7 @@ LS_fromRS3 (loaded from cache)
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/68e70d3c6faf54f74683ec56a8d0be4e9430b30cb576ac448caeecd03c3885b4.png" src="../_images/68e70d3c6faf54f74683ec56a8d0be4e9430b30cb576ac448caeecd03c3885b4.png" />
+<img alt="../_images/7597b056543762a520bf876ae66c4163885e4c3357a29e1ac8f58ebca8052c90.png" src="../_images/7597b056543762a520bf876ae66c4163885e4c3357a29e1ac8f58ebca8052c90.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -3177,7 +3204,7 @@ LS_fromRS3 (loaded from cache)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Computing MDR &amp; Loss: 100%|█████████████████████| 75/75 [00:02&lt;00:00, 25.96it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Computing MDR &amp; Loss: 100%|█████████████████████| 76/76 [00:03&lt;00:00, 23.91it/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -3303,7 +3330,7 @@ LS_fromRS3 (loaded from cache)
       <td>soil</td>
       <td>Dr1</td>
       <td>3.000000</td>
-      <td>NaN</td>
+      <td>1.468200e-01</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -3311,8 +3338,8 @@ LS_fromRS3 (loaded from cache)
       <td>Dr</td>
       <td>soil</td>
       <td>Dr2</td>
-      <td>6.000000</td>
-      <td>NaN</td>
+      <td>4.000000</td>
+      <td>6.794000e-02</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -3320,8 +3347,8 @@ LS_fromRS3 (loaded from cache)
       <td>Dr</td>
       <td>soil</td>
       <td>Dr3</td>
-      <td>9.000000</td>
-      <td>NaN</td>
+      <td>5.000000</td>
+      <td>1.340000e-03</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -3509,8 +3536,8 @@ LS_fromRS3 (loaded from cache)
       <td>HW</td>
       <td>atmosphere</td>
       <td>HW1</td>
-      <td>7.000000</td>
-      <td>NaN</td>
+      <td>3.000000</td>
+      <td>3.400000e-03</td>
       <td>NaN</td>
     </tr>
     <tr>
@@ -3518,30 +3545,39 @@ LS_fromRS3 (loaded from cache)
       <td>HW</td>
       <td>atmosphere</td>
       <td>HW2</td>
-      <td>14.000000</td>
-      <td>NaN</td>
+      <td>7.000000</td>
+      <td>4.000000e-03</td>
       <td>NaN</td>
     </tr>
     <tr>
       <th>35</th>
-      <td>PI</td>
-      <td>crops</td>
-      <td>PI1</td>
-      <td>50.000000</td>
-      <td>NaN</td>
+      <td>HW</td>
+      <td>atmosphere</td>
+      <td>HW3</td>
+      <td>14.000000</td>
+      <td>2.200000e-03</td>
       <td>NaN</td>
     </tr>
     <tr>
       <th>36</th>
       <td>PI</td>
       <td>crops</td>
-      <td>PI2</td>
-      <td>65.000000</td>
-      <td>NaN</td>
+      <td>PI1</td>
+      <td>50.000000</td>
+      <td>3.950000e-03</td>
       <td>NaN</td>
     </tr>
     <tr>
       <th>37</th>
+      <td>PI</td>
+      <td>crops</td>
+      <td>PI2</td>
+      <td>65.000000</td>
+      <td>0.000000e+00</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>38</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS1</td>
@@ -3550,7 +3586,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>38</th>
+      <th>39</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS2</td>
@@ -3559,7 +3595,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>39</th>
+      <th>40</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS3</td>
@@ -3568,7 +3604,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>40</th>
+      <th>41</th>
       <td>TC</td>
       <td>stormtrack1</td>
       <td>TC1</td>
@@ -3577,7 +3613,7 @@ LS_fromRS3 (loaded from cache)
       <td>4.003226e+10</td>
     </tr>
     <tr>
-      <th>41</th>
+      <th>42</th>
       <td>TC</td>
       <td>stormtrack2</td>
       <td>TC2</td>
@@ -3586,7 +3622,7 @@ LS_fromRS3 (loaded from cache)
       <td>7.559231e+10</td>
     </tr>
     <tr>
-      <th>42</th>
+      <th>43</th>
       <td>TC</td>
       <td>stormtrack3</td>
       <td>TC3</td>
@@ -3595,7 +3631,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.973294e+11</td>
     </tr>
     <tr>
-      <th>43</th>
+      <th>44</th>
       <td>TC</td>
       <td>stormtrack4</td>
       <td>TC4</td>
@@ -3604,7 +3640,7 @@ LS_fromRS3 (loaded from cache)
       <td>3.261860e+11</td>
     </tr>
     <tr>
-      <th>44</th>
+      <th>45</th>
       <td>TC</td>
       <td>stormtrack5</td>
       <td>TC5</td>
@@ -3613,7 +3649,7 @@ LS_fromRS3 (loaded from cache)
       <td>4.358703e+11</td>
     </tr>
     <tr>
-      <th>45</th>
+      <th>46</th>
       <td>To</td>
       <td>vortexline1</td>
       <td>To1</td>
@@ -3622,7 +3658,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>46</th>
+      <th>47</th>
       <td>To</td>
       <td>vortexline2</td>
       <td>To2</td>
@@ -3631,7 +3667,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>47</th>
+      <th>48</th>
       <td>To</td>
       <td>vortexline3</td>
       <td>To3</td>
@@ -3640,7 +3676,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>48</th>
+      <th>49</th>
       <td>To</td>
       <td>vortexline4</td>
       <td>To4</td>
@@ -3649,7 +3685,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>49</th>
+      <th>50</th>
       <td>To</td>
       <td>vortexline5</td>
       <td>To5</td>
@@ -3658,7 +3694,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.416740e+10</td>
     </tr>
     <tr>
-      <th>50</th>
+      <th>51</th>
       <td>To</td>
       <td>vortexline6</td>
       <td>To6</td>
@@ -3667,7 +3703,7 @@ LS_fromRS3 (loaded from cache)
       <td>7.348262e+09</td>
     </tr>
     <tr>
-      <th>51</th>
+      <th>52</th>
       <td>To</td>
       <td>vortexline7</td>
       <td>To7</td>
@@ -3676,7 +3712,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.466552e+10</td>
     </tr>
     <tr>
-      <th>52</th>
+      <th>53</th>
       <td>To</td>
       <td>vortexline8</td>
       <td>To8</td>
@@ -3685,7 +3721,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.123567e+10</td>
     </tr>
     <tr>
-      <th>53</th>
+      <th>54</th>
       <td>To</td>
       <td>vortexline9</td>
       <td>To9</td>
@@ -3694,7 +3730,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.714532e+03</td>
     </tr>
     <tr>
-      <th>54</th>
+      <th>55</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE1</td>
@@ -3703,7 +3739,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.086858e-03</td>
     </tr>
     <tr>
-      <th>55</th>
+      <th>56</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE2</td>
@@ -3712,7 +3748,7 @@ LS_fromRS3 (loaded from cache)
       <td>7.510737e+04</td>
     </tr>
     <tr>
-      <th>56</th>
+      <th>57</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE3</td>
@@ -3721,7 +3757,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.795838e+09</td>
     </tr>
     <tr>
-      <th>57</th>
+      <th>58</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF1</td>
@@ -3730,7 +3766,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>58</th>
+      <th>59</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF2</td>
@@ -3739,7 +3775,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>59</th>
+      <th>60</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF3</td>
@@ -3748,7 +3784,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>60</th>
+      <th>61</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF4</td>
@@ -3757,7 +3793,7 @@ LS_fromRS3 (loaded from cache)
       <td>4.677477e+10</td>
     </tr>
     <tr>
-      <th>61</th>
+      <th>62</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF5</td>
@@ -3766,7 +3802,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>62</th>
+      <th>63</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF6</td>
@@ -3775,7 +3811,7 @@ LS_fromRS3 (loaded from cache)
       <td>3.047158e+10</td>
     </tr>
     <tr>
-      <th>63</th>
+      <th>64</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF7</td>
@@ -3784,7 +3820,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.732634e+10</td>
     </tr>
     <tr>
-      <th>64</th>
+      <th>65</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF8</td>
@@ -3793,7 +3829,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>65</th>
+      <th>66</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF9</td>
@@ -3802,7 +3838,7 @@ LS_fromRS3 (loaded from cache)
       <td>4.685265e+09</td>
     </tr>
     <tr>
-      <th>66</th>
+      <th>67</th>
       <td>WF</td>
       <td>forest</td>
       <td>WF10</td>
@@ -3811,7 +3847,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>67</th>
+      <th>68</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS1</td>
@@ -3820,7 +3856,7 @@ LS_fromRS3 (loaded from cache)
       <td>5.622653e+10</td>
     </tr>
     <tr>
-      <th>68</th>
+      <th>69</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS2</td>
@@ -3829,20 +3865,11 @@ LS_fromRS3 (loaded from cache)
       <td>1.061373e+11</td>
     </tr>
     <tr>
-      <th>69</th>
-      <td>CS</td>
-      <td>supercell</td>
-      <td>CS_toTo1</td>
-      <td>13.811900</td>
-      <td>NaN</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
       <th>70</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo2</td>
-      <td>13.811900</td>
+      <td>CS_toTo1</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -3850,8 +3877,8 @@ LS_fromRS3 (loaded from cache)
       <th>71</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo3</td>
-      <td>13.811900</td>
+      <td>CS_toTo2</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -3859,8 +3886,8 @@ LS_fromRS3 (loaded from cache)
       <th>72</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo4</td>
-      <td>13.811900</td>
+      <td>CS_toTo3</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -3868,8 +3895,8 @@ LS_fromRS3 (loaded from cache)
       <th>73</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo5</td>
-      <td>13.811900</td>
+      <td>CS_toTo4</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -3877,8 +3904,8 @@ LS_fromRS3 (loaded from cache)
       <th>74</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo6</td>
-      <td>13.811900</td>
+      <td>CS_toTo5</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -3886,8 +3913,8 @@ LS_fromRS3 (loaded from cache)
       <th>75</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo7</td>
-      <td>13.811900</td>
+      <td>CS_toTo6</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -3895,8 +3922,8 @@ LS_fromRS3 (loaded from cache)
       <th>76</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo8</td>
-      <td>13.811900</td>
+      <td>CS_toTo7</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
@@ -3904,13 +3931,22 @@ LS_fromRS3 (loaded from cache)
       <th>77</th>
       <td>CS</td>
       <td>supercell</td>
-      <td>CS_toTo9</td>
-      <td>13.811900</td>
+      <td>CS_toTo8</td>
+      <td>13.812000</td>
       <td>NaN</td>
       <td>NaN</td>
     </tr>
     <tr>
       <th>78</th>
+      <td>CS</td>
+      <td>supercell</td>
+      <td>CS_toTo9</td>
+      <td>13.812000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>79</th>
       <td>Ex</td>
       <td>refinery</td>
       <td>Ex_fromCIf</td>
@@ -3919,7 +3955,7 @@ LS_fromRS3 (loaded from cache)
       <td>8.849726e+08</td>
     </tr>
     <tr>
-      <th>79</th>
+      <th>80</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS1</td>
@@ -3928,7 +3964,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.108908e+10</td>
     </tr>
     <tr>
-      <th>80</th>
+      <th>81</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS2</td>
@@ -3937,7 +3973,7 @@ LS_fromRS3 (loaded from cache)
       <td>5.662246e+10</td>
     </tr>
     <tr>
-      <th>81</th>
+      <th>82</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS3</td>
@@ -3946,7 +3982,7 @@ LS_fromRS3 (loaded from cache)
       <td>6.309880e+10</td>
     </tr>
     <tr>
-      <th>82</th>
+      <th>83</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS1</td>
@@ -3955,7 +3991,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>83</th>
+      <th>84</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS2</td>
@@ -3964,7 +4000,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>84</th>
+      <th>85</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS3</td>
@@ -3973,7 +4009,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>85</th>
+      <th>86</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS4</td>
@@ -3982,7 +4018,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>86</th>
+      <th>87</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS5</td>
@@ -3991,7 +4027,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>87</th>
+      <th>88</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS6</td>
@@ -4000,7 +4036,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>88</th>
+      <th>89</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS7</td>
@@ -4009,7 +4045,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>89</th>
+      <th>90</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS8</td>
@@ -4018,7 +4054,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>90</th>
+      <th>91</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS9</td>
@@ -4027,7 +4063,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>91</th>
+      <th>92</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS1</td>
@@ -4036,7 +4072,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>92</th>
+      <th>93</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS2</td>
@@ -4045,7 +4081,7 @@ LS_fromRS3 (loaded from cache)
       <td>3.496611e+08</td>
     </tr>
     <tr>
-      <th>93</th>
+      <th>94</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS3</td>
@@ -4054,7 +4090,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.469010e+09</td>
     </tr>
     <tr>
-      <th>94</th>
+      <th>95</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC1</td>
@@ -4063,7 +4099,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.612134e+09</td>
     </tr>
     <tr>
-      <th>95</th>
+      <th>96</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC2</td>
@@ -4072,7 +4108,7 @@ LS_fromRS3 (loaded from cache)
       <td>5.392059e+09</td>
     </tr>
     <tr>
-      <th>96</th>
+      <th>97</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC3</td>
@@ -4081,7 +4117,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.264042e+10</td>
     </tr>
     <tr>
-      <th>97</th>
+      <th>98</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC4</td>
@@ -4090,7 +4126,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.948587e+10</td>
     </tr>
     <tr>
-      <th>98</th>
+      <th>99</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC5</td>
@@ -4268,9 +4304,6 @@ TVaR_q [$ B.]: 182.4887275479712
 <span class="n">T0_mo</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_T0_EBCM</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">ti</span><span class="p">)</span>
 <span class="n">ndays_inMonth</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_ndays_inMonth</span><span class="p">()</span>
 
-<span class="n">z_tropopause</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_z_tropopause</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span>
-<span class="n">par_rain</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;p0&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;p0_kPa&#39;</span><span class="p">],</span> <span class="s1">&#39;lapse_rate&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lapse_rate_degC/km&#39;</span><span class="p">],</span> \
-            <span class="s1">&#39;eta_rain&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;eta_rain&#39;</span><span class="p">],</span> <span class="s1">&#39;zmax_km&#39;</span><span class="p">:</span> <span class="n">z_tropopause</span><span class="p">}</span>
 
 <span class="n">hw_max</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_awc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>                           <span class="c1"># (mm)</span>
 <span class="n">hw0</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw0_root_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1000.</span>                            <span class="c1"># initial soil moisture condition</span>
@@ -4283,7 +4316,7 @@ TVaR_q [$ B.]: 182.4887275479712
     <span class="n">w</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_atmo_regime</span><span class="p">(</span><span class="n">DTadv</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">],</span> <span class="n">lat</span><span class="p">,</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">])</span>
     <span class="n">w</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">w</span><span class="p">[:,</span><span class="mi">0</span><span class="p">],</span> <span class="n">cloudy</span><span class="p">[:,</span><span class="mi">0</span><span class="p">]</span>                                             <span class="c1"># one simulation modelled only</span>
     <span class="n">ET0</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">T_mo</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="n">cloudy</span><span class="p">)</span>
-    <span class="n">I_rain</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">T_mo</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">par_rain</span><span class="p">)</span> <span class="o">*</span> <span class="n">ndays_inMonth</span>  <span class="c1"># (mm/month)</span>
+    <span class="n">I_rain</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">T_mo</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">)</span> <span class="o">*</span> <span class="n">ndays_inMonth</span>  <span class="c1"># (mm/month)</span>
     <span class="n">hw_mo</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">I_rain</span><span class="p">,</span> <span class="n">ET0</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
     <span class="n">Dr_ti</span><span class="p">,</span> <span class="n">Dr_S</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw_mo</span><span class="p">,</span> <span class="n">hw_th</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">lab</span><span class="si">}</span><span class="s1"> (JJA DTadv = </span><span class="si">{</span><span class="n">DTadv</span><span class="p">[</span><span class="mi">5</span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> °C): drought durations = </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">Dr_S</span><span class="p">)</span><span class="si">}</span><span class="s1"> months&#39;</span><span class="p">)</span>
@@ -4311,11 +4344,11 @@ TVaR_q [$ B.]: 182.4887275479712
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cold summer (1%) (JJA DTadv = -4.7 °C): drought durations = [] months
-median summer (JJA DTadv = 0.0 °C): drought durations = [] months
+median summer (JJA DTadv = 0.1 °C): drought durations = [2] months
 hot summer (99%) (JJA DTadv = 4.2 °C): drought durations = [4] months
 </pre></div>
 </div>
-<img alt="../_images/5dc85c9e358ce0a0e69cab6d127dce51fb5365842466d0bcae173e61e5d7c86e.png" src="../_images/5dc85c9e358ce0a0e69cab6d127dce51fb5365842466d0bcae173e61e5d7c86e.png" />
+<img alt="../_images/047b4e2665a463a494381209836c9359d7370f81ad9891cd23cd9908c0cd1c0e.png" src="../_images/047b4e2665a463a494381209836c9359d7370f81ad9891cd23cd9908c0cd1c0e.png" />
 </div>
 </div>
 </section>
@@ -4529,7 +4562,7 @@ hot summer (99%) (JJA DTadv = 4.2 °C): drought durations = [4] months
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/dd1cc1805757ff84ff9799422d0370ebdff64cc8770d03f4f3b1788bd2788973.png" src="../_images/dd1cc1805757ff84ff9799422d0370ebdff64cc8770d03f4f3b1788bd2788973.png" />
+<img alt="../_images/2b4feca58837fa8006667b7d0d60f337f054422770b3da31cf5ab86a442e95ba.png" src="../_images/2b4feca58837fa8006667b7d0d60f337f054422770b3da31cf5ab86a442e95ba.png" />
 </div>
 </div>
 </section>
@@ -4600,14 +4633,14 @@ hot summer (99%) (JJA DTadv = 4.2 °C): drought durations = [4] months
 <span class="n">nsig</span> <span class="o">=</span> <span class="mi">3</span>                                       <span class="c1"># mean temperature extreme observed at nsigma</span>
 <span class="n">rdm_seed</span> <span class="o">=</span> <span class="mi">4</span>                                   <span class="c1"># None or integer - to test different daily fluctuations</span>
 <span class="n">Tmin</span><span class="p">,</span> <span class="n">Tmax</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span>                            <span class="c1"># range considered</span>
-<span class="n">month</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="n">month</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;month&#39;</span><span class="p">]</span>
 
 <span class="n">T_th</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">]</span>
 <span class="n">Dt</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;Dt_da&#39;</span><span class="p">]</span>
 <span class="n">sigmaT_yearly</span> <span class="o">=</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">]</span>
 <span class="n">Ndays</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;Dt_max_da&#39;</span><span class="p">]</span>
 <span class="n">dayi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;Dt_max_da&#39;</span><span class="p">])</span><span class="o">+</span><span class="mi">1</span>
-<span class="n">lat</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lat_deg&#39;</span><span class="p">]</span>
+<span class="n">lat</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span>
 
 <span class="n">Ti</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">Tmin</span><span class="p">,</span> <span class="n">Tmax</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">T0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">atmoLayer</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>                       <span class="c1"># digital template near-surface air temperature f(lat, month)</span>
@@ -4620,7 +4653,7 @@ hot summer (99%) (JJA DTadv = 4.2 °C): drought durations = [4] months
 <span class="c1"># temperature daily variations over Ndays</span>
 <span class="n">T_plt</span> <span class="o">=</span> <span class="n">Tadv_nsig</span>   <span class="c1"># close enough to HW threshold to observe HW periods</span>
 <span class="n">Tdaily_stoch_plt</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_AR1process</span><span class="p">(</span><span class="n">T_plt</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">,</span> \
-                        <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_AR1&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_AR1&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">seed</span> <span class="o">=</span> <span class="n">rdm_seed</span><span class="p">)</span>
+                        <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;AR1&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;AR1&#39;</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">seed</span> <span class="o">=</span> <span class="n">rdm_seed</span><span class="p">)</span>
 
 <span class="c1"># for illustration: extract heatwave events according to time series only</span>
 <span class="n">HW_ti_plt</span><span class="p">,</span> <span class="n">HW_Dt_plt</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">get_HW_atloc</span><span class="p">(</span><span class="n">Tdaily_stoch_plt</span><span class="p">,</span> <span class="n">T_th</span><span class="p">,</span> <span class="n">Dt</span><span class="p">)</span>
@@ -4720,7 +4753,7 @@ hot summer (99%) (JJA DTadv = 4.2 °C): drought durations = [4] months
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/15e0c3dc1783bbf311ef6281ec970726ffcd35971e193821fd0c937810c5a73b.png" src="../_images/15e0c3dc1783bbf311ef6281ec970726ffcd35971e193821fd0c937810c5a73b.png" />
+<img alt="../_images/bc232d0abecb9fa629ac0ed0da79f708332f86053231b93351266e8bf549c0b9.png" src="../_images/bc232d0abecb9fa629ac0ed0da79f708332f86053231b93351266e8bf549c0b9.png" />
 </div>
 </div>
 </section>

@@ -80,6 +80,7 @@
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.topo"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.topo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.par"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.par</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.T0_day"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0_day</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
@@ -90,7 +91,6 @@
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.calc_z_freeze"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_freeze()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.calc_z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_tropopause()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.z_freezinglevel"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_freezinglevel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_atmo.z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_tropopause</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.EnvLayer_energy"><code class="docutils literal notranslate"><span class="pre">EnvLayer_energy</span></code></a><ul>
@@ -280,7 +280,6 @@
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_SS_Bathtub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel()</span></code></a></li>
 </ul>
 </li>
@@ -387,6 +386,7 @@
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.sample_x_AR1process"><code class="docutils literal notranslate"><span class="pre">sample_x_AR1process()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
@@ -1216,7 +1216,7 @@
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel">sample_T_advectivemodel() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
-      <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process">sample_T_AR1process() (GenMR.perils.HazardFootprintGenerator static method)</a>
+      <li><a href="manual.html#GenMR.utils.sample_x_AR1process">sample_x_AR1process() (in module GenMR.utils)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -1254,10 +1254,14 @@
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.T0">T0 (GenMR.environment.EnvLayer_atmo attribute)</a>
 </li>
+      <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.T0_day">T0_day (GenMR.environment.EnvLayer_atmo attribute)</a>
+</li>
       <li><a href="manual.html#GenMR.perils.Src.TC_char">TC_char (GenMR.perils.Src property)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.Src.To_char">To_char (GenMR.perils.Src property)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.topo">topo (GenMR.environment.EnvLayer_atmo attribute)</a>
 
       <ul>
@@ -1270,8 +1274,6 @@
         <li><a href="manual.html#GenMR.environment.EnvObj_roadNetwork.topo">(GenMR.environment.EnvObj_roadNetwork attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.environment.EnvLayer_urbLand.transform_landUse">transform_landUse() (GenMR.environment.EnvLayer_urbLand method)</a>
 </li>
   </ul></td>
@@ -1344,8 +1346,6 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.z_tropopause">z_tropopause (GenMR.environment.EnvLayer_atmo property)</a>
-</li>
       <li><a href="manual.html#GenMR.utils.zero_boundary_2d">zero_boundary_2d() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.CriticalInfrastructure.zone_type">zone_type (GenMR.environment.CriticalInfrastructure attribute)</a>

@@ -82,6 +82,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.topo"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.topo</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.par"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.par</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.grid"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.grid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0_day"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0_day</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T0</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.T"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.T</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.p0"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.p0</span></code></a></li>
@@ -92,7 +93,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_z_freeze"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_freeze()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.calc_z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.calc_z_tropopause()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.z_freezinglevel"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_freezinglevel</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_atmo.z_tropopause"><code class="docutils literal notranslate"><span class="pre">EnvLayer_atmo.z_tropopause</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.environment.EnvLayer_energy"><code class="docutils literal notranslate"><span class="pre">EnvLayer_energy</span></code></a><ul>
@@ -282,7 +282,6 @@
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_SS_Bathtub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_AR1process"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_AR1process()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="../manual.html#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.sample_T_advectivemodel()</span></code></a></li>
 </ul>
 </li>
@@ -389,6 +388,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_points_in_polygon"><code class="docutils literal notranslate"><span class="pre">sample_points_in_polygon()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_powerlaw_bounded"><code class="docutils literal notranslate"><span class="pre">sample_powerlaw_bounded()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_stretched"><code class="docutils literal notranslate"><span class="pre">sample_stretched()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.sample_x_AR1process"><code class="docutils literal notranslate"><span class="pre">sample_x_AR1process()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_class2pickle"><code class="docutils literal notranslate"><span class="pre">save_class2pickle()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.save_dict2json"><code class="docutils literal notranslate"><span class="pre">save_dict2json()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="../manual.html#GenMR.utils.seasonal_harmonic"><code class="docutils literal notranslate"><span class="pre">seasonal_harmonic()</span></code></a></li>
@@ -534,7 +534,7 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-11<br />
+<strong>Last Updated:</strong> 2026-12-12<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>A tutorial on catastrophe dynamics, demonstrating how to model temporal event occurrence, chains of events, and their cascading impacts within the GenMR framework.</p>
 <p>⚠️ <strong>WORK IN PROGRESS — Please revisit later.</strong> This section is currently under active development and is not yet ready for end users.</p>
@@ -587,7 +587,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/cf97154deb6a272720162ab8e5dd0990b6f8c87c2b56d45f2dbfb5387610d601.png" src="../_images/cf97154deb6a272720162ab8e5dd0990b6f8c87c2b56d45f2dbfb5387610d601.png" />
+<img alt="../_images/5aebd4c3948cdc5399c8ad66a184f53a67338505985801a2f13aabe18a192614.png" src="../_images/5aebd4c3948cdc5399c8ad66a184f53a67338505985801a2f13aabe18a192614.png" />
 </div>
 </div>
 <section id="simulation-of-chains-of-events-and-risk-drivers">
@@ -617,337 +617,293 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
 <p>TO DEVELOP</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## daily reference temperature T0(day) at sea level (EBCM) ##</span>
-<span class="n">days_per_mon</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">days_per_mon</span>                        <span class="c1"># 365 days, no leap year</span>
-<span class="n">Ndays</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">days_per_mon</span><span class="p">)</span>
-<span class="n">doy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Ndays</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">ti</span> <span class="o">=</span> <span class="p">(</span><span class="n">doy</span> <span class="o">-</span> <span class="mf">.5</span><span class="p">)</span> <span class="o">/</span> <span class="n">Ndays</span>
-
-<span class="n">lat</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span>
-<span class="n">T0</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_T0_EBCM</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">ti</span><span class="p">)</span>       <span class="c1"># (Ndays,)</span>
-
-
-<span class="c1">## Step 1: daily temperature with persistent advective regimes ##</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">sample_DT_adv_daily</span><span class="p">(</span><span class="n">Ndays</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">block_days</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Daily advective anomaly: persistent regime blocks (geometric duration, mean = block_days),</span>
-<span class="sd">    each block drawing a new value from the 3-Gaussian advective model.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">nblk</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">Ndays</span> <span class="o">/</span> <span class="n">block_days</span><span class="p">)</span> <span class="o">+</span> <span class="mi">10</span>                    <span class="c1"># more blocks than needed</span>
-    <span class="n">dur</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">geometric</span><span class="p">(</span><span class="mf">1.</span> <span class="o">/</span> <span class="n">block_days</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">nblk</span><span class="p">)</span>
-    <span class="n">dur</span> <span class="o">=</span> <span class="n">dur</span><span class="p">[:</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">dur</span><span class="p">),</span> <span class="n">Ndays</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>     <span class="c1"># blocks until year is covered</span>
-    <span class="n">val</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_advectivemodel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dur</span><span class="p">)),</span> <span class="n">lat</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="n">dur</span><span class="p">)[:</span><span class="n">Ndays</span><span class="p">]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">gen_T_daily</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">sigmaT_yearly</span><span class="p">,</span> <span class="n">AR1_par</span><span class="p">,</span> <span class="n">block_days</span> <span class="o">=</span> <span class="mi">5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    One simulated year of daily temperature at the reference location.</span>
-<span class="sd">    Returns T (Ndays,) and its anomaly components: yearly shift, advective regime, daily AR(1) noise.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">Ndays</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">T0</span><span class="p">)</span>
-    <span class="n">DT_yr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">sigmaT_yearly</span><span class="p">)</span>
-    <span class="n">DT_adv</span> <span class="o">=</span> <span class="n">sample_DT_adv_daily</span><span class="p">(</span><span class="n">Ndays</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">block_days</span><span class="p">)</span>
-    <span class="n">DT_day</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_AR1process</span><span class="p">(</span><span class="mf">0.</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">,</span> <span class="n">AR1_par</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">AR1_par</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-    <span class="k">return</span> <span class="n">T0</span> <span class="o">+</span> <span class="n">DT_yr</span> <span class="o">+</span> <span class="n">DT_adv</span> <span class="o">+</span> <span class="n">DT_day</span><span class="p">,</span> <span class="n">DT_yr</span><span class="p">,</span> <span class="n">DT_adv</span><span class="p">,</span> <span class="n">DT_day</span>
-
-
-<span class="c1">## test ##</span>
-<span class="n">lat</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span>
-<span class="n">block_days</span> <span class="o">=</span> <span class="mi">5</span>                           <span class="c1"># mean persistence of a synoptic regime (days)</span>
-<span class="n">par_HW</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]</span>
-
-<span class="c1"># 3 sample years</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
-    <span class="n">T_d</span><span class="p">,</span> <span class="n">DT_yr</span><span class="p">,</span> <span class="n">DT_adv</span><span class="p">,</span> <span class="n">DT_day</span> <span class="o">=</span> <span class="n">gen_T_daily</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">par_HW</span><span class="p">[</span><span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">],</span> <span class="n">par_HW</span><span class="p">[</span><span class="s1">&#39;T_AR1&#39;</span><span class="p">],</span> <span class="n">block_days</span><span class="p">)</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">T0</span><span class="p">)),</span> <span class="n">T_d</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.7</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;year </span><span class="si">{</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">T0</span><span class="p">)),</span> <span class="n">T0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$T_0$&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$T$ (°C)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Simulated daily temperature&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
-
-<span class="c1"># marginal check: persistent blocks vs. advective model pdf</span>
-<span class="n">DT_adv_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">sample_DT_adv_daily</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">T0</span><span class="p">),</span> <span class="n">lat</span><span class="p">,</span> <span class="n">block_days</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2000</span><span class="p">)])</span>
-<span class="n">Ti</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
-<span class="n">pdf_adv</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">pdf_T_advectivemodel</span><span class="p">(</span><span class="n">Ti</span><span class="p">,</span> <span class="mf">0.</span><span class="p">,</span> <span class="n">lat</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">DT_adv_all</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="mi">80</span><span class="p">,</span> <span class="n">density</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;grey&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;daily, persistent blocks&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">Ti</span><span class="p">,</span> <span class="n">pdf_adv</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;advective model pdf&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;$</span><span class="se">\\</span><span class="s1">Delta T_</span><span class="si">{adv}</span><span class="s1">$ (°C)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Density&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Advective anomaly&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ax</span><span class="p">:</span>
-    <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../_images/4f3a07a2a0da960cb535b57b0fc763afb10048c9ceb2ea42f44838f63fef4b03.png" src="../_images/4f3a07a2a0da960cb535b57b0fc763afb10048c9ceb2ea42f44838f63fef4b03.png" />
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># step 2: precipitation</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndtri</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.signal</span><span class="w"> </span><span class="kn">import</span> <span class="n">lfilter</span>
-
-<span class="c1">## rain per unit ascent velocity (mm/day per m/s): linear in w, so computed once on a T grid ##</span>
-<span class="n">z_tropopause</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">EnvLayer_atmo</span><span class="o">.</span><span class="n">calc_z_tropopause</span><span class="p">(</span><span class="n">lat</span><span class="p">)</span>
-<span class="n">par_rain</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;p0&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;p0_kPa&#39;</span><span class="p">],</span> <span class="s1">&#39;lapse_rate&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;lapse_rate_degC/km&#39;</span><span class="p">],</span> \
-            <span class="s1">&#39;eta_rain&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;eta_rain&#39;</span><span class="p">],</span> <span class="s1">&#39;zmax_km&#39;</span><span class="p">:</span> <span class="n">z_tropopause</span><span class="p">}</span>
-<span class="n">T_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">10.</span><span class="p">,</span> <span class="mf">46.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>
-<span class="n">R1</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">T_grid</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">par_rain</span><span class="p">)</span>    <span class="c1"># w_ref = 1</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">gen_P_daily</span><span class="p">(</span><span class="n">DT_adv</span><span class="p">,</span> <span class="n">T_d</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">par_P</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    One simulated year of daily rain (mm/day) from ascent velocity w, coupled to the T anomaly.</span>
-<span class="sd">    Returns rain (Ndays,) and the boolean ascent-day flag.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">Ndays</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">T_d</span><span class="p">)</span>
-    <span class="n">doy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">Ndays</span><span class="p">)</span>
-    <span class="n">doy_peak</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">T0</span><span class="p">)</span>                                             <span class="c1"># winter peak of the coupling</span>
-    <span class="n">b</span> <span class="o">=</span> <span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;b0&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="p">(</span><span class="n">doy</span> <span class="o">-</span> <span class="n">doy_peak</span><span class="p">)</span> <span class="o">/</span> <span class="n">Ndays</span><span class="p">)</span>       <span class="c1"># winter &gt; 0 (warm = wet), summer &lt; 0</span>
-    <span class="n">x</span> <span class="o">=</span> <span class="n">DT_adv</span> <span class="o">/</span> <span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;sd_x&#39;</span><span class="p">]</span>                                           <span class="c1"># standardised T anomaly</span>
-
-    <span class="n">nspin</span> <span class="o">=</span> <span class="mi">30</span>                                                           <span class="c1"># persistent unit-variance noise</span>
-    <span class="n">eps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">Ndays</span> <span class="o">+</span> <span class="n">nspin</span><span class="p">)</span>
-    <span class="n">eta</span> <span class="o">=</span> <span class="n">lfilter</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;phi&#39;</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span><span class="p">)],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;phi&#39;</span><span class="p">]],</span> <span class="n">eps</span><span class="p">)[</span><span class="n">nspin</span><span class="p">:]</span>
-    <span class="n">Z</span> <span class="o">=</span> <span class="n">b</span> <span class="o">*</span> <span class="n">x</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">b</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="n">eta</span>                                  <span class="c1"># latent regime variable</span>
-
-    <span class="n">asc</span> <span class="o">=</span> <span class="n">Z</span> <span class="o">&gt;</span> <span class="n">ndtri</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;p_asc&#39;</span><span class="p">])</span>                                  <span class="c1"># ascent days</span>
-    <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">Ndays</span><span class="p">)</span>
-    <span class="n">k</span> <span class="o">=</span> <span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;k_w&#39;</span><span class="p">]</span>
-    <span class="n">w</span><span class="p">[</span><span class="n">asc</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">gamma</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;w_mean&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="n">k</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="n">asc</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>   <span class="c1"># mean w_mean, shape k_w</span>
-    <span class="n">rain</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">T_d</span><span class="p">,</span> <span class="n">T_grid</span><span class="p">,</span> <span class="n">R1</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">rain</span><span class="p">,</span> <span class="n">asc</span>
-
-
-<span class="c1">## test: 300 simulated years of T, then P under different settings ##</span>
-<span class="n">Nyr</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e5</span><span class="p">)</span>
-
-<span class="n">T_sim</span><span class="p">,</span> <span class="n">DT_adv_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nyr</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nyr</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Nyr</span><span class="p">):</span>
-    <span class="n">T_sim</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">_</span><span class="p">,</span> <span class="n">DT_adv_sim</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">_</span> <span class="o">=</span> <span class="n">gen_T_daily</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">par_HW</span><span class="p">[</span><span class="s1">&#39;sigmaT_yearly&#39;</span><span class="p">],</span> <span class="n">par_HW</span><span class="p">[</span><span class="s1">&#39;T_AR1&#39;</span><span class="p">],</span> <span class="n">block_days</span><span class="p">)</span>
-
-    
-<span class="n">par_P</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;p_asc&#39;</span><span class="p">:</span> <span class="mf">.4</span><span class="p">,</span>                                         <span class="c1"># fraction of ascent days, sets how often it rains</span>
-                                                              <span class="c1"># annual rain ≈ 365 x p_asc x w_mean x mean R1(T)</span>
-         <span class="s1">&#39;b0&#39;</span><span class="p">:</span> <span class="mf">.6</span><span class="p">,</span>                                            <span class="c1"># max. T-regime coupling (0 to 1)</span>
-         <span class="s1">&#39;phi&#39;</span><span class="p">:</span> <span class="mf">.6</span><span class="p">,</span>                                           <span class="c1"># day-to-day persistence of the regime</span>
-         <span class="s1">&#39;k_w&#39;</span><span class="p">:</span> <span class="mf">.5</span><span class="p">,</span>                                           <span class="c1"># gamma shape of w (lower = heavier tail)</span>
-         <span class="s1">&#39;w_mean&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>          <span class="c1"># mean w on ascent days (m/s)</span>
-         <span class="s1">&#39;sd_x&#39;</span><span class="p">:</span> <span class="n">DT_adv_sim</span><span class="o">.</span><span class="n">std</span><span class="p">()}</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">sim_P</span><span class="p">(</span><span class="n">par</span><span class="p">):</span>
-    <span class="n">out</span> <span class="o">=</span> <span class="p">[</span><span class="n">gen_P_daily</span><span class="p">(</span><span class="n">DT_adv_sim</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">T_sim</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">T0</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">par</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Nyr</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">o</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">out</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">o</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">out</span><span class="p">])</span>
-
-<span class="n">rain</span><span class="p">,</span> <span class="n">asc</span> <span class="o">=</span> <span class="n">sim_P</span><span class="p">(</span><span class="n">par_P</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;annual rain = </span><span class="si">{</span><span class="n">rain</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> mm | ascent days = </span><span class="si">{</span><span class="n">asc</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1"> | &#39;</span>
-      <span class="sa">f</span><span class="s1">&#39;99th pct daily rain = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">rain</span><span class="p">[</span><span class="n">asc</span><span class="p">],</span><span class="w"> </span><span class="mi">99</span><span class="p">)</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> mm/day&#39;</span><span class="p">)</span>
-
-
-<span class="c1">## plots ##</span>
-<span class="n">mon_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">days_per_mon</span><span class="p">)</span>
-<span class="n">seas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;DJF&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="s1">&#39;MAM&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s1">&#39;JJA&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="s1">&#39;SON&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">]}</span>
-<span class="n">col_seas</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;DJF&#39;</span><span class="p">:</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="s1">&#39;MAM&#39;</span><span class="p">:</span> <span class="s1">&#39;green&#39;</span><span class="p">,</span> <span class="s1">&#39;JJA&#39;</span><span class="p">:</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="s1">&#39;SON&#39;</span><span class="p">:</span> <span class="s1">&#39;orange&#39;</span><span class="p">}</span>
-
-<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;16&#39;</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">14</span><span class="p">))</span>
-
-<span class="c1"># ascent-day frequency vs T anomaly, per season</span>
-<span class="k">for</span> <span class="n">sn</span><span class="p">,</span> <span class="n">ms</span> <span class="ow">in</span> <span class="n">seas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">mon_idx</span><span class="p">,</span> <span class="n">ms</span><span class="p">)</span>
-    <span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="n">DT_adv_sim</span><span class="p">[:,</span> <span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">asc</span><span class="p">[:,</span> <span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
-    <span class="n">ib</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">]))</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">xs</span><span class="p">[</span><span class="n">ib</span> <span class="o">==</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span> <span class="p">[</span><span class="n">ys</span><span class="p">[</span><span class="n">ib</span> <span class="o">==</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span> <span class="s1">&#39;o-&#39;</span><span class="p">,</span> \
-                 <span class="n">color</span> <span class="o">=</span> <span class="n">col_seas</span><span class="p">[</span><span class="n">sn</span><span class="p">],</span> <span class="n">lw</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">sn</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;p_asc&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;T anomaly (°C), quintile means&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Share of ascent (rainy) days&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Rain chance vs T anomaly&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
-
-<span class="c1"># rain intensity on ascent days for different gamma shapes</span>
-<span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">41</span><span class="p">)</span>
-<span class="k">for</span> <span class="n">k_w</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">.5</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]:</span>
-    <span class="n">r_k</span><span class="p">,</span> <span class="n">a_k</span> <span class="o">=</span> <span class="n">sim_P</span><span class="p">({</span><span class="o">**</span><span class="n">par_P</span><span class="p">,</span> <span class="s1">&#39;k_w&#39;</span><span class="p">:</span> <span class="n">k_w</span><span class="p">})</span>
-    <span class="n">h</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">r_k</span><span class="p">[</span><span class="n">a_k</span><span class="p">],</span> <span class="n">bins</span><span class="p">,</span> <span class="n">density</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">semilogy</span><span class="p">(</span><span class="mf">.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">bins</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">h</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;$k_w$ = </span><span class="si">{</span><span class="n">k_w</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Rain on ascent days (mm/day)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Density&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Intensity distribution vs gamma shape&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
-
-<span class="c1"># monthly mean rain</span>
-<span class="n">rain_mo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">rain</span><span class="p">[:,</span> <span class="n">mon_idx</span> <span class="o">==</span> <span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)])</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="n">rain_mo</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.6</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Rain (mm/month)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Monthly mean rain (annual: </span><span class="si">{</span><span class="n">rain_mo</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> mm)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-
-<span class="c1"># one simulated year</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">Ndays</span><span class="p">),</span> <span class="n">rain</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Rain (mm/day)&#39;</span><span class="p">)</span>
-<span class="n">ax2</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">twinx</span><span class="p">()</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">Ndays</span><span class="p">),</span> <span class="n">DT_adv_sim</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.6</span><span class="p">)</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$</span><span class="se">\\</span><span class="s1">Delta T_</span><span class="si">{adv}</span><span class="s1">$ (°C)&#39;</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;One simulated year&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-
-<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">ax</span><span class="o">.</span><span class="n">flat</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="n">ax2</span><span class="p">]:</span>
-    <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>annual rain = 750 mm | ascent days = 0.40 | 99th pct daily rain = 37 mm/day
-</pre></div>
-</div>
-<img alt="../_images/6a65c1b87a202a79b228dd0ce4845b342f29a1d779a9d1c082055b150ef5a991.png" src="../_images/6a65c1b87a202a79b228dd0ce4845b342f29a1d779a9d1c082055b150ef5a991.png" />
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># check RS events generated from precipitation field</span>
-<span class="c1">#Si = np.array([50., 75., 100., 125.])           # lower bounds (mm/day) of RS1..RS3, upper bound of RS3: placeholders</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">get_RS_events</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    RS events: spells of consecutive ascent days whose cumulative rain &gt;= Si[0].</span>
-<span class="sd">    S_raw = cumulative rain (mm), dur = spell length (days), t = first day of the spell.</span>
-<span class="sd">    S = floor class in Si (last class open-ended), evID = RS1, RS2, ...</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">sim</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">rain</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
-        <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">asc</span><span class="p">[</span><span class="n">sim</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">continue</span>
-        <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-            <span class="n">S_raw</span> <span class="o">=</span> <span class="n">rain</span><span class="p">[</span><span class="n">sim</span><span class="p">,</span> <span class="n">run</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">S_raw</span> <span class="o">&gt;=</span> <span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sim</span><span class="p">,</span> <span class="n">run</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">run</span><span class="p">),</span> <span class="n">S_raw</span><span class="p">))</span>
-    <span class="n">ev</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">])</span>
-    <span class="n">ev</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_S_floor</span><span class="p">(</span><span class="n">ev</span><span class="p">[</span><span class="s1">&#39;S_raw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">Si</span><span class="p">)</span>
-    <span class="n">ev</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;RS&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ev</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]]</span>
-    <span class="k">return</span> <span class="n">ev</span>
-
-
-<span class="n">Si_RS</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">75.</span><span class="p">,</span> <span class="mf">100.</span><span class="p">,</span> <span class="mf">125.</span><span class="p">])</span>                   <span class="c1"># lower bounds (mm/day) of RS1, RS2, RS3 (&gt;= 100)</span>
-<span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;k_w&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">.5</span>
-<span class="n">rain</span><span class="p">,</span> <span class="n">asc</span> <span class="o">=</span> <span class="n">sim_P</span><span class="p">(</span><span class="n">par_P</span><span class="p">)</span>
-<span class="n">RS_ev</span> <span class="o">=</span> <span class="n">get_RS_events</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">Si_RS</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">RS_ev</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;evID&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">/</span> <span class="n">Nyr</span><span class="p">)</span>             <span class="c1"># rate per year</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">RS_ev</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
-
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">RS_ev</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">],</span> <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">365</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.6</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Number of RS events&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Seasonality of RS events&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">);</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evID
-RS1    0.67380
-RS2    0.24099
-RS3    0.14559
-dtype: float64
-   simID    t  dur       S_raw      S evID
-0      3  172   12  150.278981  125.0  RS3
-1      4  192   11  106.422606  100.0  RS2
-2      5  120   11   84.483429   75.0  RS1
-3      6  128   17  115.163251  100.0  RS2
-4      7  142   22  138.405816  125.0  RS3
-</pre></div>
-</div>
-<img alt="../_images/da14a489fb9741b3b69f694f6015cd24a2aefac23e139e7e9dfbb26ac6cbff33.png" src="../_images/da14a489fb9741b3b69f694f6015cd24a2aefac23e139e7e9dfbb26ac6cbff33.png" />
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># step 3 - Dr</span>
-
-
-<span class="c1">## daily soil water balance and drought events ##</span>
-<span class="n">mon_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">days_per_mon</span><span class="p">)</span>
-<span class="n">ndays_mon</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">days_per_mon</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)</span>
-
-<span class="n">hw_max</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_awc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>
-<span class="n">hw0</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw0_root_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>                            <span class="c1"># initial soil water each year (no carry-over yet)</span>
-<span class="n">hw_th</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_awc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">]</span>   <span class="c1"># drought threshold (mm)</span>
-
-
-
-
-<span class="n">Si_Dr</span> <span class="o">=</span> <span class="mf">30.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;Si_mo&#39;</span><span class="p">])</span>                 <span class="c1"># drought classes (days)</span>
-
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## SOIL WATER ##</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">gen_soil_water_daily</span><span class="p">(</span><span class="n">T_d</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">rain</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Daily soil water (mm). Monthly Thornthwaite PET from the monthly mean of the simulated T,</span>
-<span class="sd">    reduced on ascent (cloudy) days, spread evenly over the days of each month (mm/day).</span>
+<span class="sd">    Daily root-zone soil water (mm).</span>
+
+<span class="sd">    Monthly Thornthwaite PET from the monthly mean of the simulated T, reduced on</span>
+<span class="sd">    ascent (cloudy) days and spread evenly over the days of each month.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_d : ndarray, shape (Ndays,)</span>
+<span class="sd">        Daily temperature (°C).</span>
+<span class="sd">    asc : ndarray of bool, shape (Ndays,)</span>
+<span class="sd">        Ascent (cloudy) day flag.</span>
+<span class="sd">    rain : ndarray, shape (Ndays,)</span>
+<span class="sd">        Daily rain (mm/day).</span>
+<span class="sd">    lat : float</span>
+<span class="sd">        Latitude (deg).</span>
+<span class="sd">    hw0 : float</span>
+<span class="sd">        Initial soil water (mm).</span>
+<span class="sd">    hw_max : float</span>
+<span class="sd">        Maximum soil water, i.e. plant-available water capacity (mm).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    hw : ndarray, shape (Ndays,)</span>
+<span class="sd">        Daily soil water (mm).</span>
 <span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">Tmo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">mon_idx</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">T_d</span><span class="p">)</span> <span class="o">/</span> <span class="n">ndays_mon</span>
+    <span class="n">ndays_mon</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">GenMR_utils</span><span class="o">.</span><span class="n">days_per_mon</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="n">mon_ind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">days_per_mon</span><span class="p">)</span>
+    <span class="n">Tmo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">mon_ind</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">T_d</span><span class="p">)</span> <span class="o">/</span> <span class="n">ndays_mon</span>
     <span class="n">PET_clear</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">Tmo</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
     <span class="n">PET_cloud</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">Tmo</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
-    <span class="n">PET_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">asc</span><span class="p">,</span> <span class="n">PET_cloud</span><span class="p">[</span><span class="n">mon_idx</span><span class="p">],</span> <span class="n">PET_clear</span><span class="p">[</span><span class="n">mon_idx</span><span class="p">])</span> <span class="o">/</span> <span class="n">ndays_mon</span><span class="p">[</span><span class="n">mon_idx</span><span class="p">]</span>
+    <span class="n">PET_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">asc</span><span class="p">,</span> <span class="n">PET_cloud</span><span class="p">[</span><span class="n">mon_ind</span><span class="p">],</span> <span class="n">PET_clear</span><span class="p">[</span><span class="n">mon_ind</span><span class="p">])</span> <span class="o">/</span> <span class="n">ndays_mon</span><span class="p">[</span><span class="n">mon_ind</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">PET_d</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
 
 
-<span class="n">hw_all</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nyr</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">))</span>
-<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">sim</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Nyr</span><span class="p">):</span>
-    <span class="n">hw_all</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen_soil_water_daily</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">rain</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">lat</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
-    <span class="n">ti</span><span class="p">,</span> <span class="n">du</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw_all</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">hw_th</span><span class="p">)</span>
-    <span class="k">for</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">),</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ti</span><span class="p">,</span> <span class="n">du</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;=</span> <span class="n">Si_Dr</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>                                         <span class="c1"># declared once the min. duration is reached</span>
-            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sim</span><span class="p">,</span> <span class="n">t0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">))</span>
+<span class="c1">## EVENT EXTRACTION (each returns a list of (t, S_raw, dur); t = onset day, 1-based) ##</span>
 
-<span class="n">Dr_ev</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">])</span>     <span class="c1"># t = onset day, S_raw = duration (days)</span>
-<span class="n">Dr_ev</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_S_floor</span><span class="p">(</span><span class="n">Dr_ev</span><span class="p">[</span><span class="s1">&#39;S_raw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">Si_Dr</span><span class="p">)</span>
-<span class="n">Dr_ev</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Dr&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si_Dr</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">Dr_ev</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_HW</span><span class="p">(</span><span class="n">T_d</span><span class="p">,</span> <span class="n">T_th</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">    Heatwaves: runs of T &gt;= T_th lasting at least Si[0] days.</span>
 
-<span class="nb">print</span><span class="p">((</span><span class="n">Dr_ev</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;evID&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">/</span> <span class="n">Nyr</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>          <span class="c1"># rate per year</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;years with a declared drought: </span><span class="si">{</span><span class="n">Dr_ev</span><span class="p">[</span><span class="s2">&quot;simID&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Nyr</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">Dr_ev</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    T_d : ndarray, shape (Ndays,)</span>
+<span class="sd">        Daily temperature (°C).</span>
+<span class="sd">    T_th : float</span>
+<span class="sd">        Temperature threshold (°C).</span>
+<span class="sd">    Si : ndarray</span>
+<span class="sd">        Size classes (days); the first is the minimum declared duration.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ev : list of tuple</span>
+<span class="sd">        (t, S_raw, dur) with S_raw = dur = duration (days).</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="n">ti</span><span class="p">,</span> <span class="n">du</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">get_HW_atloc</span><span class="p">(</span><span class="n">T_d</span><span class="p">,</span> <span class="n">T_th</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">t0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">),</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ti</span><span class="p">,</span> <span class="n">du</span><span class="p">)]</span>
 
 
-<span class="c1">## plots ##</span>
-<span class="n">N_ts_plot</span> <span class="o">=</span> <span class="mi">10</span>
-<span class="n">sims</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">N_ts_plot</span><span class="p">)</span>
-<span class="n">day</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Ndays</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_RS</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">    Rainstorms: runs of consecutive ascent days with cumulative rain &gt;= Si[0].</span>
 
-<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;16&#39;</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
-<span class="k">for</span> <span class="n">sim</span> <span class="ow">in</span> <span class="n">sims</span><span class="p">:</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">hw_all</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;grey&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw_th</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;drought threshold&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$h_</span><span class="si">{w0}</span><span class="s1">$&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Soil water (</span><span class="si">{</span><span class="n">N_ts_plot</span><span class="si">}</span><span class="s1"> Dr time series)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rain : ndarray, shape (Ndays,)</span>
+<span class="sd">        Daily rain (mm/day).</span>
+<span class="sd">    asc : ndarray of bool, shape (Ndays,)</span>
+<span class="sd">        Ascent-day flag.</span>
+<span class="sd">    Si : ndarray</span>
+<span class="sd">        Size classes (mm); the first is the minimum declared cumulative rain.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ev : list of tuple</span>
+<span class="sd">        (t, S_raw, dur) with S_raw = cumulative rain (mm), dur = spell length (days).</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="n">ev</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">get_consecutive_days</span><span class="p">(</span><span class="n">asc</span><span class="p">):</span>
+        <span class="n">S_raw</span> <span class="o">=</span> <span class="n">rain</span><span class="p">[</span><span class="n">run</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">S_raw</span> <span class="o">&gt;=</span> <span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">ev</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">run</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">run</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">ev</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extract_Dr</span><span class="p">(</span><span class="n">hw</span><span class="p">,</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">    Droughts: soil water below ``hw_th``, declared once the duration reaches Si[0] days.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    hw : ndarray, shape (Ndays,)</span>
+<span class="sd">        Daily soil water (mm).</span>
+<span class="sd">    hw_th : float</span>
+<span class="sd">        Drought threshold (mm).</span>
+<span class="sd">    Si : ndarray</span>
+<span class="sd">        Size classes (days); the first is the minimum declared duration.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ev : list of tuple</span>
+<span class="sd">        (t, S_raw, dur) with S_raw = dur = duration (days).</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="n">ti</span><span class="p">,</span> <span class="n">du</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw</span><span class="p">,</span> <span class="n">hw_th</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[(</span><span class="n">t0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">),</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ti</span><span class="p">,</span> <span class="n">du</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;=</span> <span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+
+
+<span class="c1">## YEAR EVENT TABLE ##</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_YET</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">    Build the year event table from raw event rows.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    rows : list of tuple</span>
+<span class="sd">        (simID, type, t, S_raw, dur) for each event.</span>
+<span class="sd">    Si_all : dict</span>
+<span class="sd">        Size classes per event type, e.g. {&#39;HW&#39;: ..., &#39;RS&#39;: ..., &#39;Dr&#39;: ...}.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    YET : DataFrame</span>
+<span class="sd">        Columns simID, evID (type + class index), t (onset day), S (size class),</span>
+<span class="sd">        dur (days, RS only; NaN otherwise). S_raw is not kept.</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="n">YET</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">])</span>
+    <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">Si</span> <span class="ow">in</span> <span class="n">Si_all</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span>
+        <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+            <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_S_floor</span><span class="p">(</span><span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">Si</span><span class="p">)</span>
+            <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">]]</span>
+    <span class="k">return</span> <span class="n">YET</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)[[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;evID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">]]</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## daily reference temperature T0(day) at sea level (EBCM) ##</span>
+<span class="n">T0</span> <span class="o">=</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">T0_day</span>                                  <span class="c1"># daily sea-level T (Ndays,)</span>
+<span class="n">Ndays</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">T0</span><span class="p">)</span>
+
+<span class="c1"># precipitation per unit ascent velocity (mm/day per m/s), computed once</span>
+<span class="c1"># later multiplied by simulated daily w and interpolated at simulated daily T</span>
+<span class="n">Ti</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">20.</span><span class="p">,</span> <span class="mf">50.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">)</span>                                   <span class="c1"># lookup table (°C)</span>
+<span class="n">Pi</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">gen_precipitation</span><span class="p">(</span><span class="n">Ti</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">)</span>  <span class="c1"># w = 1 m/s gives coefficient f(T) alone</span>
+
+<span class="c1"># move later to src.par[&#39;RS&#39;]:</span>
+<span class="n">sd_DTadv</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">sample_T_advectivemodel</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mf">1e5</span><span class="p">)),</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<span class="n">phi_P</span> <span class="o">=</span> <span class="mf">.6</span>
+<span class="n">par_P</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;p_asc&#39;</span><span class="p">:</span> <span class="mf">.6</span><span class="p">,</span>                                  <span class="c1"># fraction of ascent days (rainy)</span>
+         <span class="s1">&#39;A_season&#39;</span><span class="p">:</span> <span class="mf">.3</span><span class="p">,</span>                               <span class="c1"># seasonal amplitude of p_asc (&gt; 0: more in winter)</span>
+                                                       <span class="c1"># if = c. 0.3 given lat_deg=30 -&gt; flat rain</span>
+         <span class="s1">&#39;b0&#39;</span><span class="p">:</span> <span class="mf">.6</span><span class="p">,</span>                                     <span class="c1"># max. T-regime coupling (0 to 1) - COMPOUNDING PARAM.</span>
+         <span class="s1">&#39;AR1&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">phi_P</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">phi_P</span><span class="o">**</span><span class="mi">2</span><span class="p">)],</span>        <span class="c1"># latent regime noise, AR(1): </span>
+                                                       <span class="c1"># [corr. phi (day-to-day persistence),</span>
+                                                       <span class="c1">#  innovation std (sqrt(1 - phi^2) gives unit variance)]</span>
+         <span class="s1">&#39;k_w&#39;</span><span class="p">:</span> <span class="mf">.5</span><span class="p">,</span>                                    <span class="c1"># gamma shape of w (lower = heavier tail)</span>
+         <span class="s1">&#39;w_mean&#39;</span><span class="p">:</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;vz_subs_asc&#39;</span><span class="p">][</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>   <span class="c1"># mean w on ascent days (m/s)</span>
+         <span class="s1">&#39;sd_DTadv&#39;</span><span class="p">:</span> <span class="n">sd_DTadv</span>          <span class="c1"># std. dev. of daily advective anomaly, used to standardise rain coupling</span>
+        <span class="p">}</span>
+
+<span class="n">hw_max</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_awc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>               <span class="c1"># plant-available water capacity (mm)</span>
+<span class="n">hw0</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw0_root_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>                <span class="c1"># initial soil water each year (mm)</span>
+<span class="n">hw_th</span> <span class="o">=</span> <span class="n">hw_max</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">]</span>                <span class="c1"># drought threshold (mm)</span>
+
+<span class="n">Si_all</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;Si_da&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">),</span>
+          <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">200.</span><span class="p">,</span> <span class="mf">250.</span><span class="p">]),</span>    <span class="c1"># later define in src.par[&#39;RS&#39;] in tutorial 2</span>
+          <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="mf">30.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;Si_mo&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)}</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## simulation loop ##</span>
+<span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e4</span><span class="p">)</span>
+
+<span class="n">T_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">DTadv_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">P_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">asc_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">)</span>
+<span class="n">hw_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>                                              <span class="c1"># (simID, type, t, S_raw, dur)</span>
+<span class="k">for</span> <span class="n">sim</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Nsim</span><span class="p">):</span>
+    <span class="c1"># A. COMPOUND EVENTS: extracted from dynamical environmental layers</span>
+    
+    <span class="c1"># processes: temperature T, precipitation P, soil water hw</span>
+    <span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">DTadv_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">gen_T_daily</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">])</span>
+    <span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">gen_P_daily</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">DTadv_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">T0</span><span class="p">,</span> <span class="n">par_P</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">Pi</span><span class="p">)</span>
+    <span class="n">hw_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen_soil_water_daily</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
+
+    <span class="c1"># event extraction</span>
+    <span class="n">ev</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">extract_HW</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]),</span>
+          <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">extract_RS</span><span class="p">(</span><span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]),</span>
+          <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="n">extract_Dr</span><span class="p">(</span><span class="n">hw_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">])}</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">rows</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">sim</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">,</span> <span class="n">dur</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">&#39;RS&#39;</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">,</span> <span class="n">dur</span><span class="p">)</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">]</span>
+
+    <span class="c1"># B. PRIMARY EVENTS: sampled from size distributions</span>
+    
+    <span class="c1"># C. SECONDARY EVENTS: encoded in transition matrix</span>
+
+<span class="n">YET</span> <span class="o">=</span> <span class="n">build_YET</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">((</span><span class="n">YET</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;evID&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">/</span> <span class="n">Nsim</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>   <span class="c1"># rate per year</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">YET</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evID
+Dr1    0.0648
+Dr2    0.0443
+Dr3    0.0197
+HW1    0.0221
+HW2    0.0019
+HW3    0.0001
+RS1    0.0665
+RS2    0.0240
+dtype: float64
+   simID evID    t      S   dur
+0      6  Dr1  201   90.0   NaN
+1      8  RS2  159  250.0  45.0
+2      8  RS1  317  200.0  46.0
+3     16  Dr2  181  120.0   NaN
+4     17  RS2  306  250.0  59.0
+5     32  Dr1  180   90.0   NaN
+6     32  RS2  284  250.0  34.0
+7     34  HW1  183    3.0   NaN
+8     36  Dr2  179  120.0   NaN
+9     39  HW1  192    3.0   NaN
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## PLOT - precipitation process ##</span>
+<span class="n">days_per_month</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">days_per_mon</span>                <span class="c1"># 365 days, no leap year</span>
+<span class="n">month_ind_perDay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">days_per_month</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;18&#39;</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+
+<span class="c1"># ascent-day frequency vs T anomaly, per season</span>
+<span class="k">for</span> <span class="n">season</span><span class="p">,</span> <span class="n">month_ind</span> <span class="ow">in</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">season_month</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">month_ind_perDay</span><span class="p">,</span> <span class="n">month_ind</span><span class="p">)</span>
+    <span class="n">DTadv_flat</span><span class="p">,</span> <span class="n">asc_flat</span> <span class="o">=</span> <span class="n">DTadv_sim</span><span class="p">[:,</span> <span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">asc_sim</span><span class="p">[:,</span> <span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">quintile_ind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="n">DTadv_flat</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">DTadv_flat</span><span class="p">,</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">80</span><span class="p">]))</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">DTadv_flat</span><span class="p">[</span><span class="n">quintile_ind</span> <span class="o">==</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span> 
+               <span class="p">[</span><span class="n">asc_flat</span><span class="p">[</span><span class="n">quintile_ind</span> <span class="o">==</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)],</span> <span class="s1">&#39;o-&#39;</span><span class="p">,</span>
+               <span class="n">color</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">season_col</span><span class="p">[</span><span class="n">season</span><span class="p">],</span> <span class="n">label</span> <span class="o">=</span> <span class="n">season</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">par_P</span><span class="p">[</span><span class="s1">&#39;p_asc&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$p_</span><span class="si">{asc}</span><span class="s1">$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;T anomaly (°C), quintile means&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Share of ascent (rainy) days&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Rain chance vs T anomaly&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">Dr_ev</span><span class="p">):</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">Dr_ev</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">],</span> <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">365</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Onset day of year&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Number of Dr events&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Seasonality of drought onsets&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="c1"># rain intensity on ascent days for different gamma shapes</span>
+<span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">46</span><span class="p">)</span>                   <span class="c1"># precipitation range (mm/day)</span>
+<span class="n">Ncheck</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="k">for</span> <span class="n">k_w</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">.5</span><span class="p">,</span> <span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">]:</span>               <span class="c1"># tested gamma shapes to choose from</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="p">[</span><span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">gen_P_daily</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">DTadv_sim</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">T0</span><span class="p">,</span> <span class="p">{</span><span class="o">**</span><span class="n">par_P</span><span class="p">,</span> <span class="s1">&#39;k_w&#39;</span><span class="p">:</span> <span class="n">k_w</span><span class="p">},</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">Pi</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Ncheck</span><span class="p">)]</span>
+    <span class="n">rain_k</span><span class="p">,</span> <span class="n">asc_k</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">,</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">res</span><span class="p">))</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">rain_k</span><span class="p">[</span><span class="n">asc_k</span><span class="p">],</span> <span class="n">bins</span><span class="p">,</span> <span class="n">density</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="mf">.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">bins</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="o">+</span> <span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]),</span> <span class="n">h</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;$k_w$ = </span><span class="si">{</span><span class="n">k_w</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s1">&#39;log&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Rain on ascent days (mm/day)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Density&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Rain distribution&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
+
+<span class="c1"># monthly mean precipitation</span>
+<span class="n">P_monthly</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">P_sim</span><span class="p">[:,</span> <span class="n">month_ind_perDay</span> <span class="o">==</span> <span class="n">m</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)])</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="n">P_monthly</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">col_peril</span><span class="p">(</span><span class="s1">&#39;RS&#39;</span><span class="p">),</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.6</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Month of year&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Rain (mm/month)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Monthly mean rain (annual: </span><span class="si">{</span><span class="n">P_monthly</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> mm)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+
 <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ax</span><span class="p">:</span>
     <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
     <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
@@ -956,21 +912,79 @@ dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evID
-Dr1    0.06676
-Dr2    0.07993
-Dr3    0.15248
-dtype: float64
-years with a declared drought: 0.299
-   simID    t  S_raw      S evID
-0      1  223    143  120.0  Dr2
-1      4  270     96   90.0  Dr1
-2     15  236     97   90.0  Dr1
-3     26  165    201  150.0  Dr3
-4     31  171    195  150.0  Dr3
+<img alt="../_images/7956ddae3a338ad5affffcbf505932a03f922a701eb51f4264058069880d08ce.png" src="../_images/7956ddae3a338ad5affffcbf505932a03f922a701eb51f4264058069880d08ce.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Figure 1: intermediate results (one simulated year) ##</span>
+<span class="n">sim_plot</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">day</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Ndays</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;16&#39;</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">14</span><span class="p">),</span> <span class="n">sharex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">T_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$T$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$T_0$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$T_</span><span class="si">{th}</span><span class="s1">$ (HW)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$T$ (°C)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Daily temperature&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">ncol</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">P_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Rain (mm/day)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Daily rain&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">hw_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;brown&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw_th</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;drought threshold&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$h_</span><span class="si">{w0}</span><span class="s1">$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of year&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Soil water&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ax</span><span class="p">:</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
 </pre></div>
 </div>
-<img alt="../_images/4228cff5a27f75cdeacb3617368a40674af204a8deac3aeb66c96d1f5a637ee3.png" src="../_images/4228cff5a27f75cdeacb3617368a40674af204a8deac3aeb66c96d1f5a637ee3.png" />
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/8f387cebd443238d24e1e9fc65a349f2e77bff6958d6a19b68cf91e3c2a97580.png" src="../_images/8f387cebd443238d24e1e9fc65a349f2e77bff6958d6a19b68cf91e3c2a97580.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Figure 2: YET, event occurrence by peril ##</span>
+<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\d+&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">regex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;t_yr&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="n">Ndays</span>                       <span class="c1"># decimal year</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="n">perils</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">col_peril</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">perils</span><span class="p">}</span>
+
+<span class="n">nmax</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ID</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">perils</span><span class="p">):</span>
+    <span class="n">subset</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">ID</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">subset</span><span class="p">),</span> <span class="n">nmax</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">subset</span><span class="p">[</span><span class="s1">&#39;t_yr&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[:</span><span class="n">nmax</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span>
+               <span class="n">color</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">ID</span><span class="p">],</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">ID</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perils</span><span class="p">)))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="n">perils</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Decimal year (t)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Simulated event occurrence by peril&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/b0bb1b7cf9edb7f4d0277093ebcd09ea9d561078f00cd38c30327cab228d159f.png" src="../_images/b0bb1b7cf9edb7f4d0277093ebcd09ea9d561078f00cd38c30327cab228d159f.png" />
 </div>
 </div>
 </section>
