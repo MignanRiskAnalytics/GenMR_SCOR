@@ -133,7 +133,6 @@ def gen_T_daily(T0, par_HW):
     return T0 + DT_yr + DT_adv + DT_day, DT_adv
 
 
-
 ## PRECIPITATION TIME SERIES ##
 def get_p_asc_seasonal(p_asc, A_season, T0):
     '''
@@ -206,8 +205,44 @@ def gen_P_daily(T, DT_adv, T0, par_P, Ti, Pi):
     return rain, asc
 
 
+## SOIL WATER TIME SERIES ##
+def gen_hw_root_daily(T, asc, P, par_soil, par_Dr):
+    '''
+    Generate daily root-zone soil water for one year (at the reference location).
 
+    Monthly Thornthwaite PET is computed from the monthly mean of the simulated T, reduced on
+    ascent (cloudy) days, and spread evenly over the days of each month. The soil water balance
+    then follows from rain and PET (GenMR_perils.update_soil_moisture).
 
+    Parameters
+    ----------
+    T : ndarray, shape (Ndays,)
+        Daily temperature (°C).
+    asc : ndarray of bool, shape (Ndays,)
+        Ascent (cloudy) day flag.
+    P : ndarray, shape (Ndays,)
+        Daily precipitation (mm/day).
+    par_soil : dict
+        Soil layer parameters (soilLayer.par). Keys used:
+        - ``hw_awc_m`` : plant-available water capacity of the root zone (m), the maximum soil water.
+        - ``hw0_root_m`` : initial root-zone soil water at the start of the year (m).
+    par_Dr : dict
+        Drought parameters (src.par['Dr']). Key used:
+        - ``lat_deg`` : latitude (degrees), used for PET.
+
+    Returns
+    -------
+    hw : ndarray, shape (Ndays,)
+        Daily root-zone soil water (mm).
+    '''
+    days_per_month = np.array(GenMR_utils.days_per_mon, dtype = float)
+    month_ind_perDay = np.repeat(np.arange(12), GenMR_utils.days_per_mon)
+    T_mo = np.bincount(month_ind_perDay, weights = T) / days_per_month
+    PET_clear = GenMR_perils.calc_PET(T_mo, par_Dr['lat_deg'], cloudy = False)
+    PET_cloud = GenMR_perils.calc_PET(T_mo, par_Dr['lat_deg'], cloudy = True)
+    PET = np.where(asc, PET_cloud[month_ind_perDay], PET_clear[month_ind_perDay])/ days_per_month[month_ind_perDay]
+    hw = GenMR_perils.update_soil_moisture(P, PET, par_soil['hw0_root_m'] * 1e3, par_soil['hw_awc_m'] * 1e3)
+    return hw
 
 
 
