@@ -2005,57 +2005,6 @@ class HazardFootprintGenerator:
 
 
     @staticmethod
-    def sample_T_AR1process(mu, N, phi, sigma, seed=None):
-        '''
-        Generate a stationary AR(1) time series around a time-varying (or constant) mean.
-
-        This function simulates an autoregressive process of order 1 (AR(1))
-        with Gaussian innovations and mean reversion toward a time-varying (or constant) mean μ.
-
-        The process follows:
-
-        .. math::
-
-            T_t = \\mu_t + \\phi (T_{t-1} - \\mu_{t-1}) + \\epsilon_t,
-
-        where \\epsilon_t \\sim \\mathcal{N}(0, \\sigma^2). When mu is scalar, this reduces
-        to a constant-mean AR(1) process.
-
-        Parameters
-        ----------
-        mu : float or ndarray of shape (N,)
-            Equilibrium mean (long-term average state of the process). Can be a single
-            constant value, or an array giving a different mean at each timestep
-            (e.g. a monthly-varying advective offset).
-        N : int
-            Length of the time series to generate.
-        phi : float
-            AR(1) persistence parameter.
-        sigma : float
-            Standard deviation of the Gaussian innovation term.
-        seed : int, optional
-            Random seed for reproducibility.
-
-        Returns
-        -------
-        T : ndarray of shape (N,)
-            Simulated AR(1) time series.
-        '''
-        if seed is not None:
-            np.random.seed(seed)
-
-        mu = np.broadcast_to(mu, (N,)).astype(float)  # scalar -> constant array; array -> passthrough
-        eps = np.random.normal(0, sigma, N)
-        T = np.empty(N)
-
-        T[0] = mu[0]
-        for t in range(1, N):
-            T[t] = mu[t] + phi * (T[t-1] - mu[t-1]) + eps[t]
-
-        return T
-
-
-    @staticmethod
     def get_HW_atloc(T_daily, T_th, Dt_HW):
         '''
         Identify heatwave events and extract their durations and indices.
@@ -2225,7 +2174,7 @@ class HazardFootprintGenerator:
         Ndays = src.par['HW']['Dt_max_da']
         dayi = np.arange(src.par['HW']['Dt_max_da'])+1
         Ti = np.arange(Tmin, Tmax, 1)
-        Tmin_compute = T_th_HW - 2 * src.par['HW']['T_AR1'][1]               # WARNING: threshold to validate
+        Tmin_compute = T_th_HW - 2 * src.par['HW']['AR1'][1]               # WARNING: threshold to validate
         mon_i = src.par['HW']['month'] - 1
         T0 = np.max(atmoLayer.T[mon_i])
 
@@ -2241,7 +2190,7 @@ class HazardFootprintGenerator:
             if Tadv_sim[sim] > Tmin_compute:
                 T_map_mean = atmoLayer.T[mon_i,:,:] + DT0_sim[sim] + DTadv_sim[sim]
 
-                T_daily_stoch = HazardFootprintGenerator.sample_T_AR1process(Tadv_sim[sim], Ndays, src.par['HW']['T_AR1'][0], src.par['HW']['T_AR1'][1])
+                T_daily_stoch = GenMR_utils.sample_x_AR1process(Tadv_sim[sim], Ndays, src.par['HW']['AR1'][0], src.par['HW']['AR1'][1])
                 dT_daily_stoch = T_daily_stoch - Tadv_sim[sim]
 
                 T_map_daily_stoch = T_map_mean[None, :, :] + dT_daily_stoch[:, None, None]

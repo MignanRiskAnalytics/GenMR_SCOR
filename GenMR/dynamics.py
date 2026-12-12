@@ -23,7 +23,7 @@ This module provides functions to quantify peril interactions and temporal depen
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-11
+:Date: 2026-12-12
 :License: AGPL-3
 """
 
@@ -32,6 +32,7 @@ import pandas as pd
 import copy
 
 from scipy.spatial.distance import cdist
+from scipy.special import ndtri
 from skimage import measure
 
 from GenMR import environment as GenMR_env
@@ -64,7 +65,6 @@ def get_consecutive_days(mask):
 
 
 ## TEMPERATURE TIME SERIES ##
-
 def sample_DT_adv_daily(par_HW, Ndays = 365):
     '''
     Sample daily advective temperature anomalies with persistent regime blocks.
@@ -93,7 +93,8 @@ def sample_DT_adv_daily(par_HW, Ndays = 365):
     Dt_anom = np.random.geometric(1. / par_HW['block_days'], size = nblk)
     Dt_anom = Dt_anom[:np.searchsorted(np.cumsum(Dt_anom), Ndays) + 1]
     val = GenMR_perils.HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(len(Dt_anom)), par_HW['lat_deg'])
-    return np.repeat(val, Dt_anom)[:Ndays]
+    DT_adv = np.repeat(val, Dt_anom)[:Ndays]
+    return DT_adv
 
 def gen_T_daily(T0, par_HW):
     '''
@@ -111,9 +112,9 @@ def gen_T_daily(T0, par_HW):
         Heatwave model parameters. Must contain:
         - ``sigmaT_yearly`` : float
             Standard deviation of the yearly temperature shift (°C).
-        - ``T_AR1`` : sequence of float
+        - ``AR1`` : sequence of float
             AR(1) parameters: [correlation phi, innovation standard deviation (°C)].
-        - ``lat`` : float
+        - ``lat_deg`` : float
             Latitude (degrees), used by the advective model.
         - ``block_days`` : float
             Mean persistence of the advective regime (days).
@@ -128,13 +129,81 @@ def gen_T_daily(T0, par_HW):
     Ndays = len(T0)
     DT_yr = np.random.normal(0, par_HW['sigmaT_yearly'])
     DT_adv = sample_DT_adv_daily(par_HW, Ndays = Ndays)
-    DT_day = GenMR_perils.HazardFootprintGenerator.sample_T_AR1process(
-        0., Ndays, par_HW['T_AR1'][0], par_HW['T_AR1'][1]
-    )
+    DT_day = GenMR_utils.sample_x_AR1process(0., Ndays, par_HW['AR1'][0], par_HW['AR1'][1])
     return T0 + DT_yr + DT_adv + DT_day, DT_adv
 
 
 
+## PRECIPITATION TIME SERIES ##
+def get_p_asc_seasonal(p_asc, A_season, T0):
+    '''
+    Seasonal probability of an ascent day (storm-track cycle, max. at the coldest day of T0).
+
+    Parameters
+    ----------
+    p_asc : float
+        Mean fraction of ascent days.
+    A_season : float
+        Seasonal amplitude (0 = constant; > 0 = more ascent days in winter).
+    T0 : ndarray, shape (Ndays,)
+        Seasonal reference temperature (°C).
+
+    Returns
+    -------
+    p : ndarray, shape (Ndays,)
+        Daily ascent probability, clipped to [0, .95].
+    '''
+    Ndays = len(T0)
+    doy = np.arange(Ndays)
+    p = p_asc * (1 + A_season * np.cos(2 * np.pi * (doy - np.argmin(T0)) / Ndays))
+    if p.min() < 0. or p.max() > 1.:
+        raise ValueError(f'p_asc x (1 +/- A_season) = [{p.min():.2f}, {p.max():.2f}] must be within [0, 1]')
+    return p
+
+def gen_P_daily(T, DT_adv, T0, par_P, Ti, Pi):
+    '''
+    Generate daily precipitation for one year (at the reference location) from ascent velocity w, 
+    coupled to the T anomaly.
+
+    A latent Gaussian variable Z mixes the standardised advective anomaly (seasonal
+    coefficient b: > 0 in winter, < 0 in summer) with AR(1) noise. Ascent days are
+    those where Z exceeds the quantile set by the seasonal p_asc; w ~ gamma on ascent days.
+
+    Parameters
+    ----------
+    T : ndarray, shape (Ndays,)
+        Daily temperature (°C).
+    DT_adv : ndarray, shape (Ndays,)
+        Daily advective temperature anomaly (°C).
+    T0 : ndarray, shape (Ndays,)
+        Seasonal reference temperature (°C).
+    par_P : dict
+        Keys: p_asc, A_season, b0, AR1, k_w, w_mean, sd_DTadv.
+    Ti : ndarray
+        Temperature lookup table of ``R1`` (°C).
+    Pi : ndarray
+        Rain per unit ascent velocity (mm/day per m/s).
+
+    Returns
+    -------
+    rain : ndarray, shape (Ndays,)
+        Daily rain (mm/day).
+    asc : ndarray of bool, shape (Ndays,)
+        Ascent-day flag.
+    '''
+    Ndays = len(T)
+    doy = np.arange(Ndays)
+    b = par_P['b0'] * np.cos(2 * np.pi * (doy - np.argmin(T0)) / Ndays)  # peaks at +b0 on coldest day of T0
+    x = DT_adv / par_P['sd_DTadv']
+
+    eta = GenMR_utils.sample_x_AR1process(0., Ndays, par_P['AR1'][0], par_P['AR1'][1])
+    Z = b * x + np.sqrt(1 - b**2) * eta                                  # latent variable
+
+    asc = Z > ndtri(1 - get_p_asc_seasonal(par_P['p_asc'], par_P['A_season'], T0))
+    w = np.zeros(Ndays)
+    w[asc] = np.random.gamma(par_P['k_w'], par_P['w_mean'] / par_P['k_w'], size = asc.sum())
+    rain = w * np.interp(T, Ti, Pi)
+    return rain, asc
 
 
 

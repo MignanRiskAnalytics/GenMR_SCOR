@@ -24,7 +24,7 @@ core GenMR workflows by streamlining data handling, computation, and visualisati
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-10-08
+:Date: 2026-12-12
 :License: AGPL-3
 """
 
@@ -45,8 +45,7 @@ import networkx as netx
 import powerlaw
 from scipy.optimize import minimize_scalar
 from scipy.spatial import cKDTree
-from scipy.signal import fftconvolve
-
+from scipy.signal import fftconvolve, lfilter
 
 
 ##################
@@ -835,6 +834,61 @@ def calc_Smin_KStest(evTable2fit, Sname, distr = 'powerlaw'):
 
 
 # OTHER FUNCTIONS
+def sample_x_AR1process(mu, N, phi, sigma, nspin = None, seed = None):
+    '''
+    Generate a stationary AR(1) time series around a time-varying (or constant) mean.
+
+    The process follows:
+
+    .. math::
+
+        x_t = \\mu_t + d_t, \\qquad d_t = \\phi\\, d_{t-1} + \\epsilon_t,
+
+    where :math:`\\epsilon_t \\sim \\mathcal{N}(0, \\sigma^2)`, i.e. a deviation d_t mean-reverting
+    to zero around the mean :math:`\\mu_t` (scalar or time series). The stationary std. dev. of
+    d_t is :math:`\\sigma / \\sqrt{1 - \\phi^2}`; for a unit-variance process use
+    :math:`\\sigma = \\sqrt{1 - \\phi^2}`.
+
+    The recursion starts from d = 0, so the first values are not yet stationary (variance
+    :math:`\\sigma^2` instead of :math:`\\sigma^2 / (1 - \\phi^2)`). To remove this transient, the
+    process is run for ``nspin`` extra steps (spin-up) which are discarded. The memory of the
+    initial condition decays as :math:`\\phi^t` (e-folding time :math:`1 / (1 - |\\phi|)`), so by
+    default ``nspin`` = 5 e-folding times, which leaves < 1% of the initial condition.
+
+    Parameters
+    ----------
+    mu : float or ndarray of shape (N,)
+        Equilibrium mean (long-term average state of the process). Can be a single
+        constant value, or an array giving a different mean at each timestep
+        (e.g. a monthly-varying advective offset).
+    N : int
+        Length of the time series to generate.
+    phi : float
+        AR(1) persistence parameter, |phi| < 1.
+    sigma : float
+        Standard deviation of the Gaussian innovation term.
+    nspin : int, optional
+        Number of spin-up steps discarded before the series starts
+        (default: ceil(5 / (1 - |phi|))).
+    seed : int, optional
+        Random seed for reproducibility.
+
+    Returns
+    -------
+    x : ndarray of shape (N,)
+        Simulated AR(1) time series.
+    '''
+    if seed is not None:
+        np.random.seed(seed)
+    if nspin is None:
+        nspin = int(np.ceil(5 / (1 - abs(phi))))
+
+    mu = np.broadcast_to(mu, (N,)).astype(float)               # scalar -> constant array
+    eps = np.random.normal(0, sigma, N + nspin)
+    d = lfilter([1.], [1., -phi], eps)[nspin:]                 # d_t = phi d_{t-1} + eps_t, spin-up dropped
+    return mu + d
+
+
 def seasonal_harmonic(x):
     X = np.column_stack([
         np.ones(len(x)),
@@ -1030,6 +1084,9 @@ def calc_riskmetrics_fromELT(ELT, q_VAR):
 ####################
 # PLOTTING OPTIONS #
 ####################
+
+season_month = {'DJF': [11, 0, 1], 'MAM': [2, 3, 4], 'JJA': [5, 6, 7], 'SON': [8, 9, 10]}
+season_col = {'DJF': 'blue', 'MAM': 'green', 'JJA': 'red', 'SON': 'orange'}
 
 # terrain color map
 n_water, n_land = [50,200]
