@@ -44,7 +44,7 @@ Layers and Related Objects (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-11
+:Date: 2026-12-12
 :License: AGPL-3
 """
 
@@ -84,70 +84,36 @@ import GenMR.utils as GenMR_utils
 #####################
 
 class RasterGrid:
-    """
+    '''
     Define the coordinates (x, y) of the square pixels of a 2D raster grid.
-
-    Notes
-    -----
-    If `x0`, `xbuffer`, `ybuffer`, and/or `lat_deg` are not provided by the user, 
-    they are set to defaults: `x0 = xmin`, `xbuffer = 0`, `ybuffer = 0`, `lat_deg = 45`.
 
     Parameters
     ----------
     par : dict
         Dictionary containing the input parameters:
-        - w (float)        : Pixel width in km
-        - xmin (float)     : Minimum abscissa of buffer box
-        - xmax (float)     : Maximum abscissa of buffer box
-        - ymin (float)     : Minimum ordinate of buffer box
-        - ymax (float)     : Maximum ordinate of buffer box
-        - xbuffer (float, optional) : Buffer width in x direction (default 0)
-        - ybuffer (float, optional) : Buffer width in y direction (default 0)
-        - x0 (float, optional)      : Abscissa of reference N-S coastline (default xmin)
-        - lat_deg (float, optional) : Latitude at center of grid (default 45)
-
-    Examples
-    --------
-    Create a grid
-
-    >>> grid = RasterGrid({'w': 1, 'xmin': 0, 'xmax': 2, 'ymin': 0, 'ymax': 3})
-    >>> grid.x
-    array([0., 1., 2.])
-    >>> grid.y
-    array([0., 1., 2., 3.])
-    >>> grid.xx
-    array([[0., 0., 0., 0.],
-           [1., 1., 1., 1.],
-           [2., 2., 2., 2.]])
-    >>> grid.yy
-    array([[0., 1., 2., 3.],
-           [0., 1., 2., 3.],
-           [0., 1., 2., 3.]])
-    """
+        - w (float) : Pixel width in km
+        - xmin (float) : Minimum abscissa of buffer box
+        - xmax (float) : Maximum abscissa of buffer box
+        - ymin (float) : Minimum ordinate of buffer box
+        - ymax (float) : Maximum ordinate of buffer box
+        - xbuffer (float) : Buffer width in x direction
+        - ybuffer (float) : Buffer width in y direction
+        - x0 (float) : Abscissa of reference N-S coastline
+        - lat_deg (float) : Latitude at center of grid
+    '''
     
     def __init__(self, par):        
-        self.par = par
+#        self.par = par
         self.w = par['w']
         self.xmin = par['xmin']
         self.xmax = par['xmax']
         self.ymin = par['ymin']
         self.ymax = par['ymax']
-        if 'xbuffer' in par.keys():
-            self.xbuffer = par['xbuffer']
-        else:
-            self.xbuffer = 0.
-        if 'ybuffer' in par.keys():
-            self.ybuffer = par['ybuffer']
-        else:
-            self.ybuffer = 0.
-        if 'x0' in par.keys():
-            self.x0 = par['x0']
-        else:
-            self.x0 = self.xmin
-        if 'lat_deg' in par.keys():
-            self.lat_deg = par['lat_deg']
-        else:
-            self.lat_deg = 45.
+        self.xbuffer = par['xbuffer']
+        self.ybuffer = par['ybuffer']
+        self.x0 = par['x0']
+        self.lat_deg = par['lat_deg']
+
         self.xmin_nobuffer = self.xmin + self.xbuffer
         self.xmax_nobuffer = self.xmax - self.xbuffer
         self.ymin_nobuffer = self.ymin + self.ybuffer
@@ -680,14 +646,22 @@ class EnvLayer_atmo:
 
     The state variable is near-surface air temperature `T`. IN CONSTRUCTION
 
+    Space-time resolution:
+    - Sea-level reference temperature `T0_day`: daily (Ndoy = 365, no leap year), single location
+      (latitude of the grid), used for daily events (e.g., heatwaves, droughts, rainstorms).
+    - Spatial fields `T` and `p`: monthly (12 layers) on the (ny, nx) grid, built from the monthly
+      mean of `T0_day` and the topography. Daily spatial fields are not stored for memory reasons.
+
     Parameters
     ----------
     topo : EnvLayer_topo
         The topography layer used as reference for the atmosphere layer.
     par : dict
         Dictionary of parameters for the atmosphere layer. Expected keys include:
-        - 'month' : int
-            Calendar month (1 = January, 12 = December). Used to compute the seasonal phase.
+        - 'lapse_rate_degC/km' : float
+            Temperature lapse rate (°C/km).
+        - 'p0_kPa' : float
+            Mean sea-level atmospheric pressure (kPa).
 
     Attributes
     ----------
@@ -698,35 +672,42 @@ class EnvLayer_atmo:
     par : dict
         Parameter dictionary provided at initialization.
     grid : RasterGrid
-        Grid associated with the topography layer.
-    T0 : float
-        Reference near-surface air temperature at z=0.
-    T : ndarray, shape (grid.nx, grid.ny)
-        Near-surface air temperature at z(x,y).
+        Grid associated with the topography layer (provides lat_deg).
+    T0_day : ndarray, shape (365,)
+        Daily reference near-surface air temperature (°C) at z=0 (EBCM), one value per day of year.
+    T0 : ndarray, shape (12,)
+        Monthly mean of `T0_day` (°C) at z=0, one value per calendar month.
+    T : ndarray, shape (12, grid.ny, grid.nx)
+        Monthly near-surface air temperature (°C) at z(x,y), from `T0` and the lapse rate.
     p0 : float
         Reference surface pressure at z=0 (kPa).
     p : ndarray, shape (12, grid.ny, grid.nx)
-        Surface pressure (kPa) at z(x,y), hydrostatic from (T0, p0) at z=0.
+        Monthly surface pressure (kPa) at z(x,y), hydrostatic from (T0, p0) at z=0.
     '''
     def __init__(self, topo, par):
         self.ID = 'atmo'
         self.topo = copy.copy(topo)
         self.par = par
         self.grid = self.topo.grid
-        moni = np.arange(12)+1
-        ti = (moni - .5) / 12
-        self.T0, _, _ = self.calc_T0_EBCM(self.par['lat_deg'], ti, phase = np.pi) # phase hardcoded
-        topo_z_corr = self.topo.z.copy() * 1e-3  # m to km
-        topo_z_corr[topo_z_corr < 0.] = 0        # water surface at z=0
-        self.T = self.calc_T_z(topo_z_corr[None, :, :], self.T0[:, None, None], lapse_rate=self.par['lapse_rate_degC/km'])
+
+        days_per_mon = GenMR_utils.days_per_mon                                       # 365 days, no leap year
+        Ndoy = sum(days_per_mon)
+
+        doy = np.arange(1, Ndoy + 1)
+        ti = (doy - .5) / Ndoy                                                        # decimal year
+        self.T0_day, _, _ = self.calc_T0_EBCM(self.grid.lat_deg, ti)
+        self.T0 = np.bincount(np.repeat(np.arange(12), days_per_mon), weights = self.T0_day) / days_per_mon
+        topo_z_corr = self.topo.z.copy() * 1e-3                                       # m to km
+        topo_z_corr[topo_z_corr < 0.] = 0                                             # water surface at z=0
+        self.T = self.calc_T_z(topo_z_corr[None, :, :], self.T0[:, None, None], lapse_rate = self.par['lapse_rate_degC/km'])
         self.p0 = self.par['p0_kPa']
-        self.p = self.calc_p_hydrostatic(topo_z_corr[None, :, :] * 1e3,              # height above sea level (m)
-                                         self.par['lapse_rate_degC/km'] * 1e-3,      # K/m
-                                         self.T0[:, None, None],                     # sea-level T (°C), per month
+        self.p = self.calc_p_hydrostatic(topo_z_corr[None, :, :] * 1e3,               # height above sea level (m)
+                                         self.par['lapse_rate_degC/km'] * 1e-3,       # K/m
+                                         self.T0[:, None, None],                      # sea-level T (°C), monthly mean
                                          self.p0)
     @property
     def z_tropopause(self):
-        return self.calc_z_tropopause(self.par['lat_deg'])
+        return self.calc_z_tropopause(self.grid.lat_deg)
     @property
     def z_freezinglevel(self):
         return self.calc_z_freeze(self.T0, self.par['lapse_rate_degC/km'])
@@ -3334,7 +3315,7 @@ def plot_EnvLayer_attr(envLayer, attr, hillshading_z = '', file_ext = '-', box =
     attr : str
         Name of the attribute to plot. Examples:
         - Topography: 'z', 'slope', 'aspect'
-        - Topography: 'T'
+        - Atmosphere: 'T'
         - Soil: 'h', 'FS'
         - Natural/Urban Land: 'S', 'roadNet', 'bldg_blockValue', 'built_yr', 'industrialZones'
     hillshading_z : ndarray, optional
@@ -3385,12 +3366,10 @@ def plot_EnvLayer_attr(envLayer, attr, hillshading_z = '', file_ext = '-', box =
 
     if envLayer.ID == 'atmo':
         if attr == 'T':
-            img1 = plt.pcolormesh(envLayer.grid.xx, envLayer.grid.yy, envLayer.T, cmap = 'bwr', vmin=-10, vmax=20, alpha = alpha)
-            month = GenMR_utils.month_labels[envLayer.par['month']-1]
-            plt.contour(envLayer.grid.xx, envLayer.grid.yy, envLayer.T, levels = [envLayer.z_freezinglevel], colors = 'blue')
-            proxy = Line2D([0], [0], color='blue', label = f'Freezing level in {month}')
-            plt.legend(handles=[proxy], loc='upper left')
-            fig.colorbar(img1, ax = ax, fraction = .04, pad = .04, label = 'temperature ($^\circ$C)')
+            month = 7
+            img1 = plt.pcolormesh(envLayer.grid.xx, envLayer.grid.yy, envLayer.T[month-1,:,:], cmap = 'bwr', vmin=-10, vmax=20, alpha = alpha)
+            month_label = GenMR_utils.month_labels[month-1]
+            fig.colorbar(img1, ax = ax, fraction = .04, pad = .04, label = f'temperature ($^\circ$C) in {month_label}')
         else:
             return print('No match found for attribute identifier in atmosphere layer.')
 
@@ -3668,38 +3647,32 @@ def plot_EnvLayers(envLayers, file_ext = '-', topo_bool = False, box = None):
         if envLayer.ID == 'atmo':
             IDs = IDs + '_atmo'
 
-            month_no = 1
+            month = 1
             if topo_bool:
                 ax[i,0].contourf(envLayer.grid.xx, envLayer.grid.yy, ls.hillshade(envLayer.topo.z, vert_exag=.1), cmap='gray')
-            img1 = ax[i,0].pcolormesh(envLayer.grid.xx, envLayer.grid.yy, envLayer.T[month_no-1,:,:], cmap = 'bwr', \
+            img1 = ax[i,0].pcolormesh(envLayer.grid.xx, envLayer.grid.yy, envLayer.T[month-1,:,:], cmap = 'bwr', \
                                          vmin=-10, vmax=20, alpha = alpha)
-            month = GenMR_utils.month_labels[month_no-1]
-            ax[i,0].contour(envLayer.grid.xx, envLayer.grid.yy, envLayer.T[month_no-1,:,:], levels = [envLayer.z_freezinglevel[month_no-1]], colors = 'blue')
+            month_label = GenMR_utils.month_labels[month-1]
             ax[i,0].set_xlabel('$x$ (km)')
             ax[i,0].set_ylabel('$y$ (km)')
-            ax[i,0].set_title(f'ATMOSPHERE: Temperature $T$ ({month})', size = 14, pad = 20)
+            ax[i,0].set_title(f'ATMOSPHERE: Temperature $T$ ({month_label})', size = 14, pad = 20)
             ax[i,0].set_xlim(xmin, xmax)
             ax[i,0].set_ylim(ymin, ymax)
             ax[i,0].set_aspect(1)
-            proxy = Line2D([0], [0], color='blue', label = f'Freezing level in {month}')
-            ax[i,0].legend(handles=[proxy], loc='upper left')
             fig.colorbar(img1, ax = ax[i,0], fraction = .04, pad = .04, label = 'temperature ($^\circ$C)')
 
-            month_no = 7
+            month = 7
             if topo_bool:
                 ax[i,1].contourf(envLayer.grid.xx, envLayer.grid.yy, ls.hillshade(envLayer.topo.z, vert_exag=.1), cmap='gray')
-            img1 = ax[i,1].pcolormesh(envLayer.grid.xx, envLayer.grid.yy, envLayer.T[month_no-1,:,:], cmap = 'bwr', \
+            img1 = ax[i,1].pcolormesh(envLayer.grid.xx, envLayer.grid.yy, envLayer.T[month-1,:,:], cmap = 'bwr', \
                                          vmin=-10, vmax=20, alpha = alpha)
-            month = GenMR_utils.month_labels[month_no-1]
-            ax[i,1].contour(envLayer.grid.xx, envLayer.grid.yy, envLayer.T[month_no-1,:,:], levels = [envLayer.z_freezinglevel[month_no-1]], colors = 'blue')
+            month_label = GenMR_utils.month_labels[month-1]
             ax[i,1].set_xlabel('$x$ (km)')
             ax[i,1].set_ylabel('$y$ (km)')
-            ax[i,1].set_title(f'Temperature $T$ ({month})', size = 14, pad = 20)
+            ax[i,1].set_title(f'Temperature $T$ ({month_label})', size = 14, pad = 20)
             ax[i,1].set_xlim(xmin, xmax)
             ax[i,1].set_ylim(ymin, ymax)
             ax[i,1].set_aspect(1)
-            proxy = Line2D([0], [0], color='blue', label = f'Freezing level in {month}')
-            ax[i,1].legend(handles=[proxy], loc='upper left')
             fig.colorbar(img1, ax = ax[i,1], fraction = .04, pad = .04, label = 'temperature ($^\circ$C)')
 
             ax[i,2].set_axis_off()
