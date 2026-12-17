@@ -23,7 +23,7 @@ This module provides functions to quantify peril interactions and temporal depen
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-12
+:Date: 2026-12-17
 :License: AGPL-3
 """
 
@@ -245,12 +245,77 @@ def gen_hw_root_daily(T, asc, P, par_soil, par_Dr):
     return hw
 
 
+## EVENT EXTRACTION FROM TIME SERIES ##
+def extract_HW(T, T_th, Si):
+    '''
+    Heatwaves: runs of T >= T_th lasting at least Si[0] days.
 
+    Parameters
+    ----------
+    T_d : ndarray, shape (Ndays,)
+        Daily temperature (°C).
+    T_th : float
+        Temperature threshold (°C).
+    Si : ndarray
+        Size classes (days); the first is the minimum declared duration.
 
+    Returns
+    -------
+    ev : list of tuple
+        (t, S_raw, dur) with S_raw = dur = duration (days).
+    '''
+    ti, du = GenMR_perils.HazardFootprintGenerator.get_HW_atloc(T, T_th, int(Si[0]))
+    return [(t0 + 1, d, d) for (t0, t1), d in zip(ti, du)]
 
+def extract_RS(P, Si, Dt):
+    '''
+    Rainstorms: maximum cumulative precipitation over Dt consecutive days.
 
+    Windows whose Dt-day total reaches Si[0] are grouped into clusters (overlapping windows of
+    the same storm); each cluster gives one event, defined by its most intense window.
 
+    Parameters
+    ----------
+    P : ndarray, shape (Ndays,)
+        Daily precipitation (mm/day).
+    Si : ndarray
+        Size classes (mm over Dt days); the first is the minimum declared cumulative rain.
+    Dt : int
+        Window length (days).
 
+    Returns
+    -------
+    ev : list of tuple
+        (t, S_raw, dur) with t = first day of the window (1-based), S_raw = cumulative
+        precipitation over the window (mm), dur = Dt (days).
+    '''
+    S_win = np.convolve(P, np.ones(Dt), mode = 'valid')          # S_win[i]: rain over days i to i + Dt - 1
+    ev = []
+    for run in get_consecutive_days(S_win >= Si[0]):
+        i = run[np.argmax(S_win[run])]
+        ev.append((i + 1, S_win[i], Dt))
+    return ev
+
+def extract_Dr(hw, hw_th, Si):
+    '''
+    Droughts: soil water below ``hw_th``, declared once the duration reaches Si[0] days.
+
+    Parameters
+    ----------
+    hw : ndarray, shape (Ndays,)
+        Daily soil water (mm).
+    hw_th : float
+        Drought threshold (mm).
+    Si : ndarray
+        Size classes (days); the first is the minimum declared duration.
+
+    Returns
+    -------
+    ev : list of tuple
+        (t, S_raw, dur) with S_raw = dur = duration (days).
+    '''
+    ti, du = GenMR_perils.get_Dr(hw, hw_th)
+    return [(t0 + 1, d, d) for (t0, t1), d in zip(ti, du) if d >= Si[0]]
 
 
 
