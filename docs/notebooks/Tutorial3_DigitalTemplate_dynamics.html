@@ -483,7 +483,14 @@
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Tutorial 3: Dynamic risk modelling</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#simulation-of-chains-of-events-and-risk-drivers">1. Simulation of chains-of-events and risk drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#simulation-of-chains-of-events-and-risk-drivers">1. Simulation of chains-of-events and risk drivers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#simulation-of-climate-related-compounding-processes-hw-rs-dr-wf">1.1. Simulation of climate-related compounding processes (HW, RS, Dr, WF)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#dynamic-atmospheric-and-soil-parameters-hw-rs-dr-extraction">1.1.1. Dynamic atmospheric and soil parameters &amp; [HW, RS, Dr] extraction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#wf-ignition-hw-wf-footprint-generation">1.1.2. WF ignition &amp; [HW, WF] footprint generation</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="#compound-event-analysis">2. Compound Event Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#appendix">Appendix</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#a-ylt-from-elt-direct-connection-to-tutorial-2">A. YLT from ELT (direct connection to Tutorial 2)</a><ul>
@@ -534,7 +541,7 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-12<br />
+<strong>Last Updated:</strong> 2026-12-17<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>A tutorial on catastrophe dynamics, demonstrating how to model temporal event occurrence, chains of events, and their cascading impacts within the GenMR framework.</p>
 <p>⚠️ <strong>WORK IN PROGRESS — Please revisit later.</strong> This section is currently under active development and is not yet ready for end users.</p>
@@ -546,6 +553,8 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span><span class="p">,</span> <span class="n">trange</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
 
@@ -617,148 +626,42 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
 <p>TO DEVELOP</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## SOIL WATER ##</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># main parameters </span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">gen_soil_water_daily</span><span class="p">(</span><span class="n">T_d</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">rain</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Daily root-zone soil water (mm).</span>
-
-<span class="sd">    Monthly Thornthwaite PET from the monthly mean of the simulated T, reduced on</span>
-<span class="sd">    ascent (cloudy) days and spread evenly over the days of each month.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    T_d : ndarray, shape (Ndays,)</span>
-<span class="sd">        Daily temperature (°C).</span>
-<span class="sd">    asc : ndarray of bool, shape (Ndays,)</span>
-<span class="sd">        Ascent (cloudy) day flag.</span>
-<span class="sd">    rain : ndarray, shape (Ndays,)</span>
-<span class="sd">        Daily rain (mm/day).</span>
-<span class="sd">    lat : float</span>
-<span class="sd">        Latitude (deg).</span>
-<span class="sd">    hw0 : float</span>
-<span class="sd">        Initial soil water (mm).</span>
-<span class="sd">    hw_max : float</span>
-<span class="sd">        Maximum soil water, i.e. plant-available water capacity (mm).</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    hw : ndarray, shape (Ndays,)</span>
-<span class="sd">        Daily soil water (mm).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">ndays_mon</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">GenMR_utils</span><span class="o">.</span><span class="n">days_per_mon</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)</span>
-    <span class="n">mon_ind</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">days_per_mon</span><span class="p">)</span>
-    <span class="n">Tmo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">mon_ind</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">T_d</span><span class="p">)</span> <span class="o">/</span> <span class="n">ndays_mon</span>
-    <span class="n">PET_clear</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">Tmo</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
-    <span class="n">PET_cloud</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">calc_PET</span><span class="p">(</span><span class="n">Tmo</span><span class="p">,</span> <span class="n">lat</span><span class="p">,</span> <span class="n">cloudy</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
-    <span class="n">PET_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">asc</span><span class="p">,</span> <span class="n">PET_cloud</span><span class="p">[</span><span class="n">mon_ind</span><span class="p">],</span> <span class="n">PET_clear</span><span class="p">[</span><span class="n">mon_ind</span><span class="p">])</span> <span class="o">/</span> <span class="n">ndays_mon</span><span class="p">[</span><span class="n">mon_ind</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">update_soil_moisture</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">PET_d</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
+<span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e6</span><span class="p">)</span>                <span class="c1"># Number of 1-year simulations</span>
+<span class="n">ds_f</span> <span class="o">=</span> <span class="mi">50</span>                      <span class="c1"># downscaling factor where possible (T spatial field)</span>
+<span class="n">rdm_seed</span> <span class="o">=</span> <span class="mi">1</span>
 
 
-<span class="c1">## EVENT EXTRACTION (each returns a list of (t, S_raw, dur); t = onset day, 1-based) ##</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">extract_HW</span><span class="p">(</span><span class="n">T_d</span><span class="p">,</span> <span class="n">T_th</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Heatwaves: runs of T &gt;= T_th lasting at least Si[0] days.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    T_d : ndarray, shape (Ndays,)</span>
-<span class="sd">        Daily temperature (°C).</span>
-<span class="sd">    T_th : float</span>
-<span class="sd">        Temperature threshold (°C).</span>
-<span class="sd">    Si : ndarray</span>
-<span class="sd">        Size classes (days); the first is the minimum declared duration.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    ev : list of tuple</span>
-<span class="sd">        (t, S_raw, dur) with S_raw = dur = duration (days).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">ti</span><span class="p">,</span> <span class="n">du</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">get_HW_atloc</span><span class="p">(</span><span class="n">T_d</span><span class="p">,</span> <span class="n">T_th</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
-    <span class="k">return</span> <span class="p">[(</span><span class="n">t0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">),</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ti</span><span class="p">,</span> <span class="n">du</span><span class="p">)]</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">extract_RS</span><span class="p">(</span><span class="n">rain</span><span class="p">,</span> <span class="n">asc</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Rainstorms: runs of consecutive ascent days with cumulative rain &gt;= Si[0].</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    rain : ndarray, shape (Ndays,)</span>
-<span class="sd">        Daily rain (mm/day).</span>
-<span class="sd">    asc : ndarray of bool, shape (Ndays,)</span>
-<span class="sd">        Ascent-day flag.</span>
-<span class="sd">    Si : ndarray</span>
-<span class="sd">        Size classes (mm); the first is the minimum declared cumulative rain.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    ev : list of tuple</span>
-<span class="sd">        (t, S_raw, dur) with S_raw = cumulative rain (mm), dur = spell length (days).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">ev</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">get_consecutive_days</span><span class="p">(</span><span class="n">asc</span><span class="p">):</span>
-        <span class="n">S_raw</span> <span class="o">=</span> <span class="n">rain</span><span class="p">[</span><span class="n">run</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">S_raw</span> <span class="o">&gt;=</span> <span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-            <span class="n">ev</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">run</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">run</span><span class="p">)))</span>
-    <span class="k">return</span> <span class="n">ev</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">extract_Dr</span><span class="p">(</span><span class="n">hw</span><span class="p">,</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Droughts: soil water below ``hw_th``, declared once the duration reaches Si[0] days.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    hw : ndarray, shape (Ndays,)</span>
-<span class="sd">        Daily soil water (mm).</span>
-<span class="sd">    hw_th : float</span>
-<span class="sd">        Drought threshold (mm).</span>
-<span class="sd">    Si : ndarray</span>
-<span class="sd">        Size classes (days); the first is the minimum declared duration.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    ev : list of tuple</span>
-<span class="sd">        (t, S_raw, dur) with S_raw = dur = duration (days).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">ti</span><span class="p">,</span> <span class="n">du</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_Dr</span><span class="p">(</span><span class="n">hw</span><span class="p">,</span> <span class="n">hw_th</span><span class="p">)</span>
-    <span class="k">return</span> <span class="p">[(</span><span class="n">t0</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">t1</span><span class="p">),</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ti</span><span class="p">,</span> <span class="n">du</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span> <span class="o">&gt;=</span> <span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
-
-
-<span class="c1">## YEAR EVENT TABLE ##</span>
-
-<span class="k">def</span><span class="w"> </span><span class="nf">build_YET</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">    Build the year event table from raw event rows.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    rows : list of tuple</span>
-<span class="sd">        (simID, type, t, S_raw, dur) for each event.</span>
-<span class="sd">    Si_all : dict</span>
-<span class="sd">        Size classes per event type, e.g. {&#39;HW&#39;: ..., &#39;RS&#39;: ..., &#39;Dr&#39;: ...}.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    YET : DataFrame</span>
-<span class="sd">        Columns simID, evID (type + class index), t (onset day), S (size class),</span>
-<span class="sd">        dur (days, RS only; NaN otherwise). S_raw is not kept.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">YET</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">])</span>
-    <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-    <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
-    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">Si</span> <span class="ow">in</span> <span class="n">Si_all</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">m</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span>
-        <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
-            <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_S_floor</span><span class="p">(</span><span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">Si</span><span class="p">)</span>
-            <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">]]</span>
-    <span class="k">return</span> <span class="n">YET</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)[[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;evID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">]]</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">rdm_seed</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 </div>
+<section id="simulation-of-climate-related-compounding-processes-hw-rs-dr-wf">
+<h3>1.1. Simulation of climate-related compounding processes (HW, RS, Dr, WF)<a class="headerlink" href="#simulation-of-climate-related-compounding-processes-hw-rs-dr-wf" title="Link to this heading"></a></h3>
+<section id="dynamic-atmospheric-and-soil-parameters-hw-rs-dr-extraction">
+<h4>1.1.1. Dynamic atmospheric and soil parameters &amp; [HW, RS, Dr] extraction<a class="headerlink" href="#dynamic-atmospheric-and-soil-parameters-hw-rs-dr-extraction" title="Link to this heading"></a></h4>
+<p>Dynamic environmental Layers:</p>
+<ul class="simple">
+<li><p>Atmospheric layer (<code class="docutils literal notranslate"><span class="pre">atmoLayer</span></code>):</p>
+<ul>
+<li><p>Near-surface temperature (<code class="docutils literal notranslate"><span class="pre">T</span></code>):</p></li>
+<li><p>Precipitation (<code class="docutils literal notranslate"><span class="pre">P</span></code>):</p></li>
+</ul>
+</li>
+<li><p>Soil layer (<code class="docutils literal notranslate"><span class="pre">soilLayer</span></code>):</p>
+<ul>
+<li><p>Soil moisture (<code class="docutils literal notranslate"><span class="pre">hw</span></code>):</p></li>
+</ul>
+</li>
+</ul>
+<p>Perils:</p>
+<ul class="simple">
+<li><p>Heatwaves (<code class="docutils literal notranslate"><span class="pre">HW</span></code>):</p></li>
+<li><p>Rainstorms (<code class="docutils literal notranslate"><span class="pre">RS</span></code>):</p></li>
+<li><p>Droughts (<code class="docutils literal notranslate"><span class="pre">Dr</span></code>):</p></li>
+</ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## daily reference temperature T0(day) at sea level (EBCM) ##</span>
@@ -785,12 +688,13 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
          <span class="s1">&#39;sd_DTadv&#39;</span><span class="p">:</span> <span class="n">sd_DTadv</span>          <span class="c1"># std. dev. of daily advective anomaly, used to standardise rain coupling</span>
         <span class="p">}</span>
 
-<span class="n">hw_max</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_awc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>               <span class="c1"># plant-available water capacity (mm)</span>
-<span class="n">hw0</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw0_root_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>                <span class="c1"># initial soil water each year (mm)</span>
-<span class="n">hw_th</span> <span class="o">=</span> <span class="n">hw_max</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">]</span>                <span class="c1"># drought threshold (mm)</span>
+<span class="n">Dt_RS</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="n">hw0</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw0_root_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>                <span class="c1"># for the plots</span>
+<span class="n">hw_th</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_awc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">]</span>      <span class="c1"># drought threshold (mm)</span>
 
 <span class="n">Si_all</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;Si_da&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">),</span>
-          <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">200.</span><span class="p">,</span> <span class="mf">250.</span><span class="p">]),</span>    <span class="c1"># later define in src.par[&#39;RS&#39;] in tutorial 2</span>
+          <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">100.</span><span class="p">,</span> <span class="mf">125.</span><span class="p">,</span> <span class="mf">150.</span><span class="p">]),</span>    <span class="c1"># later define in src.par[&#39;RS&#39;] in tutorial 2</span>
           <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="mf">30.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;Si_mo&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)}</span>
 </pre></div>
 </div>
@@ -798,36 +702,37 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## simulation loop ##</span>
-<span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e4</span><span class="p">)</span>
-
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## STEP 1 ##</span>
 <span class="n">T_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 <span class="n">DTadv_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 <span class="n">P_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 <span class="n">asc_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">)</span>
-<span class="n">hw_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">hw_root_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">Nsim</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">),</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>                                              <span class="c1"># (simID, type, t, S_raw, dur)</span>
-<span class="k">for</span> <span class="n">sim</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">Nsim</span><span class="p">):</span>
-    <span class="c1"># A. COMPOUND EVENTS: extracted from dynamical environmental layers</span>
-    
-    <span class="c1"># processes: temperature T, precipitation P, soil water hw</span>
+<span class="k">for</span> <span class="n">sim</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="n">Nsim</span><span class="p">):</span>    
+    <span class="c1"># environmental processes: temperature T, precipitation P, soil water hw</span>
     <span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">DTadv_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">gen_T_daily</span><span class="p">(</span><span class="n">T0</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">])</span>
     <span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">gen_P_daily</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">DTadv_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">T0</span><span class="p">,</span> <span class="n">par_P</span><span class="p">,</span> <span class="n">Ti</span><span class="p">,</span> <span class="n">Pi</span><span class="p">)</span>
-    <span class="n">hw_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">gen_soil_water_daily</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">,</span> <span class="n">hw0</span><span class="p">,</span> <span class="n">hw_max</span><span class="p">)</span>
+    <span class="n">hw_root_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">gen_hw_root_daily</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> 
+                                                   <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">])</span>
 
-    <span class="c1"># event extraction</span>
-    <span class="n">ev</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">extract_HW</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]),</span>
-          <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">extract_RS</span><span class="p">(</span><span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">asc_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]),</span>
-          <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="n">extract_Dr</span><span class="p">(</span><span class="n">hw_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">])}</span>
+    <span class="c1"># event extraction (at ref. digital template location z=0)</span>
+    <span class="n">ev</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_HW</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]),</span>
+          <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_RS</span><span class="p">(</span><span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">],</span> <span class="n">Dt_RS</span><span class="p">),</span>
+          <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_Dr</span><span class="p">(</span><span class="n">hw_root_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">])}</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">rows</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">sim</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">,</span> <span class="n">dur</span> <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="s1">&#39;RS&#39;</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">,</span> <span class="n">dur</span><span class="p">)</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">]</span>
 
-    <span class="c1"># B. PRIMARY EVENTS: sampled from size distributions</span>
     
-    <span class="c1"># C. SECONDARY EVENTS: encoded in transition matrix</span>
-
-<span class="n">YET</span> <span class="o">=</span> <span class="n">build_YET</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">)</span>
+<span class="n">YET</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">])</span>
+<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;&#39;</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">Si</span> <span class="ow">in</span> <span class="n">Si_all</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;type&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span>
+    <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_S_floor</span><span class="p">(</span><span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">Si</span><span class="p">)</span>
+    <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">m</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">]]</span>
+<span class="n">YET</span> <span class="o">=</span> <span class="n">YET</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)[[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;evID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">]]</span>
 
 <span class="nb">print</span><span class="p">((</span><span class="n">YET</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;evID&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">/</span> <span class="n">Nsim</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>   <span class="c1"># rate per year</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">YET</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
@@ -835,27 +740,31 @@ d. Feedback mechanisms that reinforce events (TO DO)</p>
 </div>
 </div>
 <div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100%|███████████████████████████████| 1000000/1000000 [05:04&lt;00:00, 3284.63it/s]
+</pre></div>
+</div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evID
-Dr1    0.0648
-Dr2    0.0443
-Dr3    0.0197
-HW1    0.0221
-HW2    0.0019
-HW3    0.0001
-RS1    0.0665
-RS2    0.0240
+Dr1    0.065190
+Dr2    0.041674
+Dr3    0.017901
+HW1    0.023072
+HW2    0.002506
+HW3    0.000121
+RS1    0.066987
+RS2    0.014878
+RS3    0.004791
 dtype: float64
-   simID evID    t      S   dur
-0      6  Dr1  201   90.0   NaN
-1      8  RS2  159  250.0  45.0
-2      8  RS1  317  200.0  46.0
-3     16  Dr2  181  120.0   NaN
-4     17  RS2  306  250.0  59.0
-5     32  Dr1  180   90.0   NaN
-6     32  RS2  284  250.0  34.0
-7     34  HW1  183    3.0   NaN
-8     36  Dr2  179  120.0   NaN
-9     39  HW1  192    3.0   NaN
+   simID evID    t      S  dur
+0      0  HW2  197    7.0  NaN
+1      2  Dr2  198  120.0  NaN
+2      4  Dr1  186   90.0  NaN
+3      7  RS1  204  100.0  3.0
+4     10  Dr3  212  150.0  NaN
+5     15  Dr1  182   90.0  NaN
+6     16  RS1  262  100.0  3.0
+7     17  Dr2  208  120.0  NaN
+8     18  RS1  110  100.0  3.0
+9     25  Dr1  176   90.0  NaN
 </pre></div>
 </div>
 </div>
@@ -912,14 +821,19 @@ dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/7956ddae3a338ad5affffcbf505932a03f922a701eb51f4264058069880d08ce.png" src="../_images/7956ddae3a338ad5affffcbf505932a03f922a701eb51f4264058069880d08ce.png" />
+<img alt="../_images/7ea95cd9b24b06fd1e4ac6d21479cfe77b314e108d8b5eb7225d19a07da818b1.png" src="../_images/7ea95cd9b24b06fd1e4ac6d21479cfe77b314e108d8b5eb7225d19a07da818b1.png" />
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Figure 1: intermediate results (one simulated year) ##</span>
-<span class="n">sim_plot</span> <span class="o">=</span> <span class="mi">0</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## PLOT: Climate compounding - step 1 ##</span>
+<span class="n">sim_plot</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
 <span class="n">day</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">Ndays</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="n">ev</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_HW</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]),</span>
+      <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_RS</span><span class="p">(</span><span class="n">P_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">],</span> <span class="n">Dt_RS</span><span class="p">),</span>
+      <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_Dr</span><span class="p">(</span><span class="n">hw_root_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">])}</span>
+<span class="n">panel</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;16&#39;</span>
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">14</span><span class="p">),</span> <span class="n">sharex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
@@ -928,20 +842,28 @@ dtype: float64
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">T0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$T_0$&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$T_</span><span class="si">{th}</span><span class="s1">$ (HW)&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$T$ (°C)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Daily temperature&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Daily temperature (simulation </span><span class="si">{</span><span class="n">sim_plot</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">ev</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="si">}</span><span class="s1"> events)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span> <span class="n">ncol</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">P_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">width</span> <span class="o">=</span> <span class="mf">1.</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Rain (mm/day)&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Daily rain&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
 
-<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">hw_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;brown&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">hw_root_sim</span><span class="p">[</span><span class="n">sim_plot</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;brown&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw_th</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;drought threshold&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">hw0</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dotted&#39;</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;$h_</span><span class="si">{w0}</span><span class="s1">$&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of year&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$h_w$ (mm)&#39;</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Soil water&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
+
+<span class="c1"># declared events, shaded on the panel of their driver and labelled by class</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="n">panel</span><span class="p">[</span><span class="n">k</span><span class="p">]]</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">,</span> <span class="n">dur</span><span class="p">)</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">:</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">axvspan</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">t</span> <span class="o">+</span> <span class="n">dur</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">col_peril</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.3</span><span class="p">)</span>
+        <span class="n">a</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">dur</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">get_ylim</span><span class="p">()[</span><span class="mi">1</span><span class="p">],</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">k</span><span class="si">}{</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si_all</span><span class="p">[</span><span class="n">k</span><span class="p">],</span><span class="w"> </span><span class="n">S_raw</span><span class="p">,</span><span class="w"> </span><span class="n">side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;right&quot;</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+               <span class="n">ha</span> <span class="o">=</span> <span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">va</span> <span class="o">=</span> <span class="s1">&#39;bottom&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">14</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">ax</span><span class="p">:</span>
     <span class="n">a</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
@@ -951,42 +873,309 @@ dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/8f387cebd443238d24e1e9fc65a349f2e77bff6958d6a19b68cf91e3c2a97580.png" src="../_images/8f387cebd443238d24e1e9fc65a349f2e77bff6958d6a19b68cf91e3c2a97580.png" />
+<img alt="../_images/5fc35129dbc9168e5afff0ba3626717999aaf48d0fead4d3cc4fe2a57f2b26a2.png" src="../_images/5fc35129dbc9168e5afff0ba3626717999aaf48d0fead4d3cc4fe2a57f2b26a2.png" />
+</div>
+</div>
+</section>
+<section id="wf-ignition-hw-wf-footprint-generation">
+<h4>1.1.2. WF ignition &amp; [HW, WF] footprint generation<a class="headerlink" href="#wf-ignition-hw-wf-footprint-generation" title="Link to this heading"></a></h4>
+<p>Perils:</p>
+<ul class="simple">
+<li><p>Heatwaves (<code class="docutils literal notranslate"><span class="pre">HW</span></code>):</p></li>
+<li><p>Wildfires (<code class="docutils literal notranslate"><span class="pre">WF</span></code>):</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_dT_levels</span><span class="p">(</span><span class="n">dT_z</span><span class="p">,</span> <span class="n">Nlev</span> <span class="o">=</span> <span class="mi">500</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;Bin the static T offset (full grid) into Nlev levels: level of each cell, mean offset and number of cells per level.&#39;&#39;&#39;</span>
+    <span class="n">edges</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">dT_z</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">dT_z</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">Nlev</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">lev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="n">dT_z</span><span class="p">,</span> <span class="n">edges</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">Nlev</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">n_lev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">lev</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">minlength</span> <span class="o">=</span> <span class="n">Nlev</span><span class="p">)</span>
+    <span class="n">dT_lev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">lev</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">dT_z</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">minlength</span> <span class="o">=</span> <span class="n">Nlev</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">n_lev</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">lev</span><span class="p">,</span> <span class="n">dT_lev</span><span class="p">,</span> <span class="n">n_lev</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gen_fpCatalog_HW</span><span class="p">(</span><span class="n">YET</span><span class="p">,</span> <span class="n">T_sim</span><span class="p">,</span> <span class="n">T_th</span><span class="p">,</span> <span class="n">Si</span><span class="p">,</span> <span class="n">lev</span><span class="p">,</span> <span class="n">dT_lev</span><span class="p">,</span> <span class="n">Nmax</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">seed</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">    One representative footprint per HW class, on the full-resolution grid. The footprint depends on the</span>
+<span class="sd">    position only through the offset dT_z, so it is computed on the offset levels and mapped back to the grid.</span>
+<span class="sd">    Max-T averaged over up to Nmax sampled events; a level is kept if it is in a heatwave in at least half of them.</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="n">Dt</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">Si</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+    <span class="n">catalog</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">evID</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;HW&#39;</span><span class="p">),</span> <span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">evID</span><span class="p">]</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="n">sub</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">Nmax</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sub</span><span class="p">)),</span> <span class="n">random_state</span> <span class="o">=</span> <span class="n">seed</span><span class="p">)</span>
+        <span class="n">maps</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">sim</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">sub</span><span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">],</span> <span class="n">sub</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">]):</span>
+            <span class="n">dur</span> <span class="o">=</span> <span class="p">{</span><span class="n">t0</span><span class="p">:</span> <span class="n">d</span> <span class="k">for</span> <span class="p">(</span><span class="n">t0</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="ow">in</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_HW</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">T_th</span><span class="p">,</span> <span class="n">Si</span><span class="p">)}[</span><span class="n">t</span><span class="p">]</span>
+            <span class="n">window</span> <span class="o">=</span> <span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span><span class="nb">int</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">dur</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">dT_lev</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:,</span> <span class="kc">None</span><span class="p">]</span>   <span class="c1"># (dur, Nlev, 1)</span>
+            <span class="n">maps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">get_HW_footprint</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">T_th</span><span class="p">,</span> <span class="n">Dt</span><span class="p">)[</span><span class="mi">0</span><span class="p">][:,</span> <span class="mi">0</span><span class="p">])</span>
+        <span class="n">maps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">maps</span><span class="p">)</span>
+        <span class="n">freq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">maps</span><span class="p">),</span> <span class="n">axis</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="n">fp_lev</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">freq</span> <span class="o">&gt;=</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">maps</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="mi">0</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="n">catalog</span><span class="p">[</span><span class="n">evID</span><span class="p">]</span> <span class="o">=</span> <span class="n">fp_lev</span><span class="p">[</span><span class="n">lev</span><span class="p">]</span>                                                                  <span class="c1"># full-resolution map</span>
+    <span class="k">return</span> <span class="n">catalog</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_WF_seeds</span><span class="p">(</span><span class="n">T_sim</span><span class="p">,</span> <span class="n">hw_sim</span><span class="p">,</span> <span class="n">lev</span><span class="p">,</span> <span class="n">dT_lev</span><span class="p">,</span> <span class="n">n_lev</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">par</span><span class="p">,</span> <span class="n">rng</span><span class="p">,</span> <span class="n">Nchunk</span> <span class="o">=</span> <span class="mi">10000</span><span class="p">,</span> <span class="n">Nz</span> <span class="o">=</span> <span class="mi">20000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">    WF ignition seeds from a (T, SPEI) ignition model with SPEI replaced by the z-score of soil water</span>
+<span class="sd">    per day of year (dry = negative). Rate per cell: a_cell * (T(x,y) - Tmin)^n * exp(-b z), with T(x,y) = T_sim + dT_z.</span>
+<span class="sd">    `a` is defined for a cell of area par[&#39;A_ref_km2&#39;]; it is scaled to the grid cell area (grid.w**2).</span>
+<span class="sd">    The seed cell is drawn on the full-resolution grid: offset level first, then a random cell in that level.</span>
+
+<span class="sd">    Returns a DataFrame (simID, t, x0, y0): t = day of year (1-based), (x0, y0) = grid cell indices.</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="n">Nsim</span> <span class="o">=</span> <span class="n">T_sim</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">a_cell</span> <span class="o">=</span> <span class="n">par</span><span class="p">[</span><span class="s1">&#39;a&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">grid</span><span class="o">.</span><span class="n">w</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">par</span><span class="p">[</span><span class="s1">&#39;A_ref_km2&#39;</span><span class="p">]</span>
+    <span class="n">z_mu</span> <span class="o">=</span> <span class="n">hw_sim</span><span class="p">[:</span><span class="n">Nz</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="n">z_sd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">hw_sim</span><span class="p">[:</span><span class="n">Nz</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="mf">1e-6</span><span class="p">)</span>
+
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">lev</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">kind</span> <span class="o">=</span> <span class="s1">&#39;stable&#39;</span><span class="p">)</span>                  <span class="c1"># cells sorted by level</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">n_lev</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+
+    <span class="c1"># domain rate as a function of the reference T (sum over cells), computed once</span>
+    <span class="n">Tl</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="o">-</span><span class="mf">30.</span><span class="p">,</span> <span class="mf">60.</span><span class="p">,</span> <span class="mf">.05</span><span class="p">)</span>
+    <span class="n">Lam</span> <span class="o">=</span> <span class="p">(</span><span class="n">a_cell</span> <span class="o">*</span> <span class="n">n_lev</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">Tl</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">dT_lev</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">par</span><span class="p">[</span><span class="s1">&#39;Tmin&#39;</span><span class="p">],</span> <span class="mf">0.</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="o">**</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;n&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i0</span> <span class="ow">in</span> <span class="n">trange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">Nsim</span><span class="p">,</span> <span class="n">Nchunk</span><span class="p">,</span> <span class="n">desc</span> <span class="o">=</span> <span class="s1">&#39;WF seeds&#39;</span><span class="p">):</span>
+        <span class="n">sl</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">i0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">i0</span> <span class="o">+</span> <span class="n">Nchunk</span><span class="p">,</span> <span class="n">Nsim</span><span class="p">))</span>
+        <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">((</span><span class="n">hw_sim</span><span class="p">[</span><span class="n">sl</span><span class="p">]</span> <span class="o">-</span> <span class="n">z_mu</span><span class="p">)</span> <span class="o">/</span> <span class="n">z_sd</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">3.</span><span class="p">)</span>
+        <span class="n">n_ev</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">poisson</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sl</span><span class="p">],</span> <span class="n">Tl</span><span class="p">,</span> <span class="n">Lam</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;b&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">z</span><span class="p">))</span>
+        <span class="n">s</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nonzero</span><span class="p">(</span><span class="n">n_ev</span><span class="p">)</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">n_ev</span><span class="p">[</span><span class="n">s</span><span class="p">,</span> <span class="n">d</span><span class="p">]</span>
+        <span class="n">s</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">n_lev</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sl</span><span class="p">][</span><span class="n">s</span><span class="p">,</span> <span class="n">d</span><span class="p">][:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">dT_lev</span><span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">-</span> <span class="n">par</span><span class="p">[</span><span class="s1">&#39;Tmin&#39;</span><span class="p">],</span> <span class="mf">0.</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="o">**</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;n&#39;</span><span class="p">]</span>
+        <span class="n">cum</span> <span class="o">=</span> <span class="n">w</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">axis</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">l</span> <span class="o">=</span> <span class="p">(</span><span class="n">cum</span> <span class="o">&lt;</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">*</span> <span class="n">cum</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])[:,</span> <span class="kc">None</span><span class="p">])</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">cell</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="n">start</span><span class="p">[</span><span class="n">l</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">))</span> <span class="o">*</span> <span class="n">n_lev</span><span class="p">[</span><span class="n">l</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)]</span>
+        <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unravel_index</span><span class="p">(</span><span class="n">cell</span><span class="p">,</span> <span class="n">lev</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;simID&#39;</span><span class="p">:</span> <span class="n">s</span> <span class="o">+</span> <span class="n">i0</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">:</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">&#39;x0&#39;</span><span class="p">:</span> <span class="n">x0</span><span class="p">,</span> <span class="s1">&#39;y0&#39;</span><span class="p">:</span> <span class="n">y0</span><span class="p">}))</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">ignore_index</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gen_WF_events</span><span class="p">(</span><span class="n">seeds</span><span class="p">,</span> <span class="n">urbLandLayer</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">par</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">    Propagate WF seeds at full resolution by bond percolation (GenMR_perils.percolate_cluster).</span>
+<span class="sd">    Natural fuel (forest, wheat, maize; a fraction ratio_grass is converted to grass, redrawn each simulated year)</span>
+<span class="sd">    is where a WF can start; wood buildings are added where it can only propagate. A seed on a cell that</span>
+<span class="sd">    is not natural fuel gives no WF. Burnt cells cannot burn again within the same year.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    YET_WF : DataFrame (simID, t, S_raw, fpID), S_raw = burnt area (ha), events &gt;= par[&#39;Smin_ha&#39;]</span>
+<span class="sd">    catalog_fp : dict fpID -&gt; flat indices (int32) of the burnt cells of the full-resolution grid</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="n">fuel0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">urbLandLayer</span><span class="o">.</span><span class="n">S</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+    <span class="n">woodB</span> <span class="o">=</span> <span class="n">urbLandLayer</span><span class="o">.</span><span class="n">bldg_type</span> <span class="o">==</span> <span class="s1">&#39;W&#39;</span>
+    <span class="n">idx_fuel0</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">fuel0</span><span class="p">)</span>
+    <span class="n">p_edge</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">broadcast_to</span><span class="p">(</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;p_spread&#39;</span><span class="p">],</span> <span class="n">fuel0</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+    <span class="n">cell_ha</span> <span class="o">=</span> <span class="n">grid</span><span class="o">.</span><span class="n">w</span><span class="o">**</span><span class="mi">2</span> <span class="o">*</span> <span class="mi">100</span>
+
+    <span class="n">seeds</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="n">fuel0</span><span class="p">[</span><span class="n">seeds</span><span class="p">[</span><span class="s1">&#39;x0&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">seeds</span><span class="p">[</span><span class="s1">&#39;y0&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">]]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">seeds</span><span class="p">)</span><span class="si">}</span><span class="s1"> seeds on natural-fuel cells&#39;</span><span class="p">)</span>
+    <span class="n">rows</span><span class="p">,</span> <span class="n">catalog_fp</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">sim</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">seeds</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;simID&#39;</span><span class="p">),</span> <span class="n">total</span> <span class="o">=</span> <span class="n">seeds</span><span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="n">desc</span> <span class="o">=</span> <span class="s1">&#39;WF propagation&#39;</span><span class="p">):</span>
+        <span class="n">fuel_nat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">fuel0</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">)</span>
+        <span class="n">fuel_nat</span><span class="o">.</span><span class="n">flat</span><span class="p">[</span><span class="n">idx_fuel0</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">idx_fuel0</span><span class="p">))</span> <span class="o">&gt;=</span> <span class="n">par</span><span class="p">[</span><span class="s1">&#39;ratio_grass&#39;</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="n">fuel</span> <span class="o">=</span> <span class="n">fuel_nat</span> <span class="o">|</span> <span class="n">woodB</span>
+        <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="ow">in</span> <span class="n">g</span><span class="p">[[</span><span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;x0&#39;</span><span class="p">,</span> <span class="s1">&#39;y0&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">itertuples</span><span class="p">(</span><span class="n">index</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">fuel_nat</span><span class="p">[</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">]:</span>                                  <span class="c1"># grass after redraw, or already burnt</span>
+                <span class="k">continue</span>
+            <span class="n">fp</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">percolate_cluster</span><span class="p">((</span><span class="n">x0</span><span class="p">,</span> <span class="n">y0</span><span class="p">),</span> <span class="n">p_edge</span><span class="p">,</span> <span class="n">fuel</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+            <span class="n">fuel</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="n">fp</span>
+            <span class="n">fuel_nat</span> <span class="o">&amp;=</span> <span class="o">~</span><span class="n">fp</span>
+            <span class="n">area_ha</span> <span class="o">=</span> <span class="n">fp</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="n">cell_ha</span>
+            <span class="k">if</span> <span class="n">area_ha</span> <span class="o">&gt;=</span> <span class="n">par</span><span class="p">[</span><span class="s1">&#39;Smin_ha&#39;</span><span class="p">]:</span>
+                <span class="n">fpID</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog_fp</span><span class="p">)</span>
+                <span class="n">catalog_fp</span><span class="p">[</span><span class="n">fpID</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">fp</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+                <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sim</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">area_ha</span><span class="p">,</span> <span class="n">fpID</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S_raw&#39;</span><span class="p">,</span> <span class="s1">&#39;fpID&#39;</span><span class="p">]),</span> <span class="n">catalog_fp</span>
+</pre></div>
+</div>
 </div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Figure 2: YET, event occurrence by peril ##</span>
-<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\d+&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">regex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
-<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;t_yr&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;t&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="n">Ndays</span>                       <span class="c1"># decimal year</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## STEP 2 ##</span>
+<span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;WF&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;ratio_grass&#39;</span><span class="p">:</span> <span class="mf">.6</span><span class="p">,</span>        <span class="c1"># ratio of forest cells to turn to grass at initial state</span>
+             <span class="s1">&#39;Smin_ha&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>             <span class="c1"># minimum WF footprint size to save in &#39;figs/WF_stochset_tmp/&#39;</span>
+            <span class="p">}</span>
 
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;WF&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">10.</span><span class="p">,</span> <span class="mf">30.</span><span class="p">,</span> <span class="mf">100.</span><span class="p">,</span> <span class="mf">300.</span><span class="p">])</span>         <span class="c1"># burnt-area classes (ha); later to src.par[&#39;WF&#39;]</span>
 
-<span class="n">perils</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
-<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">col_peril</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">perils</span><span class="p">}</span>
+<span class="c1"># area of the cell on which `a` was fitted (here the ERA5 0.25° cell at the template latitude)</span>
+<span class="n">A_ref_km2</span> <span class="o">=</span> <span class="p">(</span><span class="mf">.25</span> <span class="o">*</span> <span class="mf">111.32</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">lat_deg</span><span class="p">)))</span> <span class="o">*</span> <span class="p">(</span><span class="mf">.25</span> <span class="o">*</span> <span class="mf">111.19</span><span class="p">)</span>
+<span class="n">par_WF</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;Tmin&#39;</span><span class="p">:</span> <span class="mf">3.72</span><span class="p">,</span> <span class="s1">&#39;n&#39;</span><span class="p">:</span> <span class="mf">8.673</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="mf">1.261e-16</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span> <span class="mf">1.143</span><span class="p">,</span>   <span class="c1"># French 2D fit</span>
+          <span class="s1">&#39;A_ref_km2&#39;</span><span class="p">:</span> <span class="n">A_ref_km2</span><span class="p">,</span>                                 <span class="c1"># `a` = ignition Pr per cell area per day</span>
+          <span class="s1">&#39;p_spread&#39;</span><span class="p">:</span> <span class="mf">.9</span><span class="p">,</span> <span class="s1">&#39;ratio_grass&#39;</span><span class="p">:</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;WF&#39;</span><span class="p">][</span><span class="s1">&#39;ratio_grass&#39;</span><span class="p">],</span> <span class="s1">&#39;Smin_ha&#39;</span><span class="p">:</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;WF&#39;</span><span class="p">][</span><span class="mi">0</span><span class="p">]}</span>
 
-<span class="n">nmax</span> <span class="o">=</span> <span class="mi">1000</span>
-<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ID</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">perils</span><span class="p">):</span>
-    <span class="n">subset</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">ID</span><span class="p">]</span>
-    <span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">([</span><span class="nb">len</span><span class="p">(</span><span class="n">subset</span><span class="p">),</span> <span class="n">nmax</span><span class="p">])</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">subset</span><span class="p">[</span><span class="s1">&#39;t_yr&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">[:</span><span class="n">nmax</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span>
-               <span class="n">color</span> <span class="o">=</span> <span class="n">colors</span><span class="p">[</span><span class="n">ID</span><span class="p">],</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">ID</span><span class="p">)</span>
 
-<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perils</span><span class="p">)))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="n">perils</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Decimal year (t)&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Simulated event occurrence by peril&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+<span class="n">dT_z</span> <span class="o">=</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">T0</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                 <span class="c1"># static T offset vs sea level (°C), full grid</span>
+<span class="n">lev</span><span class="p">,</span> <span class="n">dT_lev</span><span class="p">,</span> <span class="n">n_lev</span> <span class="o">=</span> <span class="n">get_dT_levels</span><span class="p">(</span><span class="n">dT_z</span><span class="p">)</span>
+
+<span class="c1"># 1. HW footprint catalogue (one per class)</span>
+<span class="n">catalog_fp_HW</span> <span class="o">=</span> <span class="n">gen_fpCatalog_HW</span><span class="p">(</span><span class="n">YET</span><span class="p">,</span> <span class="n">T_sim</span><span class="p">,</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">],</span> <span class="n">lev</span><span class="p">,</span> <span class="n">dT_lev</span><span class="p">)</span>
+
+<span class="c1"># 2. WF: seeds, propagation, addition to the YET</span>
+<span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="n">seeds</span> <span class="o">=</span> <span class="n">sample_WF_seeds</span><span class="p">(</span><span class="n">T_sim</span><span class="p">,</span> <span class="n">hw_root_sim</span><span class="p">,</span> <span class="n">lev</span><span class="p">,</span> <span class="n">dT_lev</span><span class="p">,</span> <span class="n">n_lev</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">par_WF</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">seeds</span><span class="p">)</span><span class="si">}</span><span class="s1"> seeds, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">seeds</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Nsim</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1"> per year&#39;</span><span class="p">)</span>
+<span class="n">YET_WF</span><span class="p">,</span> <span class="n">catalog_fp_WF</span> <span class="o">=</span> <span class="n">gen_WF_events</span><span class="p">(</span><span class="n">seeds</span><span class="p">,</span> <span class="n">urbLandLayer</span><span class="p">,</span> <span class="n">grid</span><span class="p">,</span> <span class="n">par_WF</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+<span class="n">YET_WF</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">get_S_floor</span><span class="p">(</span><span class="n">YET_WF</span><span class="p">[</span><span class="s1">&#39;S_raw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;WF&#39;</span><span class="p">])</span>
+<span class="n">YET_WF</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;WF&#39;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">Si_all</span><span class="p">[</span><span class="s1">&#39;WF&#39;</span><span class="p">],</span> <span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">YET_WF</span><span class="p">[</span><span class="s1">&#39;S&#39;</span><span class="p">]]</span>
+<span class="n">YET_WF</span><span class="p">[</span><span class="s1">&#39;dur&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">YET_WF</span><span class="p">)</span><span class="si">}</span><span class="s1"> WF &gt;= </span><span class="si">{</span><span class="n">par_WF</span><span class="p">[</span><span class="s2">&quot;Smin_ha&quot;</span><span class="p">]</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1"> ha (</span><span class="si">{</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">60</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> min)&#39;</span><span class="p">)</span>
+
+<span class="n">YET</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="o">~</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;WF&#39;</span><span class="p">)]</span>            <span class="c1"># allows rerunning this cell</span>
+<span class="n">YET</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">YET</span><span class="p">,</span> <span class="n">YET_WF</span><span class="p">[[</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;evID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="s1">&#39;S&#39;</span><span class="p">,</span> <span class="s1">&#39;dur&#39;</span><span class="p">,</span> <span class="s1">&#39;fpID&#39;</span><span class="p">]]],</span> <span class="n">ignore_index</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;fpID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;fpID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">&#39;Int64&#39;</span><span class="p">)</span>
+<span class="n">YET</span> <span class="o">=</span> <span class="n">YET</span><span class="o">.</span><span class="n">sort_values</span><span class="p">([</span><span class="s1">&#39;simID&#39;</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">((</span><span class="n">YET</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;evID&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span> <span class="o">/</span> <span class="n">Nsim</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/b0bb1b7cf9edb7f4d0277093ebcd09ea9d561078f00cd38c30327cab228d159f.png" src="../_images/b0bb1b7cf9edb7f4d0277093ebcd09ea9d561078f00cd38c30327cab228d159f.png" />
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WF seeds: 100%|███████████████████████████████| 100/100 [00:22&lt;00:00,  4.52it/s]
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>241373 seeds, 0.241 per year
+70252 seeds on natural-fuel cells
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WF propagation: 100%|████████████████████| 59143/59143 [06:39&lt;00:00, 148.00it/s]
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>8976 WF &gt;= 10 ha (7.0 min)
+evID
+Dr1    0.065190
+Dr2    0.041674
+Dr3    0.017901
+HW1    0.023072
+HW2    0.002506
+HW3    0.000121
+RS1    0.066987
+RS2    0.014878
+RS3    0.004791
+WF1    0.007803
+WF2    0.001134
+WF3    0.000037
+WF4    0.000002
+dtype: float64
+</pre></div>
 </div>
 </div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## PLOT - HW footprints ##</span>
+<span class="n">Nmax</span> <span class="o">=</span> <span class="mi">100</span>                                              <span class="c1"># as in gen_catalog_fp_HW</span>
+<span class="n">n_used</span> <span class="o">=</span> <span class="p">{</span><span class="n">evID</span><span class="p">:</span> <span class="nb">min</span><span class="p">(</span><span class="n">Nmax</span><span class="p">,</span> <span class="p">(</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">evID</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="k">for</span> <span class="n">evID</span> <span class="ow">in</span> <span class="n">catalog_fp_HW</span><span class="p">}</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog_fp_HW</span><span class="p">),</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">6</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">catalog_fp_HW</span><span class="p">),</span> <span class="mi">5</span><span class="p">),</span> <span class="n">squeeze</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="p">(</span><span class="n">evID</span><span class="p">,</span> <span class="n">fp</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">catalog_fp_HW</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">im</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">xx</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">yy</span><span class="p">,</span> <span class="n">fp</span><span class="p">,</span> <span class="n">cmap</span> <span class="o">=</span> <span class="s1">&#39;Reds&#39;</span><span class="p">)</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">evID</span><span class="si">}</span><span class="s1"> (n = </span><span class="si">{</span><span class="n">n_used</span><span class="p">[</span><span class="n">evID</span><span class="p">]</span><span class="si">}</span><span class="s1">, </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">fp</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">% of area)&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">a</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;max $T$ (°C)&#39;</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/2dc2033a7d6c440a00c6ea3281029913d477f52d7085688461159771634fc835.png" src="../_images/2dc2033a7d6c440a00c6ea3281029913d477f52d7085688461159771634fc835.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## PLOT - WF timeseries &amp; footprints ##</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## lift matrix by peril, incl. WF ##</span>
+<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\d+&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">regex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="n">occ</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">],</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">Nsim</span><span class="p">),</span> <span class="n">fill_value</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">p_occ</span> <span class="o">=</span> <span class="n">occ</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">lift</span> <span class="o">=</span> <span class="p">(</span><span class="n">occ</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">occ</span> <span class="o">/</span> <span class="n">Nsim</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">outer</span><span class="p">(</span><span class="n">p_occ</span><span class="p">,</span> <span class="n">p_occ</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">lift</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lift</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">((</span><span class="n">occ</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">occ</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>          <span class="c1"># number of years with both perils</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ID    Dr    HW    RS    WF
+ID                        
+Dr   NaN  2.53  0.44  3.39
+HW  2.53   NaN  1.17  4.59
+RS  0.44  1.17   NaN  0.91
+WF  3.39  4.59  0.91   NaN
+ID      Dr     HW     RS     WF
+ID                             
+Dr  124333   7405   4450  12151
+HW    7405  23583   2267   3125
+RS    4450   2267  82121   2148
+WF   12151   3125   2148  28864
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## Figure 2: YET, seasonality and inter-annual correlation by peril ##</span>
+<span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;\d+&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="n">regex</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+<span class="n">perils</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+
+<span class="c1"># seasonality: events per year per half-month bin</span>
+<span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">Ndays</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">perils</span><span class="p">:</span>
+    <span class="n">t</span> <span class="o">=</span> <span class="n">YET</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">,</span> <span class="s1">&#39;t&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">bins</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">),</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">Nsim</span><span class="p">),</span> <span class="n">color</span> <span class="o">=</span> <span class="n">GenMR_utils</span><span class="o">.</span><span class="n">col_peril</span><span class="p">(</span><span class="n">p</span><span class="p">),</span>
+               <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.5</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="n">p</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Day of year&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Events per year per bin&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Seasonality of events&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span> <span class="o">=</span> <span class="mi">12</span><span class="p">)</span>
+
+<span class="c1"># inter-annual correlation of annual event counts</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">YET</span><span class="p">[</span><span class="s1">&#39;simID&#39;</span><span class="p">],</span> <span class="n">YET</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">Nsim</span><span class="p">),</span> <span class="n">fill_value</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">corr</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span><span class="o">.</span><span class="n">values</span>
+<span class="n">np</span><span class="o">.</span><span class="n">fill_diagonal</span><span class="p">(</span><span class="n">corr</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+<span class="n">lim</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nanmax</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">corr</span><span class="p">)),</span> <span class="mf">.05</span><span class="p">)</span>
+<span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">corr</span><span class="p">,</span> <span class="n">cmap</span> <span class="o">=</span> <span class="s1">&#39;RdBu_r&#39;</span><span class="p">,</span> <span class="n">vmin</span> <span class="o">=</span> <span class="o">-</span><span class="n">lim</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="n">lim</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perils</span><span class="p">)))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perils</span><span class="p">)))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yticklabels</span><span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perils</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">perils</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">!=</span> <span class="n">j</span><span class="p">:</span>
+            <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">j</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">corr</span><span class="p">[</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">]</span><span class="si">:</span><span class="s1">.2f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">ha</span> <span class="o">=</span> <span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">va</span> <span class="o">=</span> <span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">fontsize</span> <span class="o">=</span> <span class="mi">16</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Correlation of annual event counts&#39;</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">20</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">fraction</span> <span class="o">=</span> <span class="mf">.046</span><span class="p">,</span> <span class="n">pad</span> <span class="o">=</span> <span class="mf">.04</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">&#39;Pearson correlation&#39;</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/9a5d95cb720f3221a7d656a9e5c2fe04c4c36fbdf9a723c3d3a58cd46f72e387.png" src="../_images/9a5d95cb720f3221a7d656a9e5c2fe04c4c36fbdf9a723c3d3a58cd46f72e387.png" />
+</div>
+</div>
+</section>
+</section>
 </section>
 <section id="compound-event-analysis">
 <h2>2. Compound Event Analysis<a class="headerlink" href="#compound-event-analysis" title="Link to this heading"></a></h2>
