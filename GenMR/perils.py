@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-11
+:Date: 2026-12-18
 :License: AGPL-3
 """
 
@@ -1950,7 +1950,7 @@ class HazardFootprintGenerator:
 
 
     @staticmethod
-    def sample_T_advectivemodel(mu0_stoch, lat, seed = None):
+    def sample_T_advectivemodel(mu0_stoch, lat, rng):
         '''
         Sample stochastic temperatures from the 3-Gaussian advective PDF according to Tamarin-Brodsky et al. (2022). 
         see pdf_T_advectivemodel() for details.
@@ -1962,17 +1962,14 @@ class HazardFootprintGenerator:
             treated independently to generate a stochastic temperature sample.
         lat : float
             Latitude (°) of the region.
-        seed : int, optional
-            Random seed for reproducibility.
+        rng : numpy.random.Generator
+            Random number generator.
 
         Returns
         -------
         T_stoch : ndarray
             Array of length Nsim containing stochastic temperature realizations (°C).
         '''
-        if seed is not None:
-            np.random.seed(seed)
-
         if np.abs(lat) <= 40.:                  # WARNING: only defined down to 30° degree lat. in article
             dT_warm, dT_cold = 3.3, 4.9         # pp. 395-396, fig.7d-f
             w_warm, w_cold = .25, .17
@@ -1989,7 +1986,7 @@ class HazardFootprintGenerator:
 
         N = len(mu0_stoch)
         w_neutral = 1 - w_cold - w_warm
-        component = np.random.choice(3, size = N, p = [w_cold, w_neutral, w_warm])
+        component = rng.choice(3, size = N, p = [w_cold, w_neutral, w_warm])
 
         means = np.empty(N)
         sigmas = np.empty(N)
@@ -2000,7 +1997,7 @@ class HazardFootprintGenerator:
         sigmas[component==1] = sigma_hat
         sigmas[component==2] = sigma_hat
 
-        return np.random.normal(means, sigmas)
+        return rng.normal(means, sigmas)
 
 
 

@@ -24,7 +24,7 @@ core GenMR workflows by streamlining data handling, computation, and visualisati
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-12
+:Date: 2026-12-18
 :License: AGPL-3
 """
 
@@ -834,7 +834,7 @@ def calc_Smin_KStest(evTable2fit, Sname, distr = 'powerlaw'):
 
 
 # OTHER FUNCTIONS
-def sample_x_AR1process(mu, N, phi, sigma, nspin = None, seed = None):
+def sample_x_AR1process(mu, N, phi, sigma, rng, nspin = None):
     '''
     Generate a stationary AR(1) time series around a time-varying (or constant) mean.
 
@@ -867,24 +867,22 @@ def sample_x_AR1process(mu, N, phi, sigma, nspin = None, seed = None):
         AR(1) persistence parameter, |phi| < 1.
     sigma : float
         Standard deviation of the Gaussian innovation term.
+    rng : numpy.random.Generator
+        Random number generator.
     nspin : int, optional
         Number of spin-up steps discarded before the series starts
         (default: ceil(5 / (1 - |phi|))).
-    seed : int, optional
-        Random seed for reproducibility.
 
     Returns
     -------
     x : ndarray of shape (N,)
         Simulated AR(1) time series.
     '''
-    if seed is not None:
-        np.random.seed(seed)
     if nspin is None:
         nspin = int(np.ceil(5 / (1 - abs(phi))))
 
     mu = np.broadcast_to(mu, (N,)).astype(float)               # scalar -> constant array
-    eps = np.random.normal(0, sigma, N + nspin)
+    eps = rng.normal(0, sigma, N + nspin)
     d = lfilter([1.], [1., -phi], eps)[nspin:]                 # d_t = phi d_{t-1} + eps_t, spin-up dropped
     return mu + d
 

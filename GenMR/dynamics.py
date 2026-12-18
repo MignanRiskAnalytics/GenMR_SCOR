@@ -31,6 +31,8 @@ import numpy as np
 import pandas as pd
 import copy
 
+from tqdm import tqdm, trange
+
 from scipy.spatial.distance import cdist
 from scipy.special import ndtri
 from skimage import measure
@@ -65,7 +67,7 @@ def get_consecutive_days(mask):
 
 
 ## TEMPERATURE TIME SERIES ##
-def sample_DT_adv_daily(par_HW, Ndays = 365):
+def sample_DT_adv_daily(par_HW, rng, Ndays = 365):
     '''
     Sample daily advective temperature anomalies with persistent regime blocks.
 
@@ -81,6 +83,8 @@ def sample_DT_adv_daily(par_HW, Ndays = 365):
             Latitude (degrees), used by the advective model.
         - ``block_days`` : float
             Mean regime persistence (days).
+    rng : numpy.random.Generator
+        Random number generator.
     Ndays : int, optional
         Number of days to simulate (default: 365).
 
@@ -90,13 +94,14 @@ def sample_DT_adv_daily(par_HW, Ndays = 365):
         Daily advective temperature anomalies (°C).
     '''
     nblk = int(3 * Ndays / par_HW['block_days'])   #  safety buffer to ensure full-year coverage
-    Dt_anom = np.random.geometric(1. / par_HW['block_days'], size = nblk)
+    Dt_anom = rng.geometric(1. / par_HW['block_days'], size = nblk)
     Dt_anom = Dt_anom[:np.searchsorted(np.cumsum(Dt_anom), Ndays) + 1]
-    val = GenMR_perils.HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(len(Dt_anom)), par_HW['lat_deg'])
+    val = GenMR_perils.HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(len(Dt_anom)), par_HW['lat_deg'], rng)
+
     DT_adv = np.repeat(val, Dt_anom)[:Ndays]
     return DT_adv
 
-def gen_T_daily(T0, par_HW):
+def gen_T_daily(T0, par_HW, rng):
     '''
     Generate daily temperatures for one year at the reference location.
 
@@ -118,6 +123,8 @@ def gen_T_daily(T0, par_HW):
             Latitude (degrees), used by the advective model.
         - ``block_days`` : float
             Mean persistence of the advective regime (days).
+    rng : numpy.random.Generator
+        Random number generator.
 
     Returns
     -------
@@ -127,9 +134,9 @@ def gen_T_daily(T0, par_HW):
         Daily advective temperature anomalies (°C), which drive the rain regime.
     '''
     Ndays = len(T0)
-    DT_yr = np.random.normal(0, par_HW['sigmaT_yearly'])
-    DT_adv = sample_DT_adv_daily(par_HW, Ndays = Ndays)
-    DT_day = GenMR_utils.sample_x_AR1process(0., Ndays, par_HW['AR1'][0], par_HW['AR1'][1])
+    DT_yr = rng.normal(0, par_HW['sigmaT_yearly'])
+    DT_adv = sample_DT_adv_daily(par_HW, rng, Ndays = Ndays)
+    DT_day = GenMR_utils.sample_x_AR1process(0., Ndays, par_HW['AR1'][0], par_HW['AR1'][1], rng)
     return T0 + DT_yr + DT_adv + DT_day, DT_adv
 
 
@@ -159,7 +166,7 @@ def get_p_asc_seasonal(p_asc, A_season, T0):
         raise ValueError(f'p_asc x (1 +/- A_season) = [{p.min():.2f}, {p.max():.2f}] must be within [0, 1]')
     return p
 
-def gen_P_daily(T, DT_adv, T0, par_P, Ti, Pi):
+def gen_P_daily(T, DT_adv, T0, par_P, Ti, Pi, rng):
     '''
     Generate daily precipitation for one year (at the reference location) from ascent velocity w, 
     coupled to the T anomaly.
@@ -182,6 +189,8 @@ def gen_P_daily(T, DT_adv, T0, par_P, Ti, Pi):
         Temperature lookup table of ``R1`` (°C).
     Pi : ndarray
         Rain per unit ascent velocity (mm/day per m/s).
+    rng : numpy.random.Generator
+        Random number generator.
 
     Returns
     -------
@@ -195,12 +204,12 @@ def gen_P_daily(T, DT_adv, T0, par_P, Ti, Pi):
     b = par_P['b0'] * np.cos(2 * np.pi * (doy - np.argmin(T0)) / Ndays)  # peaks at +b0 on coldest day of T0
     x = DT_adv / par_P['sd_DTadv']
 
-    eta = GenMR_utils.sample_x_AR1process(0., Ndays, par_P['AR1'][0], par_P['AR1'][1])
+    eta = GenMR_utils.sample_x_AR1process(0., Ndays, par_P['AR1'][0], par_P['AR1'][1], rng)
     Z = b * x + np.sqrt(1 - b**2) * eta                                  # latent variable
 
     asc = Z > ndtri(1 - get_p_asc_seasonal(par_P['p_asc'], par_P['A_season'], T0))
     w = np.zeros(Ndays)
-    w[asc] = np.random.gamma(par_P['k_w'], par_P['w_mean'] / par_P['k_w'], size = asc.sum())
+    w[asc] = rng.gamma(par_P['k_w'], par_P['w_mean'] / par_P['k_w'], size = asc.sum())
     rain = w * np.interp(T, Ti, Pi)
     return rain, asc
 
@@ -262,10 +271,10 @@ def extract_HW(T, T_th, Si):
     Returns
     -------
     ev : list of tuple
-        (t, S_raw, dur) with S_raw = dur = duration (days).
+        (t, S_raw) with S_raw = duration (days).
     '''
     ti, du = GenMR_perils.HazardFootprintGenerator.get_HW_atloc(T, T_th, int(Si[0]))
-    return [(t0 + 1, d, d) for (t0, t1), d in zip(ti, du)]
+    return [(t0 + 1, d) for (t0, t1), d in zip(ti, du)]
 
 def extract_RS(P, Si, Dt):
     '''
@@ -286,14 +295,14 @@ def extract_RS(P, Si, Dt):
     Returns
     -------
     ev : list of tuple
-        (t, S_raw, dur) with t = first day of the window (1-based), S_raw = cumulative
-        precipitation over the window (mm), dur = Dt (days).
+        (t, S_raw) with t = first day of the window, S_raw = cumulative
+        precipitation over the window (mm over Dt days).
     '''
     S_win = np.convolve(P, np.ones(Dt), mode = 'valid')          # S_win[i]: rain over days i to i + Dt - 1
     ev = []
     for run in get_consecutive_days(S_win >= Si[0]):
         i = run[np.argmax(S_win[run])]
-        ev.append((i + 1, S_win[i], Dt))
+        ev.append((i + 1, S_win[i]))
     return ev
 
 def extract_Dr(hw, hw_th, Si):
@@ -312,16 +321,219 @@ def extract_Dr(hw, hw_th, Si):
     Returns
     -------
     ev : list of tuple
-        (t, S_raw, dur) with S_raw = dur = duration (days).
+        (t, S_raw) with S_raw = duration (days).
     '''
     ti, du = GenMR_perils.get_Dr(hw, hw_th)
-    return [(t0 + 1, d, d) for (t0, t1), d in zip(ti, du) if d >= Si[0]]
+    return [(t0 + 1, d) for (t0, t1), d in zip(ti, du) if d >= Si[0]]
 
 
+## SPATIAL COMPONENT ##
+def _get_dT_levels(dT_z, Nlev = 500):
+    '''
+    Bin the static temperature offset into levels.
+
+    The heatwave footprint and the WF ignition rate depend on the position only through
+    the offset dT_z, so they can be computed per level instead of per cell.
+
+    Parameters
+    ----------
+    dT_z : ndarray
+        Static temperature offset vs sea level (°C) on the full-resolution grid, shape (nx, ny).
+    Nlev : int, optional
+        Number of offset levels. Default is 500.
+
+    Returns
+    -------
+    lev : ndarray of int
+        Level index of each cell, shape (nx, ny).
+    dT_lev : ndarray
+        Mean offset of each level (°C), shape (Nlev,).
+    n_lev : ndarray of int
+        Number of cells in each level, shape (Nlev,).
+        
+    Notes
+    -----
+    The levels are equally spaced, so the offset resolution is
+    ``(dT_z.max() - dT_z.min()) / Nlev``. For example, an offset range of 20 °C
+    (lapse rate times maximum altitude) gives 0.04 °C with the default Nlev = 500.
+    '''
+    edges = np.linspace(dT_z.min(), dT_z.max(), Nlev + 1)
+    lev = np.clip(np.digitize(dT_z, edges) - 1, 0, Nlev - 1)
+    n_lev = np.bincount(lev.ravel(), minlength = Nlev)
+    dT_lev = np.bincount(lev.ravel(), weights = dT_z.ravel(), minlength = Nlev) / np.maximum(n_lev, 1)
+    return lev, dT_lev, n_lev
 
 
+def gen_fpCatalog_HW(YET, T_sim, T_th, Si, dT_z, Nmax = 100, seed = 0):
+    '''
+    Generate one representative heatwave footprint per HW size class.
+
+    The footprint depends on the position only through the offset dT_z, so it is computed on
+    offset levels and mapped back to the spatial grid. For each class, the max-T maps of up to
+    Nmax sampled events are averaged; a level is kept if it is in a heatwave in at least half of them.
+
+    Parameters
+    ----------
+    YET : pandas.DataFrame
+        Year event table with columns simID, evID and t (day of year).
+        HW classes have evID starting with 'HW'.
+    T_sim : ndarray
+        Simulated daily reference temperature (°C), shape (Nsim, Ndays).
+    T_th : float
+        Heatwave temperature threshold (°C).
+    Si : array_like
+        HW size classes; Si[0] is the minimum duration Dt (days).
+    dT_z : ndarray
+        Static temperature offset vs sea level (°C), shape (nx, ny).
+    Nmax : int, optional
+        Maximum number of events sampled per class. Default is 100.
+    seed : int, optional
+        Random state of the event sampling. Default is 0.
+
+    Returns
+    -------
+    catalog : dict
+        evID -> ndarray of shape (nx, ny), max temperature (°C) in the footprint, NaN outside.
+    '''
+    lev, dT_lev, _ = _get_dT_levels(dT_z)
+    Dt = int(Si[0])
+    catalog = {}
+    for evID in sorted(YET.loc[YET['evID'].str.startswith('HW'), 'evID'].unique()):
+        sub = YET[YET['evID'] == evID]
+        sub = sub.sample(min(Nmax, len(sub)), random_state = seed)
+        maps = []
+        for sim, t in zip(sub['simID'], sub['t']):
+            dur = dict(extract_HW(T_sim[sim], T_th, Si))[t]
+            window = T_sim[sim, int(t) - 1:int(t) - 1 + dur][:, None, None] + dT_lev[None, :, None]   # (dur, Nlev, 1)
+            maps.append(GenMR_perils.HazardFootprintGenerator.get_HW_footprint(window, T_th, Dt)[0][:, 0])
+        maps = np.array(maps)
+        freq = np.mean(~np.isnan(maps), axis = 0)
+        fp_lev = np.where(freq >= .5, np.nanmean(maps, axis = 0), np.nan)
+        catalog[int(evID[2:]) - 1] = fp_lev[lev]
+    return catalog
 
 
+def sample_WFseeds(T_sim, hw_sim, dT_z, grid, par, rng, Nchunk = 10000, Nz = 20000):
+    '''
+    Sample wildfire ignition seeds on the grid.
+
+    The ignition rate per cell is a_cell * (T(x,y) - Tmin)^n * exp(-b z), with T(x,y) = T_sim + dT_z
+    and z the z-score of soil water per day of year (dry = negative), used as proxy to SPEI. The parameter
+    `a` is defined for a cell of area par['A_ref_km2'] and is scaled to the grid cell area. The seed cell 
+    is drawn by offset level first, then at random within the level.
+
+    Parameters
+    ----------
+    T_sim : ndarray
+        Simulated daily reference temperature (°C), shape (Nsim, Ndays).
+    hw_sim : ndarray
+        Simulated daily root-zone soil water, shape (Nsim, Ndays).
+    dT_z : ndarray
+        Static temperature offset vs sea level (°C), shape (nx, ny).
+    grid : RasterGrid
+        Full-resolution grid; grid.w is the cell size (km).
+    par : dict
+        Ignition parameters: 'Tmin', 'n', 'a', 'b', 'A_ref_km2' (km2).
+    rng : numpy.random.Generator
+        Random number generator.
+    Nchunk : int, optional
+        Number of simulated years processed at once (memory). Default is 10000.
+    Nz : int, optional
+        Number of simulated years used for the daily mean and std of hw_sim. Default is 20000.
+
+    Returns
+    -------
+    seeds : pandas.DataFrame
+        Columns simID, t (day of year, 1-based), x0, y0 (cell indices on the grid).
+    '''
+    Nsim = T_sim.shape[0]
+    lev, dT_lev, n_lev = _get_dT_levels(dT_z)
+    a_cell = par['a'] * grid.w**2 / par['A_ref_km2']
+    z_mu = hw_sim[:Nz].mean(axis = 0, dtype = np.float64)
+    z_sd = np.maximum(hw_sim[:Nz].std(axis = 0, dtype = np.float64), 1e-6)
+
+    order = np.argsort(lev.ravel(), kind = 'stable')                  # cells sorted by level
+    start = np.concatenate([[0], np.cumsum(n_lev)[:-1]])
+
+    # domain ignition rate (per day, before the dryness factor) as a function of the reference T
+    Tref = np.arange(-30., 60., .05)
+    lbd_Tdomain = (a_cell * n_lev[None] * np.clip(Tref[:, None] + 
+                            dT_lev[None] - par['Tmin'], 0., None)**par['n']).sum(axis = 1)
+    
+    out = []
+    for i0 in trange(0, Nsim, Nchunk, desc = 'WF seeds'):
+        sl = slice(i0, min(i0 + Nchunk, Nsim))
+        z = np.clip((hw_sim[sl] - z_mu) / z_sd, -3., 3.)
+        n_ev = rng.poisson(np.interp(T_sim[sl], Tref, lbd_Tdomain) * np.exp(-par['b'] * z))
+        s, d = np.nonzero(n_ev)
+        k = n_ev[s, d]
+        s, d = np.repeat(s, k), np.repeat(d, k)
+        if len(s) == 0:
+            continue
+        w = n_lev[None] * np.clip(T_sim[sl][s, d][:, None] + dT_lev[None] - par['Tmin'], 0., None)**par['n']
+        cum = w.cumsum(axis = 1)
+        l = (cum < (rng.random(len(s)) * cum[:, -1])[:, None]).sum(axis = 1)
+        cell = order[start[l] + (rng.random(len(s)) * n_lev[l]).astype(int)]
+        x0, y0 = np.unravel_index(cell, lev.shape)
+        out.append(pd.DataFrame({'simID': s + i0, 't': d + 1, 'x0': x0, 'y0': y0}))
+    return pd.concat(out, ignore_index = True)
+
+
+def gen_YET_wfpCatalog_WF(seeds, urbLandLayer, par, rng):
+    '''
+    Propagate wildfire seeds by bond percolation.
+
+    Natural fuel (forest, crops; a fraction ratio_grass is converted to grass, redrawn each
+    simulated year) is where a WF can start. Wood buildings are added where it can only propagate.
+    A seed on a cell that is not natural fuel gives no WF. Burnt cells cannot burn again within the same year.
+
+    Parameters
+    ----------
+    seeds : pandas.DataFrame
+        Ignition seeds with columns simID, t, x0, y0 (see sample_WF_seeds).
+    urbLandLayer : EnvLayer_urbLand
+        Land-use layer; uses S (land-use classes) and bldg_type.
+    par : dict
+        Propagation parameters: 'p_spread', 'ratio_grass', 'Smin_ha' (minimum burnt area kept, ha).
+    rng : numpy.random.Generator
+        Random number generator.
+
+    Returns
+    -------
+    YET_WF : pandas.DataFrame
+        Columns simID, t, S_raw (burnt area, ha), fpID; events with S_raw >= par['Smin_ha'].
+    catalog_fp : dict
+        fpID -> ndarray of int32, flat indices of the burnt cells on the full-resolution grid.
+    seed_xy : ndarray of int32, shape (Nfp, 2)
+        Grid indices (x0, y0) of the ignition cell of each footprint; row index = fpID.
+    '''
+    fuel0 = np.isin(urbLandLayer.S, [1, 5, 6])         # forest, wheat, maize
+    woodB = urbLandLayer.bldg_type == 'W'
+    idx_fuel0 = np.flatnonzero(fuel0)
+    p_edge = np.broadcast_to(par['p_spread'], fuel0.shape)
+    cell_ha = urbLandLayer.grid.w**2 * 100
+
+    seeds = seeds[fuel0[seeds['x0'].values, seeds['y0'].values]].sort_values(['simID', 't'])
+    print(f'{len(seeds)} seeds on natural-fuel cells')
+    rows, catalog_fp, seed_xy = [], {}, []
+    for sim, g in tqdm(seeds.groupby('simID'), total = seeds['simID'].nunique(), desc = 'WF propagation'):
+        fuel_nat = np.zeros(fuel0.shape, dtype = bool)
+        fuel_nat.flat[idx_fuel0[rng.random(len(idx_fuel0)) >= par['ratio_grass']]] = True
+        fuel = fuel_nat | woodB
+        for t, x0, y0 in g[['t', 'x0', 'y0']].itertuples(index = False):
+            if not fuel_nat[x0, y0]:                   # grass after the redraw, or already burnt
+                continue
+            fp = GenMR_perils.percolate_cluster((x0, y0), p_edge, fuel, rng)
+            fuel &= ~fp
+            fuel_nat &= ~fp
+            area_ha = fp.sum() * cell_ha
+            if area_ha >= par['Smin_ha']:
+                fpID = len(catalog_fp)
+                catalog_fp[fpID] = np.flatnonzero(fp).astype(np.int32)
+                seed_xy.append((x0, y0))
+                rows.append((sim, t, area_ha, fpID))
+    return (pd.DataFrame(rows, columns = ['simID', 't', 'S_raw', 'fpID']), catalog_fp,
+            np.array(seed_xy, dtype = np.int32))
 
 
 
@@ -534,28 +746,43 @@ def sample_seasonal_t(peak_day, kappa, Nevents, Ndays = 365):
 #################################
 ## T-COMPOUNDING (SEASONALITY) ##
 #################################
-def sample_DT_stoch(par, Nsim, Ndays):
+def sample_DT_stoch(par, Nsim, Ndays, rng):
     '''
     Draw the shared inter-annual + monthly advective temperature anomaly
     used to drive all thermodynamically-coupled perils (HW, Dr, HR).
 
+    Parameters
+    ----------
+    par : dict
+        Heatwave parameters. Must contain:
+        - ``sigmaT_yearly`` : float
+            Standard deviation of the yearly temperature shift (°C).
+        - ``lat_deg`` : float
+            Latitude (degrees), used by the advective model.
+    Nsim : int
+        Number of simulated years.
+    Ndays : int
+        Number of days per year.
+    rng : numpy.random.Generator
+        Random number generator.
+
     Returns
     -------
-    DT_peryr : ndarray (Nsim,)
-    DT_adv_month : ndarray (Nsim, 12)
+    DT_peryr : ndarray, shape (Nsim,)
+        Yearly temperature shift (°C).
+    DT_adv_month : ndarray, shape (Nsim, 12)
         Monthly advective anomaly (°C). Sign gives the synoptic regime:
         > 0 anticyclonic (subsidence, clear sky) -> HW / Dr potential
         < 0 cyclonic (ascent, cloudy)            -> HR potential
-    DT_adv_daily : ndarray (Nsim, Ndays)
+    DT_adv_daily : ndarray, shape (Nsim, Ndays)
         DT_adv_month repeated to daily resolution, for gen_YET_HW.
     '''
     days_per_mon = GenMR_utils.days_per_mon
-    DT_peryr = np.random.normal(0, par['sigmaT_yearly'], Nsim)
+    DT_peryr = rng.normal(0, par['sigmaT_yearly'], Nsim)
     DT_adv_month = np.empty((Nsim, 12))
     DT_adv_daily = np.empty((Nsim, Ndays))
     for sim in range(Nsim):
-        DT_adv_month[sim] = GenMR_perils.HazardFootprintGenerator.sample_T_advectivemodel(
-            np.zeros(12), par['lat_deg'])
+        DT_adv_month[sim] = GenMR_perils.HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(12), par['lat_deg'], rng)
         DT_adv_daily[sim] = np.repeat(DT_adv_month[sim], days_per_mon)
     return DT_peryr, DT_adv_month, DT_adv_daily
 
