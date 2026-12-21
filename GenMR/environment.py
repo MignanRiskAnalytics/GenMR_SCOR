@@ -44,7 +44,7 @@ Layers and Related Objects (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-12
+:Date: 2026-12-18
 :License: AGPL-3
 """
 
@@ -1033,6 +1033,34 @@ class EnvLayer_soil:
         wetness[wetness > 1] = 1                              # max saturation
         return wetness
 
+def calc_wetness_LS(h, S_mm, par, theta0 = None):
+    '''
+    Wetness ratio (saturated fraction of the soil thickness) after a rain event.
+
+    The rain first fills the deficit to field capacity; only the excess builds a water table,
+    whose thickness is the excess divided by the drainable porosity.
+
+    Parameters
+    ----------
+    h : ndarray
+        Soil thickness (m).
+    S_mm : float
+        Rain column of the event (mm).
+    par : dict
+        Soil parameters. Must contain ``theta_fc``, ``theta0`` and ``n_drain``.
+    theta0 : float, optional
+        Antecedent volumetric water content. Default is ``par['theta0']``.
+
+    Returns
+    -------
+    wetness : ndarray
+        Wetness ratio in [0, 1]; 0 where there is no soil.
+    '''
+    theta0 = par['theta0'] if theta0 is None else theta0
+    wetness = np.zeros_like(h, dtype = float)
+    m = h > 0
+    wetness[m] = np.clip((S_mm * 1e-3 / h[m] - (par['theta_fc'] - theta0)) / par['n_drain'], 0., 1.)
+    return wetness
         
 def calc_FS(slope, h, w, par):
     '''
@@ -1442,6 +1470,7 @@ class EnvLayer_urbLand:
         self.topo = self.natLand.topo
         self.soil = self.natLand.soil
         self.par = par
+        self._u_bldg = np.random.default_rng(self.par['rdm_seed']).random((self.grid.nx, self.grid.ny))   # fixed per-cell draw
         np.random.seed(self.par['rdm_seed'])
         if self.par['crops']:
             self.atmo =  copy.deepcopy(atmo)
@@ -1689,7 +1718,7 @@ class EnvLayer_urbLand:
             Cells not built or outside urban areas are `nan`.
         '''
         val = np.full((self.grid.nx, self.grid.ny), np.nan, dtype = object)
-        val[self.S == 2] = np.where(np.random.random(np.sum(self.S == 2)) >= self.par['bldg_RES_wood2brick'], 'M', 'W')
+        val[self.S == 2] = np.where(self._u_bldg[self.S == 2] >= self.par['bldg_RES_wood2brick'], 'M', 'W')
         val[self.S == 3] = 'S'
         val[self.S == 4] = 'RC'
         return val

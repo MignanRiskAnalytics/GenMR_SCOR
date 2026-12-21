@@ -276,7 +276,7 @@ def extract_HW(T, T_th, Si):
     ti, du = GenMR_perils.HazardFootprintGenerator.get_HW_atloc(T, T_th, int(Si[0]))
     return [(t0 + 1, d) for (t0, t1), d in zip(ti, du)]
 
-def extract_RS(P, Si, Dt):
+def extract_RS(P, Dt, Si):
     '''
     Rainstorms: maximum cumulative precipitation over Dt consecutive days.
 
@@ -287,10 +287,10 @@ def extract_RS(P, Si, Dt):
     ----------
     P : ndarray, shape (Ndays,)
         Daily precipitation (mm/day).
-    Si : ndarray
-        Size classes (mm over Dt days); the first is the minimum declared cumulative rain.
     Dt : int
         Window length (days).
+    Si : ndarray
+        Size classes (mm over Dt days); the first is the minimum declared cumulative rain.
 
     Returns
     -------

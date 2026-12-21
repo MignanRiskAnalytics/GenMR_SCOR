@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-18
+:Date: 2026-12-21
 :License: AGPL-3
 """
 
@@ -673,6 +673,9 @@ class EventSetGenerator:
                         self.ev_stoch,
                         pd.DataFrame({'ID': np.repeat('CS', self.sizeDistr['CS']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
                     ], ignore_index=True)
+
+            ## EMERGENT EVENTS ##
+            if ID in self.sizeDistr['emergent']:
                 if ID == 'Dr':
                     evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['Dr']['Nstoch'])]
                     Si_vec = self.src.par['Dr']['Si_mo']
@@ -696,6 +699,22 @@ class EventSetGenerator:
                     self.ev_stoch = pd.concat([
                         self.ev_stoch,
                         pd.DataFrame({'ID': np.repeat('PI', self.sizeDistr['PI']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
+                    ], ignore_index=True)
+                if ID == 'RS':
+                    evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['RS']['Nstoch'])]
+                    Si_vec = self.src.par['RS']['Si_mm']
+                    lbdi = np.repeat(np.nan, self.sizeDistr['RS']['Nstoch'])
+                    self.ev_stoch = pd.concat([
+                        self.ev_stoch,
+                        pd.DataFrame({'ID': np.repeat('RS', self.sizeDistr['RS']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
+                    ], ignore_index=True)
+                if ID == 'WF':
+                    evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['WF']['Nstoch'])]
+                    Si_vec = self.src.par['WF']['Si_ha']
+                    lbdi = np.repeat(np.nan, self.sizeDistr['WF']['Nstoch'])
+                    self.ev_stoch = pd.concat([
+                        self.ev_stoch,
+                        pd.DataFrame({'ID': np.repeat('WF', self.sizeDistr['WF']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
                     ], ignore_index=True)
 
 
@@ -767,7 +786,7 @@ class EventSetGenerator:
         Si_n = len(Si)
         Si_ind = np.arange(Si_n)
 
-        if ID == 'EQ' or ID == 'WF':
+        if ID == 'EQ':
             qi = np.linspace(1, 11, Si_n)
             qi /= np.sum(qi)
             qi = np.sort(qi)[::-1]
@@ -820,8 +839,6 @@ class EventSetGenerator:
             Rup_coord, Rup_loc = self._gen_EQ_floatingRupture(evID, Si_vec, self.src)
             ev_ID, ev_x, ev_y = Rup_coord['evID'], Rup_coord['x'], Rup_coord['y']
             self.srcIDs = np.append(self.srcIDs, Rup_loc)
-        elif ID == 'RS':
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['RS']['object'], self.sizeDistr['RS']['Nstoch']))
         elif ID == 'TC':
             track_coord = self._get_TCtrack_highres(evID, self.src)
             ev_ID, ev_x, ev_y = track_coord['evID'], track_coord['x'], track_coord['y']
@@ -833,8 +850,6 @@ class EventSetGenerator:
         elif ID == 'VE':
             ev_ID, ev_x, ev_y = evID, np.repeat(self.src.VE_char['x'], self.sizeDistr['VE']['Nstoch']), np.repeat(self.src.VE_char['y'], self.sizeDistr['VE']['Nstoch'])
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.VE_char['srcID'], self.sizeDistr['VE']['Nstoch']))
-        elif ID == 'WF':
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['WF']['object'], self.sizeDistr['WF']['Nstoch']))
         elif ID == 'WS':
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['WS']['object'], self.sizeDistr['WS']['Nstoch']))
 
@@ -861,6 +876,10 @@ class EventSetGenerator:
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['HW']['object'], self.sizeDistr['HW']['Nstoch']))
         elif ID == 'PI':
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['PI']['object'], self.sizeDistr['PI']['Nstoch']))
+        elif ID == 'RS':
+            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['RS']['object'], self.sizeDistr['RS']['Nstoch']))
+        elif ID == 'WF':
+            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['WF']['object'], self.sizeDistr['WF']['Nstoch']))
 
         elif ID == 'FF':
             trigger = self.sizeDistr[ID]['trigger']
@@ -1122,7 +1141,7 @@ def gen_precipitation(Ti, w, par):
 
 
 
-def calc_PET(T_monthly, lat_deg, cloudy = False):
+def calc_PET(T_monthly, lat_deg, cloudy = False):   # WARNING: replace with FAO 56 Penman-Monteith equation?
     '''
     Estimate the monthly potential evapotranspiration (PET) according to Thornthwaite (1948),
     which assumes a clear sky. When cloudy = True, 
@@ -1172,54 +1191,6 @@ def calc_PET(T_monthly, lat_deg, cloudy = False):
     PET = (1 - corr_cloud) * PET_nocloud
     return PET
 
-
-def calc_PET_old(T_monthly, lat_deg, cloudy = False):  # WARNING: replace with FAO 56 Penman-Monteith equation?
-    '''
-    Estimate the monthly potential evapotranspiration (PET) according to Thornthwaite (1948),
-    which assumes a clear sky. When cloudy = True, 
-
-    Parameters
-    ----------
-    T_monthly : array_like
-        Mean monthly air temperature (°C), length = 12
-    lat_deg : float
-        Latitude (°)
-
-    Returns
-    -------
-    PET : ndarray
-        Monthly potential evapotranspiration (mm/month)
-
-    References
-    ----------
-    Thornthwaite (1948), An approach toward a rational classification of climate.
-    Geographical Review, 38(1), 55–94.
-    '''
-    # Cloud impact
-    if np.isscalar(cloudy):
-        corr_cloud = .5 if cloudy else 0.
-    else:
-        corr_cloud = np.where(np.asarray(cloudy), .5, 0.)   # per-month cloud correction
-    
-    # Heat index
-    I = np.sum((T_monthly / 5.) ** 1.514)                          # p.89, just before eq.9
-
-    # Exponent
-    a = 6.75e-7 * I**3 - 7.71e-5 * I**2 + 1.792e-2 * I + .49239    # eq.9
-
-    # Day length factor
-    lat = np.radians(lat_deg)
-    ndays_inMonth = GenMR_utils.get_ndays_inMonth()
-    J = np.cumsum(ndays_inMonth) - ndays_inMonth / 2               # Julian day
-    decl = .409 * np.sin(2. * np.pi * J / 365. - 1.39)             # solar declination (Allen et al., 1998:24)
-    ws = np.arccos(-np.tan(lat) * np.tan(decl))                    # solar hour angle (sunrise eq.)
-    L = 24. / np.pi * ws
-    
-    T_d = T_monthly
-    T_d[T_d < 0.] = 0.
-    PET_nocloud = 16. * (L / 12.) * (ndays_inMonth / 30.) * (10. * T_d / I) ** a  # eq.10: 16.*(10. * T_d / I) ** a
-    PET = (1 - corr_cloud) * PET_nocloud
-    return PET
 
 
 def update_soil_moisture(P, ET, S0, Smax):
@@ -1294,98 +1265,10 @@ def get_Dr(S_t, Dr_th):
     return events, durations
 
 
-def get_atmo_regime(DTadv_stoch, lat_deg, vz_subs_asc):
-    '''
-    Monthly atmospheric regime from the advective temperature anomaly and the season.
-    Summer: warm spell = anticyclone; winter: warm spell = cyclone; spring/autumn: neutral.
-
-    DTadv_stoch : (Nsim,) one anomaly per year, or (12, Nsim) one per month
-    Returns w (12, Nsim) in m/s and cloudy (12, Nsim) as boolean.
-    '''
-    season_sign = np.array([-1, -1, 0, 0, 0, 1, 1, 1, 0, 0, 0, -1])    # Jan..Dec (N. hemisphere)
-    if lat_deg < 0:
-        season_sign = np.roll(season_sign, 6)
-    warm = np.where(np.asarray(DTadv_stoch) >= 0, 1, -1)
-    if warm.ndim == 1:
-        warm = warm[np.newaxis, :]
-    regime = season_sign[:, np.newaxis] * warm                         # +1 anticyclone, -1 cyclone, 0 neutral
-    w = np.where(regime > 0, vz_subs_asc[0],
-                 np.where(regime < 0, vz_subs_asc[2], vz_subs_asc[1]))
-    return w, regime < 0
 
 
-def calc_lbd_Dr(par, atmo_par, soil_par, DT0_stoch, DTadv_stoch):
-    '''
-    Estimate drought event rates via Monte Carlo simulation.
 
-    This function performs simulations of monthly soil water balance driven by 
-    stochastic temperature variability and atmospheric circulation regimes. 
-    For each simulated year, it identifies at most one drought event and maps its 
-    severity to an upper-tail discretization.
-
-    Parameters
-    ----------
-    par : dict
-        Drought source parameters.
-
-    atmo_par : dict
-        Atmospheric parameters from the atmospheric environmental layer.
-
-    soil_par : dict
-        Soil parameters from the soil environmental layer.
-
-    DT0_stoch : ndarray
-        Yearly temperature variability.
-
-    DTadv_stoch : ndarray
-        Advective temperature anomaly.
-
-    Returns
-    -------
-    lbdi : ndarray
-        Estimated event rates
-   '''
-    # temperature time series
-    Nsim = DTadv_stoch.shape[-1]
-    DTadv_mo = DTadv_stoch if DTadv_stoch.ndim == 2 else DTadv_stoch[np.newaxis, :]
-    moni = np.arange(12)+1
-    ti = (moni - .5) / 12
-    T0_mo, _, _ = GenMR_env.EnvLayer_atmo.calc_T0_EBCM(par['lat_deg'], ti)   # mean monthly temperature
-    T0_mo_stoch = T0_mo[:, np.newaxis] + DT0_stoch[np.newaxis, :] + DTadv_mo
-
-    # atmospheric regime per month: anticyclone vs cyclone
-    w, cloudy = get_atmo_regime(DTadv_stoch, par['lat_deg'], atmo_par['vz_subs_asc'])
-
-    Dr_S_list = np.zeros(Nsim)
-    ndays_inMonth = GenMR_utils.get_ndays_inMonth()
-    for sim in trange(Nsim, desc = 'Simulating droughts'):
-        #evapotranspiration from soils
-        ET0 = calc_PET(T0_mo_stoch[:, sim], par['lat_deg'], cloudy = cloudy[:, sim])
-        # precipitation
-        I_rain = gen_precipitation(T0_mo_stoch[:, sim], w[:, sim], atmo_par) * ndays_inMonth              # (mm/month)
-        # standard bucket / vertical water balance model
-        hw_mo = update_soil_moisture(I_rain, ET0, soil_par['hw0_root_m']*1e3, soil_par['hw_awc_m']*1e3)   # (mm)
-        # get drought (none if Dr_S empty)
-        _, Dr_S = get_Dr(hw_mo, soil_par['hw_awc_m']*1e3 * par['hw_th'])
-        if len(Dr_S) != 0:
-            Dr_S_list[sim] = Dr_S[0]  # only one possible per year by construction
-
-
-    # retrieve rates
-    Si = par['Si_mo']
-    Dr_S_list[Dr_S_list < Si[0]] = 0.          # droughts shorter than the minimum size are not events
-    S_map = pd.DataFrame({'S_raw': Dr_S_list[Dr_S_list > 0.]})
-    S_map['S'] = S_map['S_raw'].apply(lambda s: GenMR_utils.get_S_floor(s, Si))
-
-    nS = len(Si)
-    lbdi = np.zeros(nS)
-    for i in range(nS):
-        lbdi[i] = np.sum(S_map['S'] == Si[i]) / Nsim
-    return lbdi
-
-
-# only used in Tutorial 3 when HR (heavy rain) is modelled alongside HW and Dr
-def get_HR(I_rain_mo, HR_th):
+def get_HR(I_rain_mo, HR_th):    ## TO REMOVE? ##
     '''
     Identify heavy-rain events and extract their durations and indices.
 
@@ -1448,18 +1331,13 @@ class HazardFootprintGenerator:
     topo_z : ndarray
         2D array representing the topographic elevation grid (used for footprint modeling).
     '''
-    def __init__(self, stochset, evchar, src, topo_z, atmoLayer, force_recompute = False):
+    def __init__(self, stochset, evchar, src, topo_z, force_recompute = False):
         self.stochset = stochset
         self.evchar = evchar
         self.src = src
         self.topo_z = topo_z
-        self.atmoLayer = atmoLayer
         self.catalog_hazFootprints = {}
         self.force_recompute = force_recompute
-        self.cache_dir = 'io/cache_staticHazFootprints'
-        os.makedirs(self.cache_dir, exist_ok = True)
-        self.rate_HW = np.full(len(src.par['HW']['Si_da']), np.nan)
-        self.rate_PI = np.full(len(src.par['PI']['Si_yieldloss']), np.nan)
 
     def _cache_path(self, evID):
         return os.path.join(self.cache_dir, f'{evID}.npy')
@@ -2101,134 +1979,6 @@ class HazardFootprintGenerator:
         HW_duration = HW_fp.any(axis=(1, 2)).sum()
         return HW_fp_maxT, HW_duration
 
-    @staticmethod
-    def model_HW_threshold(src, atmoLayer, path_HW_stochset, path_HW_stochset_data, \
-                        Nsim = 10000, Tmin = 10, Tmax = 40, plot_HWprocess = False):
-        '''
-        Generate a stochastic catalog of heatwave (HW) footprint events based on
-        large-scale advective temperature anomalies and daily correlated temperature
-        variability.
-
-        The function performs Monte Carlo simulations of heatwave events by combining:
-        (i) yearly-scale advective temperature anomalies,
-        (ii) daily-scale stochastic temperature variability, and
-        (iii) spatial temperature fields. Heatwave events are identified using a
-        temperature threshold and minimum duration criterion, and qualifying events
-        are stored as spatial footprint arrays on disk.
-
-        Parameters
-        ----------
-        src : dict
-            Source dictionary containing model parameters in ``src.par['HW']``.
-            Required keys include:
-            - T_th : float
-                Heatwave temperature threshold (°C).
-            - Dt_da : int
-                Minimum duration (days) to define a heatwave.
-            - Dt_max_da : int
-                Maximum duration (days) of simulated daily temperatures.
-            - sigmaT_daily : float
-                Standard deviation of daily temperature variability (°C).
-            - sigmaT_yearly : float
-                Standard deviation of yearly temperature variability (°C).
-            - corrT : float
-                Temporal correlation coefficient of daily temperatures.
-            - month : int
-                Calendar month (Jan = 1, Dec = 12) during which heatwave potentially occurs
-            - lat_deg : float
-                Latitude (degrees) used in the advective temperature model.
-
-        atmoLayer : class
-            Atmospheric environmental layer.
-
-        path_HW_stochset : str
-            Path where diagnostic figures of heatwave processes are saved.
-
-        path_HW_stochset_data : str
-            Path where heatwave footprint arrays (``.npy`` files) are stored.
-
-        Nsim : int, optional
-            Number of Monte Carlo simulations to perform. Default is 10000.
-
-        Tmin : float, optional
-            Minimum temperature used for histogram binning in diagnostic plots (°C).
-            Default is 10.
-
-        Tmax : float, optional
-            Maximum temperature used for histogram binning in diagnostic plots (°C).
-            Default is 40.
-
-        plot_HWprocess : bool, optional
-            If True, diagnostic plots illustrating the heatwave generation process
-            are produced and saved for each detected event. Default is False.
-
-        Returns
-        -------
-        None
-            Heatwave footprint events are written to disk as ``.npy`` files.
-        '''
-        T_th_HW, Dt_HW = src.par['HW']['T_th'], src.par['HW']['Dt_da']
-        Ndays = src.par['HW']['Dt_max_da']
-        dayi = np.arange(src.par['HW']['Dt_max_da'])+1
-        Ti = np.arange(Tmin, Tmax, 1)
-        Tmin_compute = T_th_HW - 2 * src.par['HW']['AR1'][1]               # WARNING: threshold to validate
-        mon_i = src.par['HW']['month'] - 1
-        T0 = np.max(atmoLayer.T[mon_i])
-
-        DT0_sim = np.random.normal(0, src.par['HW']['sigmaT_yearly'], Nsim)
-        DTadv_sim = HazardFootprintGenerator.sample_T_advectivemodel(np.zeros(Nsim), src.par['HW']['lat_deg'])
-        Tadv_sim = T0 + DT0_sim + DTadv_sim
-
-#        nx, ny = atmoLayer.T[mon_i,:,:].shape
-        k = 1
-        for sim in range(Nsim):
-            if sim % 1000 == 0:
-                print(f'{sim}/{Nsim}', end = '\r', flush = True)
-            if Tadv_sim[sim] > Tmin_compute:
-                T_map_mean = atmoLayer.T[mon_i,:,:] + DT0_sim[sim] + DTadv_sim[sim]
-
-                T_daily_stoch = GenMR_utils.sample_x_AR1process(Tadv_sim[sim], Ndays, src.par['HW']['AR1'][0], src.par['HW']['AR1'][1])
-                dT_daily_stoch = T_daily_stoch - Tadv_sim[sim]
-
-                T_map_daily_stoch = T_map_mean[None, :, :] + dT_daily_stoch[:, None, None]
-
-                HW_ti_stoch, _ = HazardFootprintGenerator.get_HW_atloc(T_daily_stoch, T_th_HW, Dt_HW)
-                HW_fp_stoch, HW_S_stoch = HazardFootprintGenerator.get_HW_footprint(T_map_daily_stoch, Tth = T_th_HW, Dt = Dt_HW)
-                if HW_S_stoch >= Dt_HW:
-                    evID = 'HW' + str(k)
-                    np.save(f'{path_HW_stochset_data}/HW_fp_event_{evID}_{HW_S_stoch}.npy', HW_fp_stoch)
-                    k += 1
-                    if plot_HWprocess:
-                        plt.rcParams['font.size'] = '16'
-                        fig, ax = plt.subplots(1,3, figsize=(20,6))
-                        ax[0].hist(Tadv_sim, bins = Ti, color = 'darkgrey')
-                        ax[0].axvline(Tadv_sim[sim], color = 'black', linestyle = 'solid')
-                        ax[0].axvline(T_th_HW, color = 'darkred', linestyle = 'dashed')
-                        ax[0].set_xlabel('$T$ (°C)')
-                        ax[0].set_ylabel('Density')
-                        ax[0].set_title('Baseline+advection variability', pad = 20)
-                        ax[0].spines['right'].set_visible(False)
-                        ax[0].spines['top'].set_visible(False)
-                        ax[1].plot(dayi, T_daily_stoch, color = 'black')
-                        for start, end in HW_ti_stoch:
-                            ax[1].axvspan(dayi[start] - .5, dayi[end] + .5, color='darkred', alpha = .2)
-                        ax[1].axhline(Tadv_sim[sim], color = 'black', linestyle = 'dotted')
-                        ax[1].axhline(T_th_HW, color = 'darkred', linestyle = 'dashed')
-                        ax[1].set_ylim(T_th_HW-5, T_th_HW+5)
-                        ax[1].set_xlabel('Day of the month')
-                        ax[1].set_ylabel('$T$ (°C)')
-                        ax[1].set_title(f'Daily temp. at {Tadv_sim[sim]:.1f}°C', pad = 20)
-                        ax[1].spines['right'].set_visible(False)
-                        ax[1].spines['top'].set_visible(False)
-                        ax[2].contourf(atmoLayer.grid.xx, atmoLayer.grid.yy, HW_fp_stoch, cmap = 'Reds')
-                        ax[2].set_xlabel('$x$ (km)')
-                        ax[2].set_ylabel('$y$ (km)')
-                        ax[2].set_title(f'Heatwave fp. {evID} ({HW_S_stoch}da)', pad = 20)
-                        ax[2].set_aspect(1)
-                        fig.tight_layout()
-                        plt.savefig(f'{path_HW_stochset}/char_{evID}.jpg')
-                        plt.close()
-
 
     ## PEST INFESTATION FUNCTIONS ##
     @staticmethod
@@ -2328,101 +2078,6 @@ class HazardFootprintGenerator:
         haz_index = (N_T - 1.) / (N_max - 1.)
         return haz_index, Topt
 
-    def model_PI_analytical(src, atmoLayer, path_PI_stochset, path_PI_stochset_data, \
-                        Nsim = 10000, plot_PIprocess = False):
-        '''
-        Generate a stochastic catalog of pest infestation (PI) footprint events based on
-        large-scale advective temperature anomalies during the considered month.
-
-        The function performs Monte Carlo simulations of pest events by combining:
-        (i) yearly-scale advective temperature anomalies,
-        (ii) spatial temperature fields. Heatwave events are identified using a
-        temperature threshold and minimum duration criterion, and qualifying events
-        are stored as spatial footprint arrays on disk.
-
-        Parameters
-        ----------
-        src : dict
-            Source dictionary containing model parameters in ``src.par['PI']``.
-            Required keys include:
-            - month : int
-                Calendar month (1 = January, 12 = December).
-            - landuse : ndarray
-                the land use state from the urban environmental layer.
-
-        atmoLayer : class
-            Atmospheric environmental layer.
-
-        path_PI_stochset : str
-            Path where diagnostic figures of pest infestation processes are saved.
-
-        path_PI_stochset_data : str
-            Path where pest infestation footprint arrays (``.npy`` files) are stored.
-
-        Nsim : int, optional
-            Number of Monte Carlo simulations to perform. Default is 10000.
-
-        plot_PIprocess : bool, optional
-            If True, diagnostic plots illustrating the pest infestation generation process
-            are produced and saved for each detected event. Default is False.
-
-        Returns
-        -------
-        None
-            Pest infestation footprint events are written to disk as ``.npy`` files.
-        '''
-        mon_i = src.par['PI']['month'] - 1
-        T0 = np.max(atmoLayer.T[mon_i])
-
-        T0_sim = np.random.normal(T0, src.par['PI']['sigmaT_yearly'], Nsim)
-        Tadv_sim = HazardFootprintGenerator.sample_T_advectivemodel(T0_sim, src.par['PI']['lat_deg'])
-        DTadv_sim = Tadv_sim - T0
-
-        Ti = np.arange(0, 50, .1)
-        haz_index, _ = HazardFootprintGenerator.calc_PI_I(Ti, 'Shi')                            # model choice hardcoded
-        
-        k = 1
-        Tmax = 0
-        for sim in range(Nsim):
-            Tmax = np.max([Tmax, Tadv_sim[sim]])
-            if sim % 1000 == 0:
-                print(f'{sim}/{Nsim}', end = '\r', flush = True)
-            if Tadv_sim[sim] > src.par['PI']['Tmin_compute']:
-                T_map_mean = atmoLayer.T[mon_i,:,:] + DTadv_sim[sim]
-                PI_hazI_map, _ = HazardFootprintGenerator.calc_PI_I(T_map_mean, 'Shi')          # model choice hardcoded
-                mask_crop = src.par['PI']['landuse'] >= 5
-
-                PI_fp_stoch = PI_hazI_map * mask_crop.astype(int)
-                PI_fp_stoch[PI_fp_stoch == 0] = np.nan
-                PI_S_stoch = int(np.nanmean(PI_fp_stoch) * 100)
-                                
-                if PI_S_stoch >= src.par['PI']['Si_yieldloss'][0]:
-                    evID = 'PI' + str(k)
-                    np.save(f'{path_PI_stochset_data}/PI_fp_event_{evID}_{PI_S_stoch}.npy', PI_fp_stoch)
-                    k += 1
-                    if plot_PIprocess:
-                        plt.rcParams['font.size'] = '16'
-                        fig, ax = plt.subplots(1,3, figsize=(20,6))
-                        ax[0].plot(Ti, haz_index, label = 'beta', color = 'black')
-                        ax[0].axvline(Tadv_sim[sim], color = 'black', linestyle = 'dashed')
-                        ax[0].set_xlabel('$T$ (°C)')
-                        ax[0].set_ylabel('Severity index')
-                        ax[0].set_title('Hazard severity', pad = 20)
-                        ax[1].contourf(atmoLayer.grid.xx, atmoLayer.grid.yy, GenMR_env.ls.hillshade(atmoLayer.topo.z, vert_exag=.1), cmap='gray')
-                        ax[1].contourf(atmoLayer.grid.xx, atmoLayer.grid.yy, T_map_mean, cmap = 'bwr', vmin=-10, vmax=20, alpha = .5)
-                        ax[1].set_xlabel('$x$ (km)')
-                        ax[1].set_ylabel('$y$ (km)')
-                        ax[1].set_title('Average temperature', pad = 20)
-                        ax[1].set_aspect(1)
-                        ax[2].contourf(atmoLayer.grid.xx, atmoLayer.grid.yy, GenMR_env.ls.hillshade(atmoLayer.topo.z, vert_exag=.1), cmap='gray')
-                        ax[2].contourf(atmoLayer.grid.xx, atmoLayer.grid.yy, PI_fp_stoch, cmap = 'Reds', vmin=0, vmax=1, alpha = .5)
-                        ax[2].set_xlabel('$x$ (km)')
-                        ax[2].set_ylabel('$y$ (km)')
-                        ax[2].set_title(f'PI footprint (S={PI_S_stoch})', pad = 20)
-                        ax[2].set_aspect(1)
-                        fig.tight_layout()
-                        plt.savefig(f'{path_PI_stochset}/char_{evID}.jpg')
-                        plt.close()
 
 
 
@@ -2476,12 +2131,6 @@ class HazardFootprintGenerator:
                     z = np.array(self.src.par['EQ']['z_km'])[self.src.par['EQ']['ID'] == srcID]
                     r = np.sqrt(dmin**2 + z**2)
                     self.catalog_hazFootprints[evID] = self.calc_I_shaking_ms2(S, r)
-
-            elif ID == 'HW':
-                self._run_HW(Nev_peril, self.atmoLayer)
-
-            elif ID == 'PI':
-                self._run_PI(Nev_peril, self.atmoLayer)
 
             elif ID == 'TC':
                 TCcoord = self.evchar[get_peril_evID(self.evchar['evID']) == 'TC'].reset_index(drop=True)
@@ -2584,129 +2233,6 @@ class HazardFootprintGenerator:
 
         return I_sym_t, I_asym_t, vtot_x, vtot_y, vtan_x, vtan_y
 
-    ## HW CASE ##
-    def _load_HW_footprints(self, path_HW_data):
-        pattern = re.compile(r"HW_fp_event_(HW\d+)_(\d+)\.npy")
-        results = []
-        for fname in os.listdir(path_HW_data):
-            match = pattern.match(fname)
-            if match:
-                evID = match.group(1)
-                S_raw = int(match.group(2))
-                full_path = os.path.join(path_HW_data, fname)
-                HW_fp = np.load(full_path)
-                results.append({'evID': evID, 'S_raw': S_raw, 'HW_fp': HW_fp})
-        df = pd.DataFrame([{'evID': r['evID'], 'S_raw': r['S_raw']} for r in results])
-        return results, df              
-
-    def _run_HW(self, Nev_peril, atmoLayer_T):
-        path_HW_stochset = 'figs/HW_stochset_tmp/'
-        Nsim = 10000   # WARNING: hard-coded, high enough to get reasonable estimates of rate(Si)
-
-        Si = self.src.par['HW']['Si_da']
-        evIDi = [f"HW{i+1}" for i in range(len(Si))]
-
-        cache_files = {evID: self._cache_path(evID) for evID in evIDi}
-        all_cached = (not self.force_recompute and all(os.path.exists(path) for path in cache_files.values()) and os.path.exists(path_HW_stochset))
-        if all_cached:
-            self.rate_HW = np.load(os.path.join(self.cache_dir, f'rates_HW.npy'))
-            for evID, path in cache_files.items():
-                self.catalog_hazFootprints[evID] = np.load(path)
-            print('(loading from cache)')
-        else:
-            print('(computing)')
-            os.makedirs(path_HW_stochset, exist_ok = True)
-            path_HW_stochset_data = os.path.join(path_HW_stochset, 'data')
-            os.makedirs(path_HW_stochset_data, exist_ok = True)
-            HazardFootprintGenerator.model_HW_threshold(self.src, atmoLayer_T, path_HW_stochset, path_HW_stochset_data, \
-                            Nsim = Nsim, plot_HWprocess = True)
-            
-            print('Fetching footprints from potential footprints')
-            HW_footprints, HW_fp_metadata = self._load_HW_footprints(path_HW_stochset + 'data')
-            # Pool largest footprint per Si - for Tutorial 2
-            Si2evID = dict(zip(Si, evIDi))
-            HW_fp_metadata['S'] = HW_fp_metadata['S_raw'].apply(lambda s: GenMR_utils.get_S_floor(s, Si))    
-            HW_fp_metadata['fp_S'] = [np.sum(~np.isnan(HW_footprints[i]['HW_fp'])) for i in HW_fp_metadata.index]
-                                    # fp_S as footprint spatial extent, proxy to temperature amplitude above threshold
-            lbdi = (HW_fp_metadata.groupby('S').size().reindex(Si, fill_value=0) / Nsim)
-            lbdi = lbdi.rename(index = Si2evID)
-
-            self.rate_HW = lbdi.values
-            cache_file = os.path.join(self.cache_dir, f'rates_HW.npy')
-            np.save(cache_file, lbdi)
-
-            for i in range(Nev_peril):
-                df_Si = HW_fp_metadata[HW_fp_metadata['S'] == Si[i]]
-                if len(df_Si) > 0:
-                    indmax = df_Si['fp_S'].idxmax()
-                    self.catalog_hazFootprints[evIDi[i]] = HW_footprints[indmax]['HW_fp']  # takes most severe from range [Si)
-                else:
-                    self.catalog_hazFootprints[evIDi[i]] = np.full(atmoLayer_T.grid.xx.shape, np.nan)
-                    print(f'WARNING: No footprint of size {Si[i]} generated (consider increasing Nsim)')
-                cache_file = self._cache_path(evIDi[i])
-                np.save(cache_file, HW_footprints[indmax]['HW_fp'])
-
-
-    ## PI CASE ##
-    def _load_PI_footprints(self, path_PI_data):
-        pattern = re.compile(r"PI_fp_event_(PI\d+)_(\d+)\.npy")
-        results = []
-        for fname in os.listdir(path_PI_data):
-            match = pattern.match(fname)
-            if match:
-                evID = match.group(1)
-                S_raw = int(match.group(2))
-                full_path = os.path.join(path_PI_data, fname)
-                PI_fp = np.load(full_path)
-                results.append({'evID': evID, 'S_raw': S_raw, 'PI_fp': PI_fp})
-        df = pd.DataFrame([{'evID': r['evID'], 'S_raw': r['S_raw']} for r in results])
-        return results, df              
-
-    def _run_PI(self, Nev_peril, atmoLayer_T):
-        path_PI_stochset = 'figs/PI_stochset_tmp/'
-        Nsim = 20000   # WARNING: hard-coded, high enough to get reasonable estimates of rate(Si)
-
-        Si = self.src.par['PI']['Si_yieldloss']
-        evIDi = [f"PI{i+1}" for i in range(len(Si))]
-
-        cache_files = {evID: self._cache_path(evID) for evID in evIDi}
-        all_cached = (not self.force_recompute and all(os.path.exists(path) for path in cache_files.values()) and os.path.exists(path_PI_stochset))
-        if all_cached:
-            self.rate_PI = np.load(os.path.join(self.cache_dir, f'rates_PI.npy'))
-            for evID, path in cache_files.items():
-                self.catalog_hazFootprints[evID] = np.load(path)
-            print('(loading from cache)')
-        else:
-            print('(computing)')
-            os.makedirs(path_PI_stochset, exist_ok = True)
-            path_PI_stochset_data = os.path.join(path_PI_stochset, 'data')
-            os.makedirs(path_PI_stochset_data, exist_ok = True)
-            HazardFootprintGenerator.model_PI_analytical(self.src, atmoLayer_T, path_PI_stochset, path_PI_stochset_data, \
-                            Nsim = Nsim, plot_PIprocess = True)
-            
-            print('Fetching footprints from potential footprints')
-            PI_footprints, PI_fp_metadata = self._load_PI_footprints(path_PI_stochset + 'data')
-            # Pool largest footprint per Si - for Tutorial 2
-            Si2evID = dict(zip(Si, evIDi))
-            PI_fp_metadata['S'] = PI_fp_metadata['S_raw'].apply(lambda s: GenMR_utils.get_S_floor(s, Si))    
-            PI_fp_metadata['fp_S'] = [int(np.nanmean(PI_footprints[i]['PI_fp']) * 100) for i in PI_fp_metadata.index]
-            lbdi = (PI_fp_metadata.groupby('S').size().reindex(Si, fill_value=0) / Nsim)
-            lbdi = lbdi.rename(index = Si2evID)
-
-            self.rate_PI = lbdi.values
-            cache_file = os.path.join(self.cache_dir, f'rates_PI.npy')
-            np.save(cache_file, lbdi)
-
-            for i in range(Nev_peril):
-                df_Si = PI_fp_metadata[PI_fp_metadata['S'] == Si[i]]
-                if len(df_Si) > 0:
-                    indmax = df_Si['fp_S'].idxmax()
-                    self.catalog_hazFootprints[evIDi[i]] = PI_footprints[indmax]['PI_fp']
-                else:
-                    self.catalog_hazFootprints[evIDi[i]] = np.full(atmoLayer_T.grid.xx.shape, np.nan)
-                    print(f'WARNING: No footprint of size {Si[i]} generated (consider increasing Nsim)')
-                cache_file = self._cache_path(evIDi[i])
-                np.save(cache_file, PI_footprints[indmax]['PI_fp'])
 
 
 
@@ -3387,8 +2913,6 @@ class DynamicHazardFootprintGenerator:
                 self._run_FF(indperil, Nev_peril)
             elif ID == 'LS':
                 self._run_LS(indperil, Nev_peril)
-            elif ID == 'WF':
-                self._run_WF(indperil, Nev_peril)
 
         print('... catalogue completed')
         return self.catalog_hazFootprints
@@ -3408,10 +2932,10 @@ class DynamicHazardFootprintGenerator:
                 print(f'{evID} (computing)')
                 evID_trigger = re.search(pattern, evID).group()
 
-                S_trigger = self.stochset['S'][self.stochset['evID'] == evID_trigger].values
-                I_RS = S_trigger * 1e-3 / 3600    # (mm/hr) to (m/s)
+                S_trigger = self.stochset['S'][self.stochset['evID'] == evID_trigger].values[0]    # mm over Dt_da days
+                Qp = calc_Qpeak_FF(S_trigger, self.src.par['FF'])                                  # peak discharge (m3/s)
 
-                FF_CA = CellularAutomaton_FF(I_RS, self.src, self.soil.grid, self.soil.topo.z, movie)
+                FF_CA = CellularAutomaton_FF(Qp, self.src, self.soil.grid, self.soil.topo.z, movie)
                 FF_CA.run()
 
                 FF_footprint_hmax = FF_CA.result()                    
@@ -3433,11 +2957,8 @@ class DynamicHazardFootprintGenerator:
                 print(f'{evID} (computing)')
                 evID_trigger = re.search(pattern, evID).group()
                         
-                S_trigger = self.stochset['S'][self.stochset['evID'] == evID_trigger].values
-                hw = S_trigger * 1e-3 * self.src.par['RS']['duration']    # water column (m)
-                wetness = hw / self.soil.h
-                wetness[wetness > 1] = 1                  # max possible saturation
-                wetness[self.soil.h == 0] = 0             # no soil case
+                S_trigger = self.stochset['S'][self.stochset['evID'] == evID_trigger].values[0]
+                wetness = GenMR_env.calc_wetness_LS(self.soil.h, S_trigger, self.soil.par)
 
                 LS_CA = CellularAutomaton_LS(self.soil, wetness, movie)
                 LS_CA.run()
@@ -3447,70 +2968,75 @@ class DynamicHazardFootprintGenerator:
                 np.save(cache_file, LS_footprint_hmax)
 
 
-    def _run_WF(self, indperil, Nev_peril):
-        frame_path = 'figs/WF_stochset_tmp/'
-        if os.path.exists(frame_path) and not self.force_recompute:
-            print('Loading from cache potential footprints')
-        else:
-            print('Computing potential footprints')
-            frame_plot = True    #False
-            WF_CA = CellularAutomaton_WF(self.src, self.urb, frame_plot)
-            WF_CA.run()
-        print()
-        print('Fetching footprints from potential footprints')
-        WF_CA_footprints, WF_CA_fp_metadata = self.load_WF_CA_footprints(frame_path + 'data')
-        for item in WF_CA_footprints:
-            item['burnt_area_ha'] = item['burnt_area_cells'] * (self.grid.w ** 2) * 100
-        WF_CA_fp_metadata['burnt_area_ha'] = WF_CA_fp_metadata['burnt_area_cells'] * (self.grid.w ** 2) * 100
-
-        WF_pool = WF_CA_footprints.copy()
-        for i in trange(Nev_peril, desc = 'Fetching WF footprints from cache'):
-            evID = self.stochset['evID'][indperil].values[i]
-            S = self.stochset['S'][indperil].values[i]
-            cache_file = self._cache_path(evID)
-            # fetch a matching footprint S from CA catalogue
-            diffs = np.array([abs(r['burnt_area_ha'] - S) for r in WF_pool])
-            min_diff = np.min(diffs)
-            candidate_idxs = np.where(diffs == min_diff)[0]
-
-            #chosen_idx = np.random.choice(candidate_idxs)
-            # favour footprints that interact with virtual city: WARNING, unlikely to succeed since candidate_idxs usually only 1 element (kept as is for now)
-            wood_counts = np.array([WF_pool[idx]['burnt_woodBldgBlocks'] for idx in candidate_idxs])
-            max_wood = np.max(wood_counts)
-            best_idxs = candidate_idxs[np.where(wood_counts == max_wood)[0]]
-            chosen_idx = np.random.choice(best_idxs)
-            
-            self.catalog_hazFootprints[evID] = WF_pool[chosen_idx]['WF_fp']
-            _ = WF_pool.pop(chosen_idx)
-            np.save(cache_file, self.catalog_hazFootprints[evID])
-
-    def load_WF_CA_footprints(self, path_WF_CA_data):
-        pattern = re.compile(r"WF_fp_event_(\d+)_(\d+)\.npy")
-        results = []
-        for fname in os.listdir(path_WF_CA_data):
-            match = pattern.match(fname)
-            if match:
-                event_id = int(match.group(1))
-                burnt_area_cells = int(match.group(2))
-                full_path = os.path.join(path_WF_CA_data, fname)
-                WF_fp = np.load(full_path)
-                burnt_woodBldgBlocks = np.sum((WF_fp.flatten() == 7)[self.urb.bldg_type.flatten() == 'W'])
-                results.append({'WF_CA_id': event_id, 'burnt_area_cells': burnt_area_cells, 'burnt_woodBldgBlocks': burnt_woodBldgBlocks, 'WF_fp': WF_fp})
-        results = sorted(results, key=lambda d: d['burnt_area_cells'], reverse = True)    
-        df = pd.DataFrame([{'WF_CA_id': r['WF_CA_id'], 'burnt_area_cells': r['burnt_area_cells'], 'burnt_woodBldgBlocks': r['burnt_woodBldgBlocks']}
-            for r in results])
-        return results, df
-
-
 ## FLUVIAL FLOOD CASE ##
+def calc_Qpeak_FF(S_mm, par):
+    '''
+    Peak discharge of a triangular flood hydrograph with the runoff volume of the event.
+
+    Parameters
+    ----------
+    S_mm : float
+        Precipitation column of the event (mm).
+    par : dict
+        Flood parameters. Must contain ``A_km2`` (catchment area), ``C_runoff`` (runoff
+        coefficient) and ``T_base_h`` (hydrograph base time, hours).
+
+    Returns
+    -------
+    Qp : float
+        Peak discharge (m3/s).
+    '''
+    V = par['C_runoff'] * S_mm * 1e-3 * par['A_km2'] * 1e6      # runoff volume (m3)
+    return 2. * V / (par['T_base_h'] * 3600.)
+
+try:
+    from numba import njit, prange
+
+    @njit(parallel = True, cache = True)
+    def _ff_step(FF, z, keep, c, lmov, FF_new, hmax):
+        '''One CA iteration (same rule as the numpy engine). Neighbours: a = j-1, b = i+1, c = j+1, d = i-1.'''
+        nx, ny = FF.shape
+        for i in prange(nx):                                    # outgoing fluxes
+            for j in range(ny):
+                lmov[0, i, j] = 0.; lmov[1, i, j] = 0.; lmov[2, i, j] = 0.; lmov[3, i, j] = 0.
+                if FF[i, j] <= 0.:                              # dry cell: nothing to move
+                    continue
+                l0 = z[i, j] + FF[i, j]
+                d0 = d1 = d2 = d3 = 0.
+                if j > 0:      d0 = max(l0 - (z[i, j - 1] + FF[i, j - 1]), 0.)
+                if i < nx - 1: d1 = max(l0 - (z[i + 1, j] + FF[i + 1, j]), 0.)
+                if j < ny - 1: d2 = max(l0 - (z[i, j + 1] + FF[i, j + 1]), 0.)
+                if i > 0:      d3 = max(l0 - (z[i - 1, j] + FF[i - 1, j]), 0.)
+                s = d0 + d1 + d2 + d3
+                if s > 0.:
+                    lm = min(FF[i, j], c * max(max(d0, d1), max(d2, d3)))
+                    lmov[0, i, j] = d0 / s * lm
+                    lmov[1, i, j] = d1 / s * lm
+                    lmov[2, i, j] = d2 / s * lm
+                    lmov[3, i, j] = d3 / s * lm
+        for i in prange(nx):                                    # incoming fluxes and state update
+            for j in range(ny):
+                inn = 0.
+                if j < ny - 1: inn += lmov[0, i, j + 1]
+                if i > 0:      inn += lmov[1, i - 1, j]
+                if j > 0:      inn += lmov[2, i, j - 1]
+                if i < nx - 1: inn += lmov[3, i + 1, j]
+                out = lmov[0, i, j] + lmov[1, i, j] + lmov[2, i, j] + lmov[3, i, j]
+                FF_new[i, j] = (FF[i, j] + inn - out) * keep[i, j]
+                if FF_new[i, j] > hmax[i, j]:
+                    hmax[i, j] = FF_new[i, j]
+except ImportError:
+    _ff_step = None
+
+
 class CellularAutomaton_FF:
     '''
     Cellular Automaton model for flood (FF) propagation.
 
     Parameters
     ----------
-    I_RS : ndarray
-        Rainfall intensity (m) at FF source
+    Qp : float
+        Peak discharge (m3/s) at the FF source, see ``calc_Qpeak_FF``.
     src : Src
         Hazard source object containing flood source parameters and catchment information.
     grid : class
@@ -3521,18 +3047,28 @@ class CellularAutomaton_FF:
         Dictionary containing movie settings:
             - 'create' (bool): whether to save CA frames.
             - 'path' (str): folder path to store frames; hardcoded to 'figs/FF_CA_frames/'.
+    engine : {'numba', 'numpy'}, optional
+        Implementation of the iteration (same rule). Falls back to 'numpy' if numba is not installed.
+    tmax : int, optional
+        Cap on the number of iterations (the run normally stops earlier, at convergence).
+    n_chk : int, optional
+        Number of iterations between two convergence checks.
+    tol : float, optional
+        The run stops when the maximum depth grew by less than ``tol`` (m) over the last ``n_chk`` iterations.
     '''
-    def __init__(self, I_RS, src, grid, topoLayer_z, movie):
-        self.I_RS = I_RS
+    def __init__(self, Qp, src, grid, topoLayer_z, movie, engine = 'numba', tmax = 500_000, n_chk = 500, tol = .01):
         self.src = src
         self.grid = grid
-        self.z = topoLayer_z
+        self.z = np.ascontiguousarray(topoLayer_z, dtype = np.float64)
         movie['path'] = 'figs/FF_CA_frames/'
         self.movie = movie
 
-        A_catchment = src.par['FF']['A_km2'] * 1e6   # (m2)
-        self.Qp = I_RS * A_catchment                 # (m3/s)
-        self.tmax = int(src.par['RS']['duration'] * 3600)
+        self.Qp = Qp                                   # (m3/s)
+        self.tmax, self.n_chk, self.tol = tmax, n_chk, tol
+        if engine == 'numba' and _ff_step is None:
+            print('numba not available: using the numpy engine')
+            engine = 'numpy'
+        self.engine = engine
 
         river_xi, river_yi, _, _ = GenMR_env.calc_coord_river_dampedsine(grid, src.par['FF'])
         self.src_indx = np.where(grid.x > river_xi[-1] - 1e-6)[0][0]
@@ -3541,16 +3077,18 @@ class CellularAutomaton_FF:
         # source discharge to 2 cells (hardcoded river channel width)
         self.l_src_max = self.Qp / (2 * (grid.w * 1e3)**2)  # m/s
 
-        self.mask_offshore = np.zeros((grid.nx, grid.ny), dtype=bool)
+        self.mask_offshore = np.zeros((grid.nx, grid.ny), dtype = bool)
         for j in range(grid.ny):
             self.mask_offshore[grid.x >= src.SS_char["x"][j], j] = True
+        self.keep = self.mask_offshore.astype(np.float64)
 
         self.FFfootprint_t = np.zeros((grid.nx, grid.ny))
         self.FFfootprint_hmax = np.zeros((grid.nx, grid.ny))
+        self.hmax_prev = np.zeros((grid.nx, grid.ny))
+        self.FF_new = np.zeros((grid.nx, grid.ny))
+        self.lmov = np.zeros((4, grid.nx, grid.ny))
 
-        self.c = .5
-        self.t = 0
-        self.k_movie = 0
+        self.c, self.t, self.k_movie = .5, 0, 0
 
         if movie['create'] and not os.path.exists(movie['path']):
             os.makedirs(movie['path'])
@@ -3562,50 +3100,22 @@ class CellularAutomaton_FF:
     def __next__(self):
         if self.t >= self.tmax:
             raise StopIteration
-
         t = self.t
-
-        if t % 3600 == 0: 
-            print(t/3600, "hr /", self.tmax/3600, end = '\r', flush = True)
-
         FF = self.FFfootprint_t
-
-        # source input (two cells)
-        FF[self.src_indx, self.src_indy]   = self.l_src_max
+        FF[self.src_indx, self.src_indy] = self.l_src_max        # source input (two cells)
         FF[self.src_indx, self.src_indy-1] = self.l_src_max
 
-        l = self.z + FF
+        if self.engine == 'numba':
+            _ff_step(FF, self.z, self.keep, self.c, self.lmov, self.FF_new, self.FFfootprint_hmax)
+            self.FFfootprint_t, self.FF_new = self.FF_new, FF
+        else:
+            self._step_numpy(FF)
 
-        # slopes (Mignan 2024 fig. 4.5)
-        dl_a = np.pad((l[:,1:] - l[:,:-1]), [(0,0),(1,0)])  # left
-        dl_b = np.pad((l[:-1,:] - l[1:,:]), [(0,1),(0,0)])  # bottom
-        dl_c = np.pad((l[:,:-1] - l[:,1:]), [(0,0),(0,1)])  # right
-        dl_d = np.pad((l[1:,:] - l[:-1,:]), [(1,0),(0,0)])  # top
+        if t > 0 and t % self.n_chk == 0:
+            if np.max(self.FFfootprint_hmax - self.hmax_prev) < self.tol:
+                raise StopIteration
+            self.hmax_prev = self.FFfootprint_hmax.copy()
 
-        dl_all = np.stack((dl_a, dl_b, dl_c, dl_d))
-        dl_all[dl_all < 0] = 0
-        dl_sum = np.sum(dl_all, axis=0)
-        dl_sum[dl_sum == 0] = np.inf
-
-        weight_dl = dl_all / dl_sum
-
-        lmax = np.minimum(FF, np.amax(self.c * dl_all, axis=0))
-        lmov_all = weight_dl * lmax
-
-        # incoming fluxes
-        lIN_a = np.pad(lmov_all[0,:,1:], [(0,0),(0,1)])
-        lIN_b = np.pad(lmov_all[1,:-1,:], [(1,0),(0,0)])
-        lIN_c = np.pad(lmov_all[2,:,:-1], [(0,0),(1,0)])
-        lIN_d = np.pad(lmov_all[3,1:,:], [(0,1),(0,0)])
-
-        lOUT_0 = np.sum(lmov_all, axis=0)
-
-        # update state
-        FF = FF + (lIN_a + lIN_b + lIN_c + lIN_d) - lOUT_0
-        FF = FF * self.mask_offshore
-
-        self.FFfootprint_t = FF
-        self.FFfootprint_hmax = np.maximum(self.FFfootprint_hmax, FF)
 
         if self.movie['create']:
             dt = 60.*10 # snapshot only every 10 minutes
@@ -3641,9 +3151,44 @@ class CellularAutomaton_FF:
         plt.close(fig)
         self.k_movie += 1
 
+    def _step_numpy(self, FF):
+        l = self.z + FF
+
+        # slopes (Mignan 2024 fig. 4.5)
+        dl_a = np.pad((l[:,1:] - l[:,:-1]), [(0,0),(1,0)])  # left
+        dl_b = np.pad((l[:-1,:] - l[1:,:]), [(0,1),(0,0)])  # bottom
+        dl_c = np.pad((l[:,:-1] - l[:,1:]), [(0,0),(0,1)])  # right
+        dl_d = np.pad((l[1:,:] - l[:-1,:]), [(1,0),(0,0)])  # top
+
+        dl_all = np.stack((dl_a, dl_b, dl_c, dl_d))
+        dl_all[dl_all < 0] = 0
+        dl_sum = np.sum(dl_all, axis = 0)
+        dl_sum[dl_sum == 0] = np.inf
+
+        weight_dl = dl_all / dl_sum
+
+        lmax = np.minimum(FF, np.amax(self.c * dl_all, axis = 0))
+        lmov_all = weight_dl * lmax
+
+        # incoming fluxes
+        lIN_a = np.pad(lmov_all[0,:,1:], [(0,0),(0,1)])
+        lIN_b = np.pad(lmov_all[1,:-1,:], [(1,0),(0,0)])
+        lIN_c = np.pad(lmov_all[2,:,:-1], [(0,0),(1,0)])
+        lIN_d = np.pad(lmov_all[3,1:,:], [(0,1),(0,0)])
+
+        lOUT_0 = np.sum(lmov_all, axis = 0)
+
+        # update state
+        FF = FF + (lIN_a + lIN_b + lIN_c + lIN_d) - lOUT_0
+        FF = FF * self.mask_offshore
+
+        self.FFfootprint_t = FF
+        self.FFfootprint_hmax = np.maximum(self.FFfootprint_hmax, FF)
+
     def run(self):
         for _ in self:
             pass
+        print(f'FF CA stopped after {self.t} iterations')
 
     def result(self):
         return self.FFfootprint_hmax
@@ -3732,8 +3277,10 @@ class CellularAutomaton_LS:
             i, j = indmov[0][kk], indmov[1][kk]
 
             # slope and aspect
-            z_pad = np.pad(z, 1, 'edge')
-            tan_slope, aspect = GenMR_env.EnvLayer_topo.calc_topo_attributes(z_pad[i:i+3, j:j+3], grid.w)
+#            z_pad = np.pad(z, 1, 'edge')
+#            tan_slope, aspect = GenMR_env.EnvLayer_topo.calc_topo_attributes(z_pad[i:i+3, j:j+3], grid.w)
+            z3 = z[np.ix_(np.clip(np.arange(i - 1, i + 2), 0, grid.nx - 1), np.clip(np.arange(j - 1, j + 2), 0, grid.ny - 1))]
+            tan_slope, aspect = GenMR_env.EnvLayer_topo.calc_topo_attributes(z3, grid.w)
             slope = np.degrees(np.arctan(tan_slope[1,1]))
             steepestdir = int(np.round(aspect[1,1] * 7 / 360))
 
@@ -3836,7 +3383,7 @@ class CellularAutomaton_LS:
 
 
 ## WILDFIRE CASE ##
-def percolate_cluster(seed_xy, p_edge_grid, fuel_mask, rng=None):
+def percolate_cluster(seed_xy, p_edge_grid, fuel_mask, rng):
     '''
     Grow a stochastic fire footprint from an ignition cell via bond percolation.
 
@@ -3861,8 +3408,6 @@ def percolate_cluster(seed_xy, p_edge_grid, fuel_mask, rng=None):
         Boolean mask of all cells reached by the percolation process,
         including the seed cell.
     '''
-    if rng is None:
-        rng = np.random.default_rng()
     nx, ny = fuel_mask.shape
     visited = np.zeros_like(fuel_mask, dtype=bool)
     sx, sy = seed_xy
