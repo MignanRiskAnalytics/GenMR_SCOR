@@ -222,6 +222,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.RasterGrid"><code class="docutils literal notranslate"><span class="pre">RasterGrid</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.calc_FS"><code class="docutils literal notranslate"><span class="pre">calc_FS()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.calc_coord_river_dampedsine"><code class="docutils literal notranslate"><span class="pre">calc_coord_river_dampedsine()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.calc_wetness_LS"><code class="docutils literal notranslate"><span class="pre">calc_wetness_LS()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.downscale_RasterGrid"><code class="docutils literal notranslate"><span class="pre">downscale_RasterGrid()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.get_FS_state"><code class="docutils literal notranslate"><span class="pre">get_FS_state()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.environment.plot_EnvLayer_attr"><code class="docutils literal notranslate"><span class="pre">plot_EnvLayer_attr()</span></code></a></li>
@@ -252,7 +253,6 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.DynamicHazardFootprintGenerator"><code class="docutils literal notranslate"><span class="pre">DynamicHazardFootprintGenerator</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.DynamicHazardFootprintGenerator.generate"><code class="docutils literal notranslate"><span class="pre">DynamicHazardFootprintGenerator.generate()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.DynamicHazardFootprintGenerator.load_WF_CA_footprints"><code class="docutils literal notranslate"><span class="pre">DynamicHazardFootprintGenerator.load_WF_CA_footprints()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.EventSetGenerator"><code class="docutils literal notranslate"><span class="pre">EventSetGenerator</span></code></a><ul>
@@ -280,8 +280,6 @@
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.get_HW_atloc"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.get_HW_atloc()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.get_HW_footprint"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.get_HW_footprint()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.get_TC_timeshot"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.get_TC_timeshot()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.model_HW_threshold"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_HW_threshold()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.model_PI_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_PI_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_SS_Bathtub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
@@ -308,18 +306,16 @@
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_Lbd_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_Lbd_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_powerlaw()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_PET"><code class="docutils literal notranslate"><span class="pre">calc_PET()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_PET_old"><code class="docutils literal notranslate"><span class="pre">calc_PET_old()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_Qpeak_FF"><code class="docutils literal notranslate"><span class="pre">calc_Qpeak_FF()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_SU_seed"><code class="docutils literal notranslate"><span class="pre">calc_SU_seed()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_Sf"><code class="docutils literal notranslate"><span class="pre">calc_Sf()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_e0"><code class="docutils literal notranslate"><span class="pre">calc_e0()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_lbd_Dr"><code class="docutils literal notranslate"><span class="pre">calc_lbd_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.calc_qsat"><code class="docutils literal notranslate"><span class="pre">calc_qsat()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.compute_node_supply_betweenness"><code class="docutils literal notranslate"><span class="pre">compute_node_supply_betweenness()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.gen_BO_cascade_betweenness"><code class="docutils literal notranslate"><span class="pre">gen_BO_cascade_betweenness()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.gen_precipitation"><code class="docutils literal notranslate"><span class="pre">gen_precipitation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_Dr"><code class="docutils literal notranslate"><span class="pre">get_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_HR"><code class="docutils literal notranslate"><span class="pre">get_HR()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_atmo_regime"><code class="docutils literal notranslate"><span class="pre">get_atmo_regime()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_damaged_and_tripped"><code class="docutils literal notranslate"><span class="pre">get_damaged_and_tripped()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_peril_evID"><code class="docutils literal notranslate"><span class="pre">get_peril_evID()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="#GenMR.perils.get_reachable_targets"><code class="docutils literal notranslate"><span class="pre">get_reachable_targets()</span></code></a></li>
@@ -486,7 +482,23 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html">Tutorial 3: Dynamic risk modelling</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-chains-of-events-and-risk-drivers">1. Simulation of chains-of-events and risk drivers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-chains-of-events-and-risk-drivers">1. Simulation of chains-of-events and risk drivers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-climate-related-compounding-processes-hw-rs-dr-wf">1.1. Simulation of climate-related compounding processes (HW, RS, Dr, WF)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#dynamic-atmospheric-and-soil-parameters-hw-rs-dr-extraction">1.1.1. Dynamic atmospheric and soil parameters &amp; [HW, RS, Dr] extraction</a></li>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#wf-ignition-hw-wf-footprint-generation">1.1.2. WF ignition &amp; [HW, WF] footprint generation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-primary-secondary-events">1.2. Simulation of primary &amp; secondary events</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#primary-event-sampling">1.2.1. Primary event sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#secondary-event-sampling">1.2.2. Secondary event sampling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-event-damage-damage-amplification-in-critical-infrastructures">1.3. Simulation of event damage &amp; damage amplification in critical infrastructures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#id1">1.3.1.</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#compound-event-analysis">2. Compound Event Analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#appendix">Appendix</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#a-ylt-from-elt-direct-connection-to-tutorial-2">A. YLT from ELT (direct connection to Tutorial 2)</a><ul>
@@ -571,7 +583,7 @@ defined as classes or methods.</p>
 <dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-12-12</p>
+<dd class="field-odd"><p>2026-12-18</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -2711,6 +2723,30 @@ Default is empty string, which treats all points as land (z = 0).</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="GenMR.environment.calc_wetness_LS">
+<span class="sig-prename descclassname"><span class="pre">GenMR.environment.</span></span><span class="sig-name descname"><span class="pre">calc_wetness_LS</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">S_mm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">theta0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.environment.calc_wetness_LS" title="Link to this definition"></a></dt>
+<dd><p>Wetness ratio (saturated fraction of the soil thickness) after a rain event.</p>
+<p>The rain first fills the deficit to field capacity; only the excess builds a water table,
+whose thickness is the excess divided by the drainable porosity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>h</strong> (<em>ndarray</em>) – Soil thickness (m).</p></li>
+<li><p><strong>S_mm</strong> (<em>float</em>) – Rain column of the event (mm).</p></li>
+<li><p><strong>par</strong> (<em>dict</em>) – Soil parameters. Must contain <code class="docutils literal notranslate"><span class="pre">theta_fc</span></code>, <code class="docutils literal notranslate"><span class="pre">theta0</span></code> and <code class="docutils literal notranslate"><span class="pre">n_drain</span></code>.</p></li>
+<li><p><strong>theta0</strong> (<em>float</em><em>, </em><em>optional</em>) – Antecedent volumetric water content. Default is <code class="docutils literal notranslate"><span class="pre">par['theta0']</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>wetness</strong> – Wetness ratio in [0, 1]; 0 where there is no soil.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ndarray</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="GenMR.environment.downscale_RasterGrid">
 <span class="sig-prename descclassname"><span class="pre">GenMR.environment.</span></span><span class="sig-name descname"><span class="pre">downscale_RasterGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">appl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pooling'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.environment.downscale_RasterGrid" title="Link to this definition"></a></dt>
 <dd><p>Reduce the resolution of a RasterGrid for specific applications.</p>
@@ -2874,7 +2910,7 @@ as well as intensity and loss footprint calculations.</p>
 <dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-12-11</p>
+<dd class="field-odd"><p>2026-12-21</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -2884,13 +2920,13 @@ as well as intensity and loss footprint calculations.</p>
 </section>
 <dl class="py class">
 <dt class="sig sig-object py" id="GenMR.perils.CellularAutomaton_FF">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">CellularAutomaton_FF</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">I_RS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topoLayer_z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">movie</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.CellularAutomaton_FF" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">CellularAutomaton_FF</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Qp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topoLayer_z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">movie</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'numba'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_chk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.CellularAutomaton_FF" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Cellular Automaton model for flood (FF) propagation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>I_RS</strong> (<em>ndarray</em>) – Rainfall intensity (m) at FF source</p></li>
+<li><p><strong>Qp</strong> (<em>float</em>) – Peak discharge (m3/s) at the FF source, see <code class="docutils literal notranslate"><span class="pre">calc_Qpeak_FF</span></code>.</p></li>
 <li><p><strong>src</strong> (<a class="reference internal" href="#GenMR.perils.Src" title="GenMR.perils.Src"><em>Src</em></a>) – Hazard source object containing flood source parameters and catchment information.</p></li>
 <li><p><strong>grid</strong> (<em>class</em>) – Spatial grid object with attributes such as nx, ny, x, y, and cell width.</p></li>
 <li><p><strong>topoLayer_z</strong> (<em>ndarray</em>) – Topography elevation field (m) corresponding to the spatial grid.</p></li>
@@ -2902,6 +2938,10 @@ as well as intensity and loss footprint calculations.</p>
 </dd>
 </dl>
 </p></li>
+<li><p><strong>engine</strong> (<em>{'numba'</em><em>, </em><em>'numpy'}</em><em>, </em><em>optional</em>) – Implementation of the iteration (same rule). Falls back to ‘numpy’ if numba is not installed.</p></li>
+<li><p><strong>tmax</strong> (<em>int</em><em>, </em><em>optional</em>) – Cap on the number of iterations (the run normally stops earlier, at convergence).</p></li>
+<li><p><strong>n_chk</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of iterations between two convergence checks.</p></li>
+<li><p><strong>tol</strong> (<em>float</em><em>, </em><em>optional</em>) – The run stops when the maximum depth grew by less than <code class="docutils literal notranslate"><span class="pre">tol</span></code> (m) over the last <code class="docutils literal notranslate"><span class="pre">n_chk</span></code> iterations.</p></li>
 </ul>
 </dd>
 </dl>
@@ -3005,11 +3045,6 @@ over a spatial grid, using stochastic events and environmental layers.</p>
 <span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selected_perils</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_recompute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.DynamicHazardFootprintGenerator.generate" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="GenMR.perils.DynamicHazardFootprintGenerator.load_WF_CA_footprints">
-<span class="sig-name descname"><span class="pre">load_WF_CA_footprints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_WF_CA_data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.DynamicHazardFootprintGenerator.load_WF_CA_footprints" title="Link to this definition"></a></dt>
-<dd></dd></dl>
-
 </dd></dl>
 
 <dl class="py class">
@@ -3089,7 +3124,7 @@ over a spatial grid, using stochastic events and environmental layers.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">HazardFootprintGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stochset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evchar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topo_z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atmoLayer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_recompute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">HazardFootprintGenerator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stochset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evchar</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topo_z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_recompute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Generate hazard footprints for a given stochastic event set.</p>
 <p>This class takes a stochastic set of hazard events, their characteristics, the hazard source
@@ -3492,130 +3527,6 @@ the number of points along the track.</p></li>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.model_HW_threshold">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">model_HW_threshold</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atmoLayer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_HW_stochset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_HW_stochset_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Nsim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tmin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Tmax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_HWprocess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.model_HW_threshold" title="Link to this definition"></a></dt>
-<dd><p>Generate a stochastic catalog of heatwave (HW) footprint events based on
-large-scale advective temperature anomalies and daily correlated temperature
-variability.</p>
-<p>The function performs Monte Carlo simulations of heatwave events by combining:
-(i) yearly-scale advective temperature anomalies,
-(ii) daily-scale stochastic temperature variability, and
-(iii) spatial temperature fields. Heatwave events are identified using a
-temperature threshold and minimum duration criterion, and qualifying events
-are stored as spatial footprint arrays on disk.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>src</strong> (<em>dict</em>) – <p>Source dictionary containing model parameters in <code class="docutils literal notranslate"><span class="pre">src.par['HW']</span></code>.
-Required keys include:
-- T_th : float</p>
-<blockquote>
-<div><p>Heatwave temperature threshold (°C).</p>
-</div></blockquote>
-<ul>
-<li><dl class="simple">
-<dt>Dt_da<span class="classifier">int</span></dt><dd><p>Minimum duration (days) to define a heatwave.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>Dt_max_da<span class="classifier">int</span></dt><dd><p>Maximum duration (days) of simulated daily temperatures.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>sigmaT_daily<span class="classifier">float</span></dt><dd><p>Standard deviation of daily temperature variability (°C).</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>sigmaT_yearly<span class="classifier">float</span></dt><dd><p>Standard deviation of yearly temperature variability (°C).</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>corrT<span class="classifier">float</span></dt><dd><p>Temporal correlation coefficient of daily temperatures.</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>month<span class="classifier">int</span></dt><dd><p>Calendar month (Jan = 1, Dec = 12) during which heatwave potentially occurs</p>
-</dd>
-</dl>
-</li>
-<li><dl class="simple">
-<dt>lat_deg<span class="classifier">float</span></dt><dd><p>Latitude (degrees) used in the advective temperature model.</p>
-</dd>
-</dl>
-</li>
-</ul>
-</p></li>
-<li><p><strong>atmoLayer</strong> (<em>class</em>) – Atmospheric environmental layer.</p></li>
-<li><p><strong>path_HW_stochset</strong> (<em>str</em>) – Path where diagnostic figures of heatwave processes are saved.</p></li>
-<li><p><strong>path_HW_stochset_data</strong> (<em>str</em>) – Path where heatwave footprint arrays (<code class="docutils literal notranslate"><span class="pre">.npy</span></code> files) are stored.</p></li>
-<li><p><strong>Nsim</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of Monte Carlo simulations to perform. Default is 10000.</p></li>
-<li><p><strong>Tmin</strong> (<em>float</em><em>, </em><em>optional</em>) – Minimum temperature used for histogram binning in diagnostic plots (°C).
-Default is 10.</p></li>
-<li><p><strong>Tmax</strong> (<em>float</em><em>, </em><em>optional</em>) – Maximum temperature used for histogram binning in diagnostic plots (°C).
-Default is 40.</p></li>
-<li><p><strong>plot_HWprocess</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, diagnostic plots illustrating the heatwave generation process
-are produced and saved for each detected event. Default is False.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Heatwave footprint events are written to disk as <code class="docutils literal notranslate"><span class="pre">.npy</span></code> files.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.model_PI_analytical">
-<span class="sig-name descname"><span class="pre">model_PI_analytical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atmoLayer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_PI_stochset</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path_PI_stochset_data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Nsim</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_PIprocess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.model_PI_analytical" title="Link to this definition"></a></dt>
-<dd><p>Generate a stochastic catalog of pest infestation (PI) footprint events based on
-large-scale advective temperature anomalies during the considered month.</p>
-<p>The function performs Monte Carlo simulations of pest events by combining:
-(i) yearly-scale advective temperature anomalies,
-(ii) spatial temperature fields. Heatwave events are identified using a
-temperature threshold and minimum duration criterion, and qualifying events
-are stored as spatial footprint arrays on disk.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>src</strong> (<em>dict</em>) – <p>Source dictionary containing model parameters in <code class="docutils literal notranslate"><span class="pre">src.par['PI']</span></code>.
-Required keys include:
-- month : int</p>
-<blockquote>
-<div><p>Calendar month (1 = January, 12 = December).</p>
-</div></blockquote>
-<ul>
-<li><dl class="simple">
-<dt>landuse<span class="classifier">ndarray</span></dt><dd><p>the land use state from the urban environmental layer.</p>
-</dd>
-</dl>
-</li>
-</ul>
-</p></li>
-<li><p><strong>atmoLayer</strong> (<em>class</em>) – Atmospheric environmental layer.</p></li>
-<li><p><strong>path_PI_stochset</strong> (<em>str</em>) – Path where diagnostic figures of pest infestation processes are saved.</p></li>
-<li><p><strong>path_PI_stochset_data</strong> (<em>str</em>) – Path where pest infestation footprint arrays (<code class="docutils literal notranslate"><span class="pre">.npy</span></code> files) are stored.</p></li>
-<li><p><strong>Nsim</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of Monte Carlo simulations to perform. Default is 10000.</p></li>
-<li><p><strong>plot_PIprocess</strong> (<em>bool</em><em>, </em><em>optional</em>) – If True, diagnostic plots illustrating the pest infestation generation process
-are produced and saved for each detected event. Default is False.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Pest infestation footprint events are written to disk as <code class="docutils literal notranslate"><span class="pre">.npy</span></code> files.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub">
 <em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">model_SS_Bathtub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">I_trigger</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topo_z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub" title="Link to this definition"></a></dt>
 <dd><p>Simple Bathtub model to estimate storm surge (SS) height over a grid.</p>
@@ -3707,7 +3618,7 @@ Higher-Order Changes. J. Climate 35, 387-403.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel">
-<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_T_advectivemodel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu0_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel" title="Link to this definition"></a></dt>
+<em class="property"><span class="pre">static</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">sample_T_advectivemodel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu0_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.HazardFootprintGenerator.sample_T_advectivemodel" title="Link to this definition"></a></dt>
 <dd><p>Sample stochastic temperatures from the 3-Gaussian advective PDF according to Tamarin-Brodsky et al. (2022).
 see pdf_T_advectivemodel() for details.</p>
 <dl class="field-list simple">
@@ -3716,7 +3627,7 @@ see pdf_T_advectivemodel() for details.</p>
 <li><p><strong>mu0_stoch</strong> (<em>ndarray</em>) – Array of mean surface temperatures (°C) at the location(s). Each entry is
 treated independently to generate a stochastic temperature sample.</p></li>
 <li><p><strong>lat</strong> (<em>float</em>) – Latitude (°) of the region.</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Random seed for reproducibility.</p></li>
+<li><p><strong>rng</strong> (<em>numpy.random.Generator</em>) – Random number generator.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -4139,27 +4050,24 @@ Geographical Review, 38(1), 55–94.</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="GenMR.perils.calc_PET_old">
-<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_PET_old</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T_monthly</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat_deg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cloudy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_PET_old" title="Link to this definition"></a></dt>
-<dd><p>Estimate the monthly potential evapotranspiration (PET) according to Thornthwaite (1948),
-which assumes a clear sky. When cloudy = True,</p>
+<dt class="sig sig-object py" id="GenMR.perils.calc_Qpeak_FF">
+<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_Qpeak_FF</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">S_mm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">par</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_Qpeak_FF" title="Link to this definition"></a></dt>
+<dd><p>Peak discharge of a triangular flood hydrograph with the runoff volume of the event.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>T_monthly</strong> (<em>array_like</em>) – Mean monthly air temperature (°C), length = 12</p></li>
-<li><p><strong>lat_deg</strong> (<em>float</em>) – Latitude (°)</p></li>
+<li><p><strong>S_mm</strong> (<em>float</em>) – Precipitation column of the event (mm).</p></li>
+<li><p><strong>par</strong> (<em>dict</em>) – Flood parameters. Must contain <code class="docutils literal notranslate"><span class="pre">A_km2</span></code> (catchment area), <code class="docutils literal notranslate"><span class="pre">C_runoff</span></code> (runoff
+coefficient) and <code class="docutils literal notranslate"><span class="pre">T_base_h</span></code> (hydrograph base time, hours).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>PET</strong> – Monthly potential evapotranspiration (mm/month)</p>
+<dd class="field-even"><p><strong>Qp</strong> – Peak discharge (m3/s).</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray</p>
+<dd class="field-odd"><p>float</p>
 </dd>
 </dl>
-<p class="rubric">References</p>
-<p>Thornthwaite (1948), An approach toward a rational classification of climate.
-Geographical Review, 38(1), 55–94.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -4227,33 +4135,6 @@ according to the August–Roche–Magnus formula.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>float or ndarray</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="GenMR.perils.calc_lbd_Dr">
-<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">calc_lbd_Dr</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atmo_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">soil_par</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DT0_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">DTadv_stoch</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.calc_lbd_Dr" title="Link to this definition"></a></dt>
-<dd><p>Estimate drought event rates via Monte Carlo simulation.</p>
-<p>This function performs simulations of monthly soil water balance driven by
-stochastic temperature variability and atmospheric circulation regimes.
-For each simulated year, it identifies at most one drought event and maps its
-severity to an upper-tail discretization.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>par</strong> (<em>dict</em>) – Drought source parameters.</p></li>
-<li><p><strong>atmo_par</strong> (<em>dict</em>) – Atmospheric parameters from the atmospheric environmental layer.</p></li>
-<li><p><strong>soil_par</strong> (<em>dict</em>) – Soil parameters from the soil environmental layer.</p></li>
-<li><p><strong>DT0_stoch</strong> (<em>ndarray</em>) – Yearly temperature variability.</p></li>
-<li><p><strong>DTadv_stoch</strong> (<em>ndarray</em>) – Advective temperature anomaly.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>lbdi</strong> – Estimated event rates</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>ndarray</p>
 </dd>
 </dl>
 </dd></dl>
@@ -4427,15 +4308,6 @@ where indices are inclusive and zero-based.</p></li>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="GenMR.perils.get_atmo_regime">
-<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">get_atmo_regime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">DTadv_stoch</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lat_deg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vz_subs_asc</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.get_atmo_regime" title="Link to this definition"></a></dt>
-<dd><p>Monthly atmospheric regime from the advective temperature anomaly and the season.
-Summer: warm spell = anticyclone; winter: warm spell = cyclone; spring/autumn: neutral.</p>
-<p>DTadv_stoch : (Nsim,) one anomaly per year, or (12, Nsim) one per month
-Returns w (12, Nsim) in m/s and cloudy (12, Nsim) as boolean.</p>
-</dd></dl>
-
-<dl class="py function">
 <dt class="sig sig-object py" id="GenMR.perils.get_damaged_and_tripped">
 <span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">get_damaged_and_tripped</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">g_intact</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g_dmg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g_BO</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.get_damaged_and_tripped" title="Link to this definition"></a></dt>
 <dd><p>Extract damaged (from previous event) and tripped (from blackout cascade) components
@@ -4538,7 +4410,7 @@ For logarithmic scale, this represents the step in log10 space.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.perils.percolate_cluster">
-<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">percolate_cluster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed_xy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_edge_grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fuel_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.percolate_cluster" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">GenMR.perils.</span></span><span class="sig-name descname"><span class="pre">percolate_cluster</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed_xy</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_edge_grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fuel_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.perils.percolate_cluster" title="Link to this definition"></a></dt>
 <dd><p>Grow a stochastic fire footprint from an ignition cell via bond percolation.</p>
 <p>Starting from <cite>seed_xy</cite>, the cluster spreads to 4-connected neighboring
 cells that contain fuel, with each candidate cell added independently
@@ -4787,7 +4659,7 @@ core GenMR workflows by streamlining data handling, computation, and visualisati
 <dd class="field-even"><p>1.2.3</p>
 </dd>
 <dt class="field-odd">Date<span class="colon">:</span></dt>
-<dd class="field-odd"><p>2026-12-12</p>
+<dd class="field-odd"><p>2026-12-18</p>
 </dd>
 <dt class="field-even">License<span class="colon">:</span></dt>
 <dd class="field-even"><p>AGPL-3</p>
@@ -5476,7 +5348,7 @@ arrays, km).</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="GenMR.utils.sample_x_AR1process">
-<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_x_AR1process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nspin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_x_AR1process" title="Link to this definition"></a></dt>
+<span class="sig-prename descclassname"><span class="pre">GenMR.utils.</span></span><span class="sig-name descname"><span class="pre">sample_x_AR1process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nspin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GenMR.utils.sample_x_AR1process" title="Link to this definition"></a></dt>
 <dd><p>Generate a stationary AR(1) time series around a time-varying (or constant) mean.</p>
 <p>The process follows:</p>
 <div class="math notranslate nohighlight">
@@ -5499,9 +5371,9 @@ constant value, or an array giving a different mean at each timestep
 <li><p><strong>N</strong> (<em>int</em>) – Length of the time series to generate.</p></li>
 <li><p><strong>phi</strong> (<em>float</em>) – AR(1) persistence parameter, <a href="#id1"><span class="problematic" id="id2">|phi|</span></a> &lt; 1.</p></li>
 <li><p><strong>sigma</strong> (<em>float</em>) – Standard deviation of the Gaussian innovation term.</p></li>
+<li><p><strong>rng</strong> (<em>numpy.random.Generator</em>) – Random number generator.</p></li>
 <li><p><strong>nspin</strong> (<em>int</em><em>, </em><em>optional</em>) – Number of spin-up steps discarded before the series starts
 (default: ceil(5 / (1 - <a href="#id3"><span class="problematic" id="id4">|phi|</span></a>))).</p></li>
-<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Random seed for reproducibility.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>

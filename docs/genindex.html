@@ -217,6 +217,7 @@
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.RasterGrid"><code class="docutils literal notranslate"><span class="pre">RasterGrid</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.calc_FS"><code class="docutils literal notranslate"><span class="pre">calc_FS()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.calc_coord_river_dampedsine"><code class="docutils literal notranslate"><span class="pre">calc_coord_river_dampedsine()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.calc_wetness_LS"><code class="docutils literal notranslate"><span class="pre">calc_wetness_LS()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.downscale_RasterGrid"><code class="docutils literal notranslate"><span class="pre">downscale_RasterGrid()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.get_FS_state"><code class="docutils literal notranslate"><span class="pre">get_FS_state()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.environment.plot_EnvLayer_attr"><code class="docutils literal notranslate"><span class="pre">plot_EnvLayer_attr()</span></code></a></li>
@@ -247,7 +248,6 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.DynamicHazardFootprintGenerator"><code class="docutils literal notranslate"><span class="pre">DynamicHazardFootprintGenerator</span></code></a><ul>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.DynamicHazardFootprintGenerator.generate"><code class="docutils literal notranslate"><span class="pre">DynamicHazardFootprintGenerator.generate()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.DynamicHazardFootprintGenerator.load_WF_CA_footprints"><code class="docutils literal notranslate"><span class="pre">DynamicHazardFootprintGenerator.load_WF_CA_footprints()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.EventSetGenerator"><code class="docutils literal notranslate"><span class="pre">EventSetGenerator</span></code></a><ul>
@@ -275,8 +275,6 @@
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.get_HW_atloc"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.get_HW_atloc()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.get_HW_footprint"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.get_HW_footprint()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.get_TC_timeshot"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.get_TC_timeshot()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.model_HW_threshold"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_HW_threshold()</span></code></a></li>
-<li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.model_PI_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_PI_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_SS_Bathtub()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.model_To_analytical"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.model_To_analytical()</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="manual.html#GenMR.perils.HazardFootprintGenerator.pdf_T_advectivemodel"><code class="docutils literal notranslate"><span class="pre">HazardFootprintGenerator.pdf_T_advectivemodel()</span></code></a></li>
@@ -303,18 +301,16 @@
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_Lbd_exponential"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_exponential()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_Lbd_powerlaw"><code class="docutils literal notranslate"><span class="pre">calc_Lbd_powerlaw()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_PET"><code class="docutils literal notranslate"><span class="pre">calc_PET()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_PET_old"><code class="docutils literal notranslate"><span class="pre">calc_PET_old()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_Qpeak_FF"><code class="docutils literal notranslate"><span class="pre">calc_Qpeak_FF()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_SU_seed"><code class="docutils literal notranslate"><span class="pre">calc_SU_seed()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_Sf"><code class="docutils literal notranslate"><span class="pre">calc_Sf()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_e0"><code class="docutils literal notranslate"><span class="pre">calc_e0()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_lbd_Dr"><code class="docutils literal notranslate"><span class="pre">calc_lbd_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.calc_qsat"><code class="docutils literal notranslate"><span class="pre">calc_qsat()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.compute_node_supply_betweenness"><code class="docutils literal notranslate"><span class="pre">compute_node_supply_betweenness()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.gen_BO_cascade_betweenness"><code class="docutils literal notranslate"><span class="pre">gen_BO_cascade_betweenness()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.gen_precipitation"><code class="docutils literal notranslate"><span class="pre">gen_precipitation()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_Dr"><code class="docutils literal notranslate"><span class="pre">get_Dr()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_HR"><code class="docutils literal notranslate"><span class="pre">get_HR()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_atmo_regime"><code class="docutils literal notranslate"><span class="pre">get_atmo_regime()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_damaged_and_tripped"><code class="docutils literal notranslate"><span class="pre">get_damaged_and_tripped()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_peril_evID"><code class="docutils literal notranslate"><span class="pre">get_peril_evID()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="manual.html#GenMR.perils.get_reachable_targets"><code class="docutils literal notranslate"><span class="pre">get_reachable_targets()</span></code></a></li>
@@ -487,6 +483,15 @@
 <li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#wf-ignition-hw-wf-footprint-generation">1.1.2. WF ignition &amp; [HW, WF] footprint generation</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-primary-secondary-events">1.2. Simulation of primary &amp; secondary events</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#primary-event-sampling">1.2.1. Primary event sampling</a></li>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#secondary-event-sampling">1.2.2. Secondary event sampling</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#simulation-of-event-damage-damage-amplification-in-critical-infrastructures">1.3. Simulation of event damage &amp; damage amplification in critical infrastructures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#id1">1.3.1.</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="notebooks/Tutorial3_DigitalTemplate_dynamics.html#compound-event-analysis">2. Compound Event Analysis</a></li>
@@ -645,8 +650,6 @@
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.calc_lateral_distance_signed">calc_lateral_distance_signed() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
-      <li><a href="manual.html#GenMR.perils.calc_lbd_Dr">calc_lbd_Dr() (in module GenMR.perils)</a>
-</li>
       <li><a href="manual.html#GenMR.perils.calc_Lbd_exponential">calc_Lbd_exponential() (in module GenMR.perils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.calc_Lbd_GPD">calc_Lbd_GPD() (in module GenMR.perils)</a>
@@ -657,13 +660,13 @@
 </li>
       <li><a href="manual.html#GenMR.perils.calc_PET">calc_PET() (in module GenMR.perils)</a>
 </li>
-      <li><a href="manual.html#GenMR.perils.calc_PET_old">calc_PET_old() (in module GenMR.perils)</a>
-</li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.calc_PI_growthrate">calc_PI_growthrate() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.calc_PI_I">calc_PI_I() (GenMR.perils.HazardFootprintGenerator static method)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_urbLand.calc_Pr_urbanise">calc_Pr_urbanise() (GenMR.environment.EnvLayer_urbLand method)</a>
+</li>
+      <li><a href="manual.html#GenMR.perils.calc_Qpeak_FF">calc_Qpeak_FF() (in module GenMR.perils)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.calc_qsat">calc_qsat() (in module GenMR.perils)</a>
 </li>
@@ -675,10 +678,10 @@
 </li>
       <li><a href="manual.html#GenMR.utils.calc_Sdistr_exponential">calc_Sdistr_exponential() (in module GenMR.utils)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.utils.calc_Sdistr_powerlaw">calc_Sdistr_powerlaw() (in module GenMR.utils)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="manual.html#GenMR.utils.calc_Sdistr_powerlaw_bounded">calc_Sdistr_powerlaw_bounded() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.utils.calc_Sdistr_powerlaw_expoTruncation">calc_Sdistr_powerlaw_expoTruncation() (in module GenMR.utils)</a>
@@ -698,6 +701,8 @@
       <li><a href="manual.html#GenMR.environment.EnvLayer_topo.calc_topo_attributes">calc_topo_attributes() (GenMR.environment.EnvLayer_topo static method)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.calc_v_from_EFscale">calc_v_from_EFscale() (GenMR.perils.HazardFootprintGenerator static method)</a>
+</li>
+      <li><a href="manual.html#GenMR.environment.calc_wetness_LS">calc_wetness_LS() (in module GenMR.environment)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_atmo.calc_z_freeze">calc_z_freeze() (GenMR.environment.EnvLayer_atmo static method)</a>
 </li>
@@ -870,8 +875,6 @@
         <li><a href="manual.html#module-GenMR.utils">module</a>
 </li>
       </ul></li>
-      <li><a href="manual.html#GenMR.perils.get_atmo_regime">get_atmo_regime() (in module GenMR.perils)</a>
-</li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_urbLand.get_d4mkd">get_d4mkd() (GenMR.environment.EnvLayer_urbLand method)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.get_damaged_and_tripped">get_damaged_and_tripped() (in module GenMR.perils)</a>
@@ -1008,10 +1011,10 @@
 </li>
       <li><a href="manual.html#GenMR.utils.LL_powerlaw_bounded">LL_powerlaw_bounded() (in module GenMR.utils)</a>
 </li>
-      <li><a href="manual.html#GenMR.utils.LL_stretched">LL_stretched() (in module GenMR.utils)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="manual.html#GenMR.utils.LL_stretched">LL_stretched() (in module GenMR.utils)</a>
+</li>
       <li><a href="manual.html#GenMR.utils.LL_truncated_powerlaw">LL_truncated_powerlaw() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_socioeco.load_ID">load_ID (GenMR.environment.EnvLayer_socioeco attribute)</a>
@@ -1019,8 +1022,6 @@
       <li><a href="manual.html#GenMR.utils.load_json2dict">load_json2dict() (in module GenMR.utils)</a>
 </li>
       <li><a href="manual.html#GenMR.utils.load_pickle2class">load_pickle2class() (in module GenMR.utils)</a>
-</li>
-      <li><a href="manual.html#GenMR.perils.DynamicHazardFootprintGenerator.load_WF_CA_footprints">load_WF_CA_footprints() (GenMR.perils.DynamicHazardFootprintGenerator method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1046,12 +1047,8 @@
 </li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_topo.model_fr_diamondsquare">model_fr_diamondsquare() (GenMR.environment.EnvLayer_topo method)</a>
 </li>
-      <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.model_HW_threshold">model_HW_threshold() (GenMR.perils.HazardFootprintGenerator static method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.model_PI_analytical">model_PI_analytical() (GenMR.perils.HazardFootprintGenerator method)</a>
-</li>
       <li><a href="manual.html#GenMR.environment.EnvLayer_topo.model_rv_dampedsine">model_rv_dampedsine() (GenMR.environment.EnvLayer_topo method)</a>
 </li>
       <li><a href="manual.html#GenMR.perils.HazardFootprintGenerator.model_SS_Bathtub">model_SS_Bathtub() (GenMR.perils.HazardFootprintGenerator static method)</a>
