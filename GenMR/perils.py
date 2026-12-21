@@ -719,7 +719,7 @@ class EventSetGenerator:
 
 
             ## SECONDARY EVENTS ##
-            if ID in self.sizeDistr['secondary']:
+            if ID in self.sizeDistr['triggered']:
                 ID_trigger, evID, Si_vec, lbdi = self._generate_secondary(ID)
                 self.ev_stoch = pd.concat([
                     self.ev_stoch,
@@ -870,16 +870,8 @@ class EventSetGenerator:
             ev_x = np.concatenate(ev_x_list)
             ev_y = np.concatenate(ev_y_list)
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['CS']['object'], self.sizeDistr['CS']['Nstoch']))
-        elif ID == 'Dr':
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['Dr']['object'], self.sizeDistr['Dr']['Nstoch']))
-        elif ID == 'HW':
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['HW']['object'], self.sizeDistr['HW']['Nstoch']))
-        elif ID == 'PI':
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['PI']['object'], self.sizeDistr['PI']['Nstoch']))
         elif ID == 'RS':
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['RS']['object'], self.sizeDistr['RS']['Nstoch']))
-        elif ID == 'WF':
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['WF']['object'], self.sizeDistr['WF']['Nstoch']))
 
         elif ID == 'FF':
             trigger = self.sizeDistr[ID]['trigger']
