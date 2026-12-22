@@ -659,7 +659,8 @@ class EventSetGenerator:
                 evID, Si_vec, lbdi = self._generate_primary(ID)
                 self.ev_stoch = pd.concat([
                     self.ev_stoch,
-                    pd.DataFrame({'ID': np.repeat(ID, self.sizeDistr[ID]['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
+#                    pd.DataFrame({'ID': np.repeat(ID, self.sizeDistr[ID]['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
+                    pd.DataFrame({'ID': np.repeat(ID, len(evID)), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
                 ], ignore_index=True)
 
             ## SPECIAL EVENTS ##
@@ -737,16 +738,21 @@ class EventSetGenerator:
         self.ev_stoch['srcID'] = self.srcIDs
         return self.ev_stoch.reset_index(drop=True), self.ev_char.reset_index(drop=True)
 
-
     def _generate_primary(self, ID):
-        N = self.sizeDistr[ID]['Nstoch']
-        evID = [f"{ID}{i+1}" for i in range(N)]
-
-        # Generate size distribution
-        Si = incrementing(self.sizeDistr[ID]['Smin'], self.sizeDistr[ID]['Smax'], self.sizeDistr[ID]['Sbin'], self.sizeDistr[ID]['Sscale'])
+        sd = self.sizeDistr[ID]
+        Si = incrementing(sd['Smin'], sd['Smax'], sd['Sbin'], sd['Sscale'])
 
         # Weighting logic
-        Si_vec, wi_vec = self._distribute_sizes(ID, Si)
+        if ID == 'EQ':        # systematic floating ruptures; Nstoch = maximum number of ruptures per size
+            Si = Si[Si <= sd['Smax'] + 1e-9]                                         # to avoid Si > EQ_Mmax
+            Si_vec, flt, u, wi_vec = self._get_EQ_ruptures(Si)
+            icls = np.round((Si_vec - sd['Smin']) / sd['Sbin']).astype(int) + 1      # size class 1, 2, ...
+            k = pd.Series(icls).groupby(icls).cumcount().values + 1                  # rupture number within the class
+            evID = [f"{ID}{c}_{j:02d}" for c, j in zip(icls, k)]
+            self.EQ_rup = pd.DataFrame({'flt': flt, 'u': u}, index = evID)           # rupture positions, keyed by evID
+        else:                 # Nstoch = total number of events, distributed over the sizes
+            Si_vec, wi_vec = self._distribute_sizes(ID, Si)
+            evID = [f"{ID}{i+1}" for i in range(len(Si_vec))]
 
         # Calibration for rate calculation
         if self.sizeDistr[ID]['distr'] == 'powerlaw':
@@ -765,6 +771,34 @@ class EventSetGenerator:
         # Calculate weighted event rates
         lbdi = self._transform_cum2noncum(Si_vec, self.sizeDistr[ID]) * wi_vec
         return evID, Si_vec, lbdi
+
+#    def _generate_primary_OLD(self, ID):
+#        N = self.sizeDistr[ID]['Nstoch']
+#        evID = [f"{ID}{i+1}" for i in range(N)]
+#
+#        # Generate size distribution
+#        Si = incrementing(self.sizeDistr[ID]['Smin'], self.sizeDistr[ID]['Smax'], self.sizeDistr[ID]['Sbin'], self.sizeDistr[ID]['Sscale'])
+#
+#        # Weighting logic
+#        Si_vec, wi_vec = self._distribute_sizes(ID, Si)
+#
+#        # Calibration for rate calculation
+#        if self.sizeDistr[ID]['distr'] == 'powerlaw':
+#            if 'a' not in self.sizeDistr[ID]:
+#                rescaled = self.src.par['grid_A_km2'] / self.utils.fetch_A0(self.sizeDistr[ID]['region'])
+#                self.sizeDistr[ID]['a'] = self.sizeDistr[ID]['a0'] + np.log10(rescaled)
+#        if self.sizeDistr[ID]['distr'] == 'exponential':
+#            if 'a' not in self.sizeDistr[ID]:
+#                rescaled = self.src.par['grid_A_km2'] / self.utils.fetch_A0(self.sizeDistr[ID]['region'])
+#                self.sizeDistr[ID]['a'] = self.sizeDistr[ID]['a0'] + np.log10(rescaled)
+#            if 'Lbdmin' not in self.sizeDistr[ID]:
+#        if self.sizeDistr[ID]['distr'] == 'GPD':
+#                rescaled = self.src.par['grid_A_km2'] / self.utils.fetch_A0(self.sizeDistr[ID]['region'])
+#                self.sizeDistr[ID]['Lbdmin'] = self.sizeDistr[ID]['Lbdmin0'] * rescaled
+#
+#        # Calculate weighted event rates
+#        lbdi = self._transform_cum2noncum(Si_vec, self.sizeDistr[ID]) * wi_vec
+#        return evID, Si_vec, lbdi
 
     def _generate_secondary(self, ID):
         trigger = self.sizeDistr[ID]['trigger']
@@ -799,7 +833,6 @@ class EventSetGenerator:
         counts = np.array([np.count_nonzero(Si_ind_vec == i) for i in Si_ind])
         counts_safe = np.where(counts == 0, np.nan, counts)  # or np.inf
         wi = 1 / counts_safe
-#        wi = 1 / np.array([np.count_nonzero(Si_ind_vec == i) for i in Si_ind])
         wi_vec = [wi[Si_ind == i][0] for i in Si_ind_vec]
         return Si_vec, wi_vec
 
@@ -895,35 +928,128 @@ class EventSetGenerator:
         return ev_ID, ev_x, ev_y
 
     ## stochastic event characteristics ##
+    ## EQ case ##
+    def _get_EQ_ruptures(self, Si):
+        '''
+        Systematic floating ruptures covering the fault network without redundancy.
+
+        For each magnitude, ruptures of length l(M) are spread evenly along every fault long enough
+        to host them, with a start-to-start spacing of at least ``stride_frac * l`` (1 = no overlap).
+        A size with more ruptures than ``Nstoch`` is thinned evenly down to ``Nstoch``, so each size gets
+        ``min(Nstoch, number of independent positions)`` ruptures.
+
+        Parameters
+        ----------
+        Si : ndarray
+            Magnitudes of the size classes.
+
+        Returns
+        -------
+        Si_vec : ndarray
+            Magnitude of each rupture.
+        flt : ndarray of int
+            Fault index of each rupture.
+        u : ndarray of int
+            Start index of each rupture along its fault (mesh points of ``bin_km``).
+        wi_vec : ndarray
+            Share of the size-class rate carried by each rupture (sums to 1 per magnitude),
+            proportional to the fault length represented by the rupture.
+        '''
+        sd = self.sizeDistr['EQ']
+        bin_km = self.src.par['EQ']['bin_km']
+        flt_L = np.asarray(self.src.EQ_char['srcL'], dtype = float)       # fault lengths (km)
+
+        Si_vec, flt, u, wi_vec = [], [], [], []
+        for M in Si:
+            l = calc_EQ_magnitude2length(M)
+            stride = max(sd.get('stride_frac', 1.) * l, bin_km)
+            f_i, u_i = [], []
+            for f in np.where(flt_L >= l * (1 - 1e-9))[0]:                # faults long enough for this rupture
+                span = max(flt_L[f] - l, 0.)                              # room left for the rupture start (km)
+                n_f = int(np.floor(span / stride)) + 1                    # number of independent positions
+                if n_f > 1:
+                    pos = np.linspace(0., span / bin_km, n_f)             # evenly spread, ends included
+                else:
+                    pos = np.array([span / bin_km / 2.])                  # one rupture, centred
+                f_i += [f] * n_f
+                u_i += list(pos.astype(int))
+            if not f_i:
+                raise ValueError(f'no fault long enough for M = {M:.2f} (L = {l:.1f} km)')
+            f_i, u_i = np.array(f_i), np.array(u_i)
+            if len(f_i) > sd['Nstoch']:                                   # thin evenly down to the maximum pool
+                keep = np.unique(np.round(np.linspace(0, len(f_i) - 1, sd['Nstoch'])).astype(int))
+                f_i, u_i = f_i[keep], u_i[keep]
+            n_kept = np.bincount(f_i, minlength = len(flt_L))
+            w_i = flt_L[f_i] / n_kept[f_i]                                # fault length represented by each rupture
+            Si_vec += [M] * len(f_i)
+            flt += list(f_i)
+            u += list(u_i)
+            wi_vec += list(w_i / w_i.sum())
+        return np.array(Si_vec), np.array(flt), np.array(u), np.array(wi_vec)
+
     def _gen_EQ_floatingRupture(self, evIDi, Si, src):
         '''
-        '''
-        nRup = len(Si)
-        li = calc_EQ_magnitude2length(Si)
-        flt_x = src.EQ_char['x']
-        flt_y = src.EQ_char['y']
-        flt_L = src.EQ_char['srcL']
-        flt_id = src.EQ_char['fltID']
-        indflt = GenMR_utils.partitioning(np.arange(len(flt_L)), flt_L / np.sum(flt_L), nRup)  # longer faults visited more often
-        Rup_loc = np.zeros(nRup, dtype = object)
-        Rup_coord = pd.DataFrame({'loc': pd.Series(dtype='object'), 'evID': pd.Series(dtype='object'), 'x': pd.Series(dtype=float), 'y': pd.Series(dtype=float)})
-        i = 0
-        while i < nRup:
-            flt_target = np.random.choice(indflt, 1)
-            indID = flt_id == flt_target
-            src_x = flt_x[indID]
-            src_y = flt_y[indID]
-            src_L = flt_L[flt_target]
-            init = np.floor((src_L - li[i]) / src.par['EQ']['bin_km'])
-            if src_L >= li[i]:
-                u = np.ceil(np.random.random(1) * init).astype(int)[0]         # random rupture start loc
-                Rup_x = src_x[u:(u + li[i] / src.par['EQ']['bin_km']).astype(int)]
-                Rup_y = src_y[u:(u + li[i] / src.par['EQ']['bin_km']).astype(int)]
-                Rup_loc[i] = src.par['EQ']['object'] + str(flt_target[0] + 1)
-                Rup_coord = pd.concat([Rup_coord, pd.DataFrame({'evID': np.repeat(evIDi[i], len(Rup_x)), 'x': Rup_x, 'y': Rup_y})], ignore_index=True)
-                i += 1
-        return Rup_coord, Rup_loc
+        Coordinates of the systematic floating ruptures generated by ``_get_EQ_ruptures``.
 
+        Parameters
+        ----------
+        evIDi : list of str
+            Event IDs.
+        Si : ndarray
+            Event magnitudes.
+        src : Src
+            Source object with ``EQ_char`` (fault mesh) and ``par['EQ']`` (``bin_km``, ``object``).
+
+        Returns
+        -------
+        Rup_coord : pandas.DataFrame
+            Rupture coordinates (km), columns evID, x, y.
+        Rup_loc : ndarray of str
+            Hosting fault of each rupture.
+        '''
+        li = calc_EQ_magnitude2length(Si)
+        bin_km = src.par['EQ']['bin_km']
+        Rup_loc, Rup_coord = [], []
+        for i in range(len(li)):
+            f, u = self.EQ_rup.loc[evIDi[i], 'flt'], self.EQ_rup.loc[evIDi[i], 'u']
+            n = int(li[i] / bin_km)
+            indID = src.EQ_char['fltID'] == f
+            Rup_loc.append(src.par['EQ']['object'] + str(f + 1))
+            Rup_coord.append(pd.DataFrame({'evID': evIDi[i],
+                                           'x': src.EQ_char['x'][indID][u:u + n],
+                                           'y': src.EQ_char['y'][indID][u:u + n]}))
+        return pd.concat(Rup_coord, ignore_index = True), np.array(Rup_loc, dtype = object)
+
+#    def _gen_EQ_floatingRupture_OLD(self, evIDi, Si, src):
+#        '''
+#        '''
+#        nRup = len(Si)
+#        li = calc_EQ_magnitude2length(Si)
+#        flt_x = src.EQ_char['x']
+#        flt_y = src.EQ_char['y']
+#        flt_L = src.EQ_char['srcL']
+#        flt_id = src.EQ_char['fltID']
+#        indflt = GenMR_utils.partitioning(np.arange(len(flt_L)), flt_L / np.sum(flt_L), nRup)  # longer faults visited more often
+#        Rup_loc = np.zeros(nRup, dtype = object)
+#        Rup_coord = pd.DataFrame({'loc': pd.Series(dtype='object'), 'evID': pd.Series(dtype='object'), 'x': pd.Series(dtype=float), 'y': pd.Series(dtype=float)})
+#        i = 0
+#        while i < nRup:
+#            flt_target = np.random.choice(indflt, 1)
+#            indID = flt_id == flt_target
+#            src_x = flt_x[indID]
+#            src_y = flt_y[indID]
+#            src_L = flt_L[flt_target]
+#            init = np.floor((src_L - li[i]) / src.par['EQ']['bin_km'])
+#            if src_L >= li[i]:
+#                u = np.ceil(np.random.random(1) * init).astype(int)[0]         # random rupture start loc
+#                Rup_x = src_x[u:(u + li[i] / src.par['EQ']['bin_km']).astype(int)]
+#                Rup_y = src_y[u:(u + li[i] / src.par['EQ']['bin_km']).astype(int)]
+#                Rup_loc[i] = src.par['EQ']['object'] + str(flt_target[0] + 1)
+#                Rup_coord = pd.concat([Rup_coord, pd.DataFrame({'evID': np.repeat(evIDi[i], len(Rup_x)), 'x': Rup_x, 'y': Rup_y})], ignore_index=True)
+#                i += 1
+#        return Rup_coord, Rup_loc
+
+    ## Meteo. cases ##
     def _get_TCtrack_highres(self, evIDi, src):
         '''
         '''
