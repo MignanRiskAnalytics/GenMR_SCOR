@@ -644,7 +644,7 @@ class EventSetGenerator:
     def __init__(self, src, sizeDistr, utils):
         self.src = src
         self.sizeDistr = sizeDistr
-        self.utils = utils  # e.g. GenMR_utils module or similar
+        self.utils = utils
         self.ev_stoch = pd.DataFrame({'ID': pd.Series(dtype='object'), 'srcID': pd.Series(dtype='object'), 'evID': pd.Series(dtype='object'),
                                       'S': pd.Series(dtype=float), 'lbd': pd.Series(dtype=float)})
         self.ev_char = pd.DataFrame({'evID': pd.Series(dtype='object'), 'x': pd.Series(dtype=float), 'y': pd.Series(dtype=float)})
@@ -659,7 +659,6 @@ class EventSetGenerator:
                 evID, Si_vec, lbdi = self._generate_primary(ID)
                 self.ev_stoch = pd.concat([
                     self.ev_stoch,
-#                    pd.DataFrame({'ID': np.repeat(ID, self.sizeDistr[ID]['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
                     pd.DataFrame({'ID': np.repeat(ID, len(evID)), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
                 ], ignore_index=True)
 
@@ -748,7 +747,7 @@ class EventSetGenerator:
             Si_vec, flt, u, wi_vec = self._get_EQ_ruptures(Si)
             icls = np.round((Si_vec - sd['Smin']) / sd['Sbin']).astype(int) + 1      # size class 1, 2, ...
             k = pd.Series(icls).groupby(icls).cumcount().values + 1                  # rupture number within the class
-            evID = [f"{ID}{c}_{j:02d}" for c, j in zip(icls, k)]
+            evID = [f"{ID}{c}_{j}" for c, j in zip(icls, k)]
             self.EQ_rup = pd.DataFrame({'flt': flt, 'u': u}, index = evID)           # rupture positions, keyed by evID
         else:                 # Nstoch = total number of events, distributed over the sizes
             Si_vec, wi_vec = self._distribute_sizes(ID, Si)

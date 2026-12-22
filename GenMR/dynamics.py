@@ -409,7 +409,7 @@ def gen_fpCatalog_HW(YET, T_sim, T_th, Si, dT_z, Nmax = 100, seed = 0):
         maps = np.array(maps)
         freq = np.mean(~np.isnan(maps), axis = 0)
         fp_lev = np.where(freq >= .5, np.nanmean(maps, axis = 0), np.nan)
-        catalog[int(evID[2:]) - 1] = fp_lev[lev]
+        catalog[evID] = fp_lev[lev]
     return catalog
 
 
@@ -516,6 +516,7 @@ def gen_YET_wfpCatalog_WF(seeds, urbLandLayer, par, rng):
     seeds = seeds[fuel0[seeds['x0'].values, seeds['y0'].values]].sort_values(['simID', 't'])
     print(f'{len(seeds)} seeds on natural-fuel cells')
     rows, catalog_fp, seed_xy = [], {}, []
+    k_Si = np.ones(len(par['Si']), dtype = int)
     for sim, g in tqdm(seeds.groupby('simID'), total = seeds['simID'].nunique(), desc = 'WF propagation'):
         fuel_nat = np.zeros(fuel0.shape, dtype = bool)
         fuel_nat.flat[idx_fuel0[rng.random(len(idx_fuel0)) >= par['ratio_grass']]] = True
@@ -527,16 +528,16 @@ def gen_YET_wfpCatalog_WF(seeds, urbLandLayer, par, rng):
             fuel &= ~fp
             fuel_nat &= ~fp
             area_ha = fp.sum() * cell_ha
-            if area_ha >= par['Smin_ha']:
-                fpID = len(catalog_fp)
-                catalog_fp[fpID] = np.flatnonzero(fp).astype(np.int32)
+            if area_ha >= par['Si'][0]:
+                S = GenMR_utils.get_S_floor(area_ha, par['Si'])
+                indev = np.searchsorted(par['Si'], S)
+                evID = 'WF' + str(indev + 1) + '_' + str(k_Si[indev])
+                k_Si[indev] += 1
+                catalog_fp[evID] = np.flatnonzero(fp).astype(np.int32)
                 seed_xy.append((x0, y0))
-                rows.append((sim, t, area_ha, fpID))
-    return (pd.DataFrame(rows, columns = ['simID', 't', 'S_raw', 'fpID']), catalog_fp,
-            np.array(seed_xy, dtype = np.int32))
+                rows.append((sim, evID, t, S, area_ha))
 
-
-
+    return (pd.DataFrame(rows, columns = ['simID', 'evID', 't', 'S', 'S_raw']), catalog_fp, np.array(seed_xy, dtype = np.int32))
 
 
 
