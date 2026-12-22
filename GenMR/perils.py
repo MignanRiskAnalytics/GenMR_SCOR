@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-21
+:Date: 2026-12-22
 :License: AGPL-3
 """
 

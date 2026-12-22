@@ -511,10 +511,6 @@
 <li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#a-ylt-from-elt-direct-connection-to-tutorial-2">A. YLT from ELT (direct connection to Tutorial 2)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#a-1-event-count-distribution">A.1. Event count distribution</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#a-2-time-occurrence-implementation">A.2. Time occurrence implementation</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-components-of-compound-event-modelling">B. Components of compound event modelling</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-1-2-other-external-forcing-factors">B.1.2. Other external forcing factors</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-2-event-interaction-modelling-markov-process-integration">B.2. Event interaction modelling (Markov process integration)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-3-event-interaction-modelling-non-markovian-process-integration">B.3. Event interaction modelling (Non-Markovian process integration)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="Tutorial3_DigitalTemplate_dynamics.html#b-4-long-term-drivers-coming-later">B.4. Long-term drivers (coming later)</a></li>
@@ -556,7 +552,7 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-21<br />
+<strong>Last Updated:</strong> 2026-12-22<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>Once a virtual environment has been generated (see Tutorial 1), the next step is to define the hazard and risk characteristics of the different perils. This tutorial focuses on developing a hazard intensity model for each peril, considering different possible event sizes and locations, and generating the corresponding hazard, damage, and loss footprints. The examples are illustrative and use simplified assumptions and parameterisations.</p>
 <p>The broader GenMR framework also accounts for interactions between events (e.g., triggering relationships between perils) and between events and the environment. These interactions are not fully addressed here; their modelling and integration into the framework are the subject of Tutorial 3. Table 1 lists the perils considered in the project.</p>
@@ -1057,7 +1053,9 @@
         <span class="s1">&#39;reference&#39;</span><span class="p">:</span> <span class="s1">&#39;to_add&#39;</span>
     <span class="p">},</span>
     <span class="s1">&#39;EQ&#39;</span><span class="p">:{</span>
-        <span class="s1">&#39;Nstoch&#39;</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s1">&#39;Sunit&#39;</span><span class="p">:</span> <span class="s1">&#39;Magnitude&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;Nstoch&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>            <span class="c1"># maximum number of floating ruptures per size Si (fewer sampled for largest sizes)</span>
+        <span class="s1">&#39;stride_frac&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">,</span>      <span class="c1"># spacing between ruptures along a fault, as fraction of rupture length</span>
+        <span class="s1">&#39;Sunit&#39;</span><span class="p">:</span> <span class="s1">&#39;Magnitude&#39;</span><span class="p">,</span>
         <span class="s1">&#39;Smin&#39;</span><span class="p">:</span> <span class="mi">6</span><span class="p">,</span> <span class="s1">&#39;Smax&#39;</span><span class="p">:</span> <span class="n">EQ_Mmax</span><span class="p">,</span> <span class="s1">&#39;Sbin&#39;</span><span class="p">:</span> <span class="mf">.1</span><span class="p">,</span> <span class="s1">&#39;Sscale&#39;</span><span class="p">:</span> <span class="s1">&#39;linear&#39;</span><span class="p">,</span>
         <span class="s1">&#39;distr&#39;</span><span class="p">:</span> <span class="s1">&#39;exponential&#39;</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;b&#39;</span><span class="p">:</span> <span class="mf">1.</span><span class="p">,</span>         <span class="c1"># i.e., one M = a-value EQ per year (given b-value = 1)</span>
         <span class="s1">&#39;calibration_source&#39;</span><span class="p">:</span> <span class="s1">&#39;user-defined&#39;</span><span class="p">,</span>
@@ -1243,164 +1241,300 @@
       <th>10</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ1</td>
+      <td>EQ1_01</td>
       <td>6.000000</td>
-      <td>6.855726e-03</td>
+      <td>4.996780e-03</td>
     </tr>
     <tr>
       <th>11</th>
       <td>EQ</td>
-      <td>fault2</td>
-      <td>EQ2</td>
+      <td>fault1</td>
+      <td>EQ1_02</td>
       <td>6.000000</td>
-      <td>6.855726e-03</td>
+      <td>4.996780e-03</td>
     </tr>
     <tr>
       <th>12</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ3</td>
+      <td>EQ1_03</td>
       <td>6.000000</td>
-      <td>6.855726e-03</td>
+      <td>4.996780e-03</td>
     </tr>
     <tr>
       <th>13</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ4</td>
-      <td>6.100000</td>
-      <td>5.445696e-03</td>
+      <td>fault2</td>
+      <td>EQ1_04</td>
+      <td>6.000000</td>
+      <td>2.788418e-03</td>
     </tr>
     <tr>
       <th>14</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ5</td>
-      <td>6.100000</td>
-      <td>5.445696e-03</td>
+      <td>fault2</td>
+      <td>EQ1_05</td>
+      <td>6.000000</td>
+      <td>2.788418e-03</td>
     </tr>
     <tr>
       <th>15</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ6</td>
+      <td>EQ2_01</td>
       <td>6.100000</td>
-      <td>5.445696e-03</td>
+      <td>2.976813e-03</td>
     </tr>
     <tr>
       <th>16</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ7</td>
-      <td>6.200000</td>
-      <td>6.488506e-03</td>
+      <td>EQ2_02</td>
+      <td>6.100000</td>
+      <td>2.976813e-03</td>
     </tr>
     <tr>
       <th>17</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ8</td>
-      <td>6.200000</td>
-      <td>6.488506e-03</td>
+      <td>EQ2_03</td>
+      <td>6.100000</td>
+      <td>2.976813e-03</td>
     </tr>
     <tr>
       <th>18</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ9</td>
-      <td>6.300000</td>
-      <td>3.436002e-03</td>
+      <td>EQ2_04</td>
+      <td>6.100000</td>
+      <td>2.976813e-03</td>
     </tr>
     <tr>
       <th>19</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ10</td>
-      <td>6.300000</td>
-      <td>3.436002e-03</td>
+      <td>fault2</td>
+      <td>EQ2_05</td>
+      <td>6.100000</td>
+      <td>4.429839e-03</td>
     </tr>
     <tr>
       <th>20</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ11</td>
-      <td>6.300000</td>
-      <td>3.436002e-03</td>
+      <td>EQ3_01</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
     </tr>
     <tr>
       <th>21</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ12</td>
-      <td>6.400000</td>
-      <td>4.093970e-03</td>
+      <td>EQ3_02</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
     </tr>
     <tr>
       <th>22</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ13</td>
-      <td>6.400000</td>
-      <td>4.093970e-03</td>
+      <td>EQ3_03</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
     </tr>
     <tr>
       <th>23</th>
       <td>EQ</td>
-      <td>fault2</td>
-      <td>EQ14</td>
-      <td>6.500000</td>
-      <td>3.251956e-03</td>
+      <td>fault1</td>
+      <td>EQ3_04</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
     </tr>
     <tr>
       <th>24</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ15</td>
-      <td>6.500000</td>
-      <td>3.251956e-03</td>
+      <td>fault2</td>
+      <td>EQ3_05</td>
+      <td>6.200000</td>
+      <td>3.518746e-03</td>
     </tr>
     <tr>
       <th>25</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ16</td>
-      <td>6.600000</td>
-      <td>5.166241e-03</td>
+      <td>EQ4_01</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
     </tr>
     <tr>
       <th>26</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ17</td>
-      <td>6.700000</td>
-      <td>4.103691e-03</td>
+      <td>EQ4_02</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
     </tr>
     <tr>
       <th>27</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ18</td>
-      <td>6.800000</td>
-      <td>3.259678e-03</td>
+      <td>EQ4_03</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
     </tr>
     <tr>
       <th>28</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ19</td>
-      <td>6.900000</td>
-      <td>2.589254e-03</td>
+      <td>EQ4_04</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
     </tr>
     <tr>
       <th>29</th>
       <td>EQ</td>
+      <td>fault2</td>
+      <td>EQ4_05</td>
+      <td>6.300000</td>
+      <td>2.795039e-03</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>EQ</td>
       <td>fault1</td>
-      <td>EQ20</td>
+      <td>EQ5_01</td>
+      <td>6.400000</td>
+      <td>1.989254e-03</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ5_02</td>
+      <td>6.400000</td>
+      <td>1.989254e-03</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ5_03</td>
+      <td>6.400000</td>
+      <td>1.989254e-03</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>EQ</td>
+      <td>fault2</td>
+      <td>EQ5_04</td>
+      <td>6.400000</td>
+      <td>2.220179e-03</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ6_01</td>
+      <td>6.500000</td>
+      <td>1.580121e-03</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ6_02</td>
+      <td>6.500000</td>
+      <td>1.580121e-03</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ6_03</td>
+      <td>6.500000</td>
+      <td>1.580121e-03</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>EQ</td>
+      <td>fault2</td>
+      <td>EQ6_04</td>
+      <td>6.500000</td>
+      <td>1.763551e-03</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ7_01</td>
+      <td>6.600000</td>
+      <td>1.882702e-03</td>
+    </tr>
+    <tr>
+      <th>39</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ7_02</td>
+      <td>6.600000</td>
+      <td>1.882702e-03</td>
+    </tr>
+    <tr>
+      <th>40</th>
+      <td>EQ</td>
+      <td>fault2</td>
+      <td>EQ7_03</td>
+      <td>6.600000</td>
+      <td>1.400838e-03</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ8_01</td>
+      <td>6.700000</td>
+      <td>2.051846e-03</td>
+    </tr>
+    <tr>
+      <th>42</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ8_02</td>
+      <td>6.700000</td>
+      <td>2.051846e-03</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ9_01</td>
+      <td>6.800000</td>
+      <td>3.259678e-03</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ10_01</td>
+      <td>6.900000</td>
+      <td>2.589254e-03</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ11_01</td>
       <td>7.000000</td>
       <td>2.056718e-03</td>
     </tr>
     <tr>
-      <th>30</th>
+      <th>46</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ12_01</td>
+      <td>7.100000</td>
+      <td>1.633709e-03</td>
+    </tr>
+    <tr>
+      <th>47</th>
       <td>TC</td>
       <td>stormtrack1</td>
       <td>TC1</td>
@@ -1408,7 +1542,7 @@
       <td>2.841439e-04</td>
     </tr>
     <tr>
-      <th>31</th>
+      <th>48</th>
       <td>TC</td>
       <td>stormtrack2</td>
       <td>TC2</td>
@@ -1416,7 +1550,7 @@
       <td>1.637893e-04</td>
     </tr>
     <tr>
-      <th>32</th>
+      <th>49</th>
       <td>TC</td>
       <td>stormtrack3</td>
       <td>TC3</td>
@@ -1424,7 +1558,7 @@
       <td>4.064719e-05</td>
     </tr>
     <tr>
-      <th>33</th>
+      <th>50</th>
       <td>TC</td>
       <td>stormtrack4</td>
       <td>TC4</td>
@@ -1432,7 +1566,7 @@
       <td>4.064719e-05</td>
     </tr>
     <tr>
-      <th>34</th>
+      <th>51</th>
       <td>TC</td>
       <td>stormtrack5</td>
       <td>TC5</td>
@@ -1440,7 +1574,7 @@
       <td>3.110718e-05</td>
     </tr>
     <tr>
-      <th>35</th>
+      <th>52</th>
       <td>To</td>
       <td>vortexline1</td>
       <td>To1</td>
@@ -1448,7 +1582,7 @@
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>36</th>
+      <th>53</th>
       <td>To</td>
       <td>vortexline2</td>
       <td>To2</td>
@@ -1456,7 +1590,7 @@
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>37</th>
+      <th>54</th>
       <td>To</td>
       <td>vortexline3</td>
       <td>To3</td>
@@ -1464,7 +1598,7 @@
       <td>4.537519e-05</td>
     </tr>
     <tr>
-      <th>38</th>
+      <th>55</th>
       <td>To</td>
       <td>vortexline4</td>
       <td>To4</td>
@@ -1472,7 +1606,7 @@
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>39</th>
+      <th>56</th>
       <td>To</td>
       <td>vortexline5</td>
       <td>To5</td>
@@ -1480,7 +1614,7 @@
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>40</th>
+      <th>57</th>
       <td>To</td>
       <td>vortexline6</td>
       <td>To6</td>
@@ -1488,7 +1622,7 @@
       <td>5.712399e-06</td>
     </tr>
     <tr>
-      <th>41</th>
+      <th>58</th>
       <td>To</td>
       <td>vortexline7</td>
       <td>To7</td>
@@ -1496,7 +1630,7 @@
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>42</th>
+      <th>59</th>
       <td>To</td>
       <td>vortexline8</td>
       <td>To8</td>
@@ -1504,7 +1638,7 @@
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>43</th>
+      <th>60</th>
       <td>To</td>
       <td>vortexline9</td>
       <td>To9</td>
@@ -1512,7 +1646,7 @@
       <td>7.191484e-07</td>
     </tr>
     <tr>
-      <th>44</th>
+      <th>61</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE1</td>
@@ -1520,7 +1654,7 @@
       <td>7.303024e-07</td>
     </tr>
     <tr>
-      <th>45</th>
+      <th>62</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE2</td>
@@ -1528,7 +1662,7 @@
       <td>3.415881e-07</td>
     </tr>
     <tr>
-      <th>46</th>
+      <th>63</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE3</td>
@@ -1536,7 +1670,7 @@
       <td>1.597728e-07</td>
     </tr>
     <tr>
-      <th>47</th>
+      <th>64</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS1</td>
@@ -1544,7 +1678,7 @@
       <td>2.741867e-03</td>
     </tr>
     <tr>
-      <th>48</th>
+      <th>65</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS2</td>
@@ -1552,7 +1686,7 @@
       <td>1.746819e-05</td>
     </tr>
     <tr>
-      <th>49</th>
+      <th>66</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo1</td>
@@ -1560,7 +1694,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>50</th>
+      <th>67</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo2</td>
@@ -1568,7 +1702,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>51</th>
+      <th>68</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo3</td>
@@ -1576,7 +1710,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>52</th>
+      <th>69</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo4</td>
@@ -1584,7 +1718,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>53</th>
+      <th>70</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo5</td>
@@ -1592,7 +1726,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>54</th>
+      <th>71</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo6</td>
@@ -1600,7 +1734,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>55</th>
+      <th>72</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo7</td>
@@ -1608,7 +1742,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>56</th>
+      <th>73</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo8</td>
@@ -1616,7 +1750,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>57</th>
+      <th>74</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo9</td>
@@ -1624,7 +1758,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>58</th>
+      <th>75</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS1</td>
@@ -1632,7 +1766,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>59</th>
+      <th>76</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS2</td>
@@ -1640,7 +1774,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>60</th>
+      <th>77</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS3</td>
@@ -1648,7 +1782,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>61</th>
+      <th>78</th>
       <td>Ex</td>
       <td>refinery</td>
       <td>Ex_fromCIf</td>
@@ -1656,7 +1790,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>62</th>
+      <th>79</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS1</td>
@@ -1664,7 +1798,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>63</th>
+      <th>80</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS2</td>
@@ -1672,7 +1806,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>64</th>
+      <th>81</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS3</td>
@@ -1680,7 +1814,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>65</th>
+      <th>82</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS1</td>
@@ -1688,7 +1822,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>66</th>
+      <th>83</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS2</td>
@@ -1696,7 +1830,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>67</th>
+      <th>84</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS3</td>
@@ -1704,7 +1838,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>68</th>
+      <th>85</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS4</td>
@@ -1712,7 +1846,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>69</th>
+      <th>86</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS5</td>
@@ -1720,7 +1854,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>70</th>
+      <th>87</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS6</td>
@@ -1728,7 +1862,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>71</th>
+      <th>88</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS7</td>
@@ -1736,7 +1870,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>72</th>
+      <th>89</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS8</td>
@@ -1744,7 +1878,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>73</th>
+      <th>90</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS9</td>
@@ -1752,7 +1886,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>74</th>
+      <th>91</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS1</td>
@@ -1760,7 +1894,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>75</th>
+      <th>92</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS2</td>
@@ -1768,7 +1902,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>76</th>
+      <th>93</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS3</td>
@@ -1776,7 +1910,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>77</th>
+      <th>94</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC1</td>
@@ -1784,7 +1918,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>78</th>
+      <th>95</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC2</td>
@@ -1792,7 +1926,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>79</th>
+      <th>96</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC3</td>
@@ -1800,7 +1934,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>80</th>
+      <th>97</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC4</td>
@@ -1808,7 +1942,7 @@
       <td>NaN</td>
     </tr>
     <tr>
-      <th>81</th>
+      <th>98</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC5</td>
@@ -1825,7 +1959,7 @@
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#print(&#39;total list of modelled events, by evID:&#39;, evtable[&#39;evID&#39;].unique())</span>
 
 <span class="c1">## SELECT EVENTS ##</span>
-<span class="n">evID_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;EQ1&#39;</span><span class="p">,</span><span class="s1">&#39;TC1&#39;</span><span class="p">,</span><span class="s1">&#39;CS_toTo1&#39;</span><span class="p">,</span> <span class="s1">&#39;To1&#39;</span><span class="p">,</span><span class="s1">&#39;Li_fromCS1&#39;</span><span class="p">]</span>
+<span class="n">evID_list</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;EQ7_02&#39;</span><span class="p">,</span><span class="s1">&#39;TC1&#39;</span><span class="p">,</span><span class="s1">&#39;CS_toTo1&#39;</span><span class="p">,</span> <span class="s1">&#39;To1&#39;</span><span class="p">,</span><span class="s1">&#39;Li_fromCS1&#39;</span><span class="p">]</span>
 <span class="c1">#evID_list = evtable[&#39;evID&#39;].values</span>
 <span class="c1">###################</span>
 
@@ -1867,7 +2001,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/7d7ca6848babc3188acf43eca59ba20e8fc1ea39140b8326486436c8febeac40.png" src="../_images/7d7ca6848babc3188acf43eca59ba20e8fc1ea39140b8326486436c8febeac40.png" />
+<img alt="../_images/eab23930234f6be255133d255319eb84c518fde4bc02cbfb214da3c460f9291f.png" src="../_images/eab23930234f6be255133d255319eb84c518fde4bc02cbfb214da3c460f9291f.png" />
 </div>
 </div>
 </section>
@@ -1971,7 +2105,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/ee00cbc00019e6aaedf5a3ee063872a4f00c57fa41307654e7994851593dbdea.png" src="../_images/ee00cbc00019e6aaedf5a3ee063872a4f00c57fa41307654e7994851593dbdea.png" />
+<img alt="../_images/27e7771ff009ca18c0d98b41071ea8993ede15f380a009acc54ddbd5504287dc.png" src="../_images/27e7771ff009ca18c0d98b41071ea8993ede15f380a009acc54ddbd5504287dc.png" />
 </div>
 </div>
 <p><strong>Note:</strong> Observe the <code class="docutils literal notranslate"><span class="pre">TC</span></code> footprint boundary effect (cyclonic eye), which is due to the track artificially starting at <code class="docutils literal notranslate"><span class="pre">grid.xmin</span></code>.</p>
@@ -2187,7 +2321,7 @@ LS_fromRS3 (loaded from cache)
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Computing MDR &amp; Loss: 100%|█████████████████████| 61/61 [00:01&lt;00:00, 44.43it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Computing MDR &amp; Loss: 100%|█████████████████████| 78/78 [00:02&lt;00:00, 31.81it/s]
 </pre></div>
 </div>
 <div class="output text_html"><div>
@@ -2311,184 +2445,337 @@ LS_fromRS3 (loaded from cache)
       <th>10</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ1</td>
+      <td>EQ1_01</td>
       <td>6.000000</td>
-      <td>6.855726e-03</td>
-      <td>8.407242e+06</td>
+      <td>4.996780e-03</td>
+      <td>9.823346e+06</td>
     </tr>
     <tr>
       <th>11</th>
       <td>EQ</td>
-      <td>fault2</td>
-      <td>EQ2</td>
+      <td>fault1</td>
+      <td>EQ1_02</td>
       <td>6.000000</td>
-      <td>6.855726e-03</td>
-      <td>7.353930e+09</td>
+      <td>4.996780e-03</td>
+      <td>2.063941e+06</td>
     </tr>
     <tr>
       <th>12</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ3</td>
+      <td>EQ1_03</td>
       <td>6.000000</td>
-      <td>6.855726e-03</td>
-      <td>1.735134e+05</td>
+      <td>4.996780e-03</td>
+      <td>1.243118e+05</td>
     </tr>
     <tr>
       <th>13</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ4</td>
-      <td>6.100000</td>
-      <td>5.445696e-03</td>
-      <td>3.612260e+05</td>
+      <td>fault2</td>
+      <td>EQ1_04</td>
+      <td>6.000000</td>
+      <td>2.788418e-03</td>
+      <td>1.115353e+10</td>
     </tr>
     <tr>
       <th>14</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ5</td>
-      <td>6.100000</td>
-      <td>5.445696e-03</td>
-      <td>1.032197e+05</td>
+      <td>fault2</td>
+      <td>EQ1_05</td>
+      <td>6.000000</td>
+      <td>2.788418e-03</td>
+      <td>2.108029e+09</td>
     </tr>
     <tr>
       <th>15</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ6</td>
+      <td>EQ2_01</td>
       <td>6.100000</td>
-      <td>5.445696e-03</td>
-      <td>5.868966e+06</td>
+      <td>2.976813e-03</td>
+      <td>1.383406e+07</td>
     </tr>
     <tr>
       <th>16</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ7</td>
-      <td>6.200000</td>
-      <td>6.488506e-03</td>
-      <td>1.866050e+07</td>
+      <td>EQ2_02</td>
+      <td>6.100000</td>
+      <td>2.976813e-03</td>
+      <td>1.231264e+06</td>
     </tr>
     <tr>
       <th>17</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ8</td>
-      <td>6.200000</td>
-      <td>6.488506e-03</td>
-      <td>2.331507e+05</td>
+      <td>EQ2_03</td>
+      <td>6.100000</td>
+      <td>2.976813e-03</td>
+      <td>1.494023e+05</td>
     </tr>
     <tr>
       <th>18</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ9</td>
-      <td>6.300000</td>
-      <td>3.436002e-03</td>
-      <td>2.595636e+07</td>
+      <td>EQ2_04</td>
+      <td>6.100000</td>
+      <td>2.976813e-03</td>
+      <td>5.846032e+04</td>
     </tr>
     <tr>
       <th>19</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ10</td>
-      <td>6.300000</td>
-      <td>3.436002e-03</td>
-      <td>6.388565e+05</td>
+      <td>fault2</td>
+      <td>EQ2_05</td>
+      <td>6.100000</td>
+      <td>4.429839e-03</td>
+      <td>3.389238e+09</td>
     </tr>
     <tr>
       <th>20</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ11</td>
-      <td>6.300000</td>
-      <td>3.436002e-03</td>
-      <td>6.388565e+05</td>
+      <td>EQ3_01</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
+      <td>1.936712e+07</td>
     </tr>
     <tr>
       <th>21</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ12</td>
-      <td>6.400000</td>
-      <td>4.093970e-03</td>
-      <td>2.420586e+06</td>
+      <td>EQ3_02</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
+      <td>9.125506e+05</td>
     </tr>
     <tr>
       <th>22</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ13</td>
-      <td>6.400000</td>
-      <td>4.093970e-03</td>
-      <td>1.922223e+07</td>
+      <td>EQ3_03</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
+      <td>3.022328e+05</td>
     </tr>
     <tr>
       <th>23</th>
       <td>EQ</td>
-      <td>fault2</td>
-      <td>EQ14</td>
-      <td>6.500000</td>
-      <td>3.251956e-03</td>
-      <td>2.608644e+10</td>
+      <td>fault1</td>
+      <td>EQ3_04</td>
+      <td>6.200000</td>
+      <td>2.364566e-03</td>
+      <td>1.115952e+05</td>
     </tr>
     <tr>
       <th>24</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ15</td>
-      <td>6.500000</td>
-      <td>3.251956e-03</td>
-      <td>1.576180e+06</td>
+      <td>fault2</td>
+      <td>EQ3_05</td>
+      <td>6.200000</td>
+      <td>3.518746e-03</td>
+      <td>5.523002e+09</td>
     </tr>
     <tr>
       <th>25</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ16</td>
-      <td>6.600000</td>
-      <td>5.166241e-03</td>
-      <td>3.719422e+07</td>
+      <td>EQ4_01</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
+      <td>2.693387e+07</td>
     </tr>
     <tr>
       <th>26</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ17</td>
-      <td>6.700000</td>
-      <td>4.103691e-03</td>
-      <td>6.402894e+07</td>
+      <td>EQ4_02</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
+      <td>5.361542e+06</td>
     </tr>
     <tr>
       <th>27</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ18</td>
-      <td>6.800000</td>
-      <td>3.259678e-03</td>
-      <td>7.158208e+06</td>
+      <td>EQ4_03</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
+      <td>6.877910e+05</td>
     </tr>
     <tr>
       <th>28</th>
       <td>EQ</td>
       <td>fault1</td>
-      <td>EQ19</td>
-      <td>6.900000</td>
-      <td>2.589254e-03</td>
-      <td>5.777673e+07</td>
+      <td>EQ4_04</td>
+      <td>6.300000</td>
+      <td>1.878242e-03</td>
+      <td>2.102069e+05</td>
     </tr>
     <tr>
       <th>29</th>
       <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ20</td>
-      <td>7.000000</td>
-      <td>2.056718e-03</td>
-      <td>2.195578e+08</td>
+      <td>fault2</td>
+      <td>EQ4_05</td>
+      <td>6.300000</td>
+      <td>2.795039e-03</td>
+      <td>1.370248e+10</td>
     </tr>
     <tr>
       <th>30</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ5_01</td>
+      <td>6.400000</td>
+      <td>1.989254e-03</td>
+      <td>3.721487e+07</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ5_02</td>
+      <td>6.400000</td>
+      <td>1.989254e-03</td>
+      <td>2.852743e+06</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ5_03</td>
+      <td>6.400000</td>
+      <td>1.989254e-03</td>
+      <td>3.902939e+05</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>EQ</td>
+      <td>fault2</td>
+      <td>EQ5_04</td>
+      <td>6.400000</td>
+      <td>2.220179e-03</td>
+      <td>1.816317e+10</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ6_01</td>
+      <td>6.500000</td>
+      <td>1.580121e-03</td>
+      <td>5.107141e+07</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ6_02</td>
+      <td>6.500000</td>
+      <td>1.580121e-03</td>
+      <td>4.933131e+06</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ6_03</td>
+      <td>6.500000</td>
+      <td>1.580121e-03</td>
+      <td>7.769291e+05</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>EQ</td>
+      <td>fault2</td>
+      <td>EQ6_04</td>
+      <td>6.500000</td>
+      <td>1.763551e-03</td>
+      <td>2.608644e+10</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ7_01</td>
+      <td>6.600000</td>
+      <td>1.882702e-03</td>
+      <td>6.965815e+07</td>
+    </tr>
+    <tr>
+      <th>39</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ7_02</td>
+      <td>6.600000</td>
+      <td>1.882702e-03</td>
+      <td>1.629865e+06</td>
+    </tr>
+    <tr>
+      <th>40</th>
+      <td>EQ</td>
+      <td>fault2</td>
+      <td>EQ7_03</td>
+      <td>6.600000</td>
+      <td>1.400838e-03</td>
+      <td>3.408632e+10</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ8_01</td>
+      <td>6.700000</td>
+      <td>2.051846e-03</td>
+      <td>9.442937e+07</td>
+    </tr>
+    <tr>
+      <th>42</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ8_02</td>
+      <td>6.700000</td>
+      <td>2.051846e-03</td>
+      <td>3.267634e+06</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ9_01</td>
+      <td>6.800000</td>
+      <td>3.259678e-03</td>
+      <td>4.175398e+07</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ10_01</td>
+      <td>6.900000</td>
+      <td>2.589254e-03</td>
+      <td>8.516165e+07</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ11_01</td>
+      <td>7.000000</td>
+      <td>2.056718e-03</td>
+      <td>1.729113e+08</td>
+    </tr>
+    <tr>
+      <th>46</th>
+      <td>EQ</td>
+      <td>fault1</td>
+      <td>EQ12_01</td>
+      <td>7.100000</td>
+      <td>1.633709e-03</td>
+      <td>2.908075e+08</td>
+    </tr>
+    <tr>
+      <th>47</th>
       <td>TC</td>
       <td>stormtrack1</td>
       <td>TC1</td>
@@ -2497,7 +2784,7 @@ LS_fromRS3 (loaded from cache)
       <td>4.003226e+10</td>
     </tr>
     <tr>
-      <th>31</th>
+      <th>48</th>
       <td>TC</td>
       <td>stormtrack2</td>
       <td>TC2</td>
@@ -2506,7 +2793,7 @@ LS_fromRS3 (loaded from cache)
       <td>7.559231e+10</td>
     </tr>
     <tr>
-      <th>32</th>
+      <th>49</th>
       <td>TC</td>
       <td>stormtrack3</td>
       <td>TC3</td>
@@ -2515,7 +2802,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.973294e+11</td>
     </tr>
     <tr>
-      <th>33</th>
+      <th>50</th>
       <td>TC</td>
       <td>stormtrack4</td>
       <td>TC4</td>
@@ -2524,7 +2811,7 @@ LS_fromRS3 (loaded from cache)
       <td>3.261860e+11</td>
     </tr>
     <tr>
-      <th>34</th>
+      <th>51</th>
       <td>TC</td>
       <td>stormtrack5</td>
       <td>TC5</td>
@@ -2533,7 +2820,7 @@ LS_fromRS3 (loaded from cache)
       <td>4.358703e+11</td>
     </tr>
     <tr>
-      <th>35</th>
+      <th>52</th>
       <td>To</td>
       <td>vortexline1</td>
       <td>To1</td>
@@ -2542,7 +2829,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>36</th>
+      <th>53</th>
       <td>To</td>
       <td>vortexline2</td>
       <td>To2</td>
@@ -2551,7 +2838,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>37</th>
+      <th>54</th>
       <td>To</td>
       <td>vortexline3</td>
       <td>To3</td>
@@ -2560,7 +2847,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>38</th>
+      <th>55</th>
       <td>To</td>
       <td>vortexline4</td>
       <td>To4</td>
@@ -2569,7 +2856,7 @@ LS_fromRS3 (loaded from cache)
       <td>0.000000e+00</td>
     </tr>
     <tr>
-      <th>39</th>
+      <th>56</th>
       <td>To</td>
       <td>vortexline5</td>
       <td>To5</td>
@@ -2578,7 +2865,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.416740e+10</td>
     </tr>
     <tr>
-      <th>40</th>
+      <th>57</th>
       <td>To</td>
       <td>vortexline6</td>
       <td>To6</td>
@@ -2587,7 +2874,7 @@ LS_fromRS3 (loaded from cache)
       <td>7.348262e+09</td>
     </tr>
     <tr>
-      <th>41</th>
+      <th>58</th>
       <td>To</td>
       <td>vortexline7</td>
       <td>To7</td>
@@ -2596,7 +2883,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.466552e+10</td>
     </tr>
     <tr>
-      <th>42</th>
+      <th>59</th>
       <td>To</td>
       <td>vortexline8</td>
       <td>To8</td>
@@ -2605,7 +2892,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.123567e+10</td>
     </tr>
     <tr>
-      <th>43</th>
+      <th>60</th>
       <td>To</td>
       <td>vortexline9</td>
       <td>To9</td>
@@ -2614,7 +2901,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.714532e+03</td>
     </tr>
     <tr>
-      <th>44</th>
+      <th>61</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE1</td>
@@ -2623,7 +2910,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.086858e-03</td>
     </tr>
     <tr>
-      <th>45</th>
+      <th>62</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE2</td>
@@ -2632,7 +2919,7 @@ LS_fromRS3 (loaded from cache)
       <td>7.510737e+04</td>
     </tr>
     <tr>
-      <th>46</th>
+      <th>63</th>
       <td>VE</td>
       <td>volcano1</td>
       <td>VE3</td>
@@ -2641,7 +2928,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.795838e+09</td>
     </tr>
     <tr>
-      <th>47</th>
+      <th>64</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS1</td>
@@ -2650,7 +2937,7 @@ LS_fromRS3 (loaded from cache)
       <td>5.622653e+10</td>
     </tr>
     <tr>
-      <th>48</th>
+      <th>65</th>
       <td>WS</td>
       <td>atmosphere</td>
       <td>WS2</td>
@@ -2659,7 +2946,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.061373e+11</td>
     </tr>
     <tr>
-      <th>49</th>
+      <th>66</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo1</td>
@@ -2668,7 +2955,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>50</th>
+      <th>67</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo2</td>
@@ -2677,7 +2964,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>51</th>
+      <th>68</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo3</td>
@@ -2686,7 +2973,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>52</th>
+      <th>69</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo4</td>
@@ -2695,7 +2982,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>53</th>
+      <th>70</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo5</td>
@@ -2704,7 +2991,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>54</th>
+      <th>71</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo6</td>
@@ -2713,7 +3000,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>55</th>
+      <th>72</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo7</td>
@@ -2722,7 +3009,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>56</th>
+      <th>73</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo8</td>
@@ -2731,7 +3018,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>57</th>
+      <th>74</th>
       <td>CS</td>
       <td>supercell</td>
       <td>CS_toTo9</td>
@@ -2740,7 +3027,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>58</th>
+      <th>75</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS1</td>
@@ -2749,7 +3036,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>59</th>
+      <th>76</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS2</td>
@@ -2758,7 +3045,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>60</th>
+      <th>77</th>
       <td>RS</td>
       <td>atmosphere</td>
       <td>RS3</td>
@@ -2767,7 +3054,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>61</th>
+      <th>78</th>
       <td>Ex</td>
       <td>refinery</td>
       <td>Ex_fromCIf</td>
@@ -2776,7 +3063,7 @@ LS_fromRS3 (loaded from cache)
       <td>8.849726e+08</td>
     </tr>
     <tr>
-      <th>62</th>
+      <th>79</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS1</td>
@@ -2785,7 +3072,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.658141e+10</td>
     </tr>
     <tr>
-      <th>63</th>
+      <th>80</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS2</td>
@@ -2794,7 +3081,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.659045e+10</td>
     </tr>
     <tr>
-      <th>64</th>
+      <th>81</th>
       <td>FF</td>
       <td>river1</td>
       <td>FF_fromRS3</td>
@@ -2803,7 +3090,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.657892e+10</td>
     </tr>
     <tr>
-      <th>65</th>
+      <th>82</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS1</td>
@@ -2812,7 +3099,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>66</th>
+      <th>83</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS2</td>
@@ -2821,7 +3108,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>67</th>
+      <th>84</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS3</td>
@@ -2830,7 +3117,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>68</th>
+      <th>85</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS4</td>
@@ -2839,7 +3126,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>69</th>
+      <th>86</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS5</td>
@@ -2848,7 +3135,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>70</th>
+      <th>87</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS6</td>
@@ -2857,7 +3144,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>71</th>
+      <th>88</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS7</td>
@@ -2866,7 +3153,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>72</th>
+      <th>89</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS8</td>
@@ -2875,7 +3162,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>73</th>
+      <th>90</th>
       <td>Li</td>
       <td>supercell</td>
       <td>Li_fromCS9</td>
@@ -2884,7 +3171,7 @@ LS_fromRS3 (loaded from cache)
       <td>NaN</td>
     </tr>
     <tr>
-      <th>74</th>
+      <th>91</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS1</td>
@@ -2893,7 +3180,7 @@ LS_fromRS3 (loaded from cache)
       <td>4.649544e+06</td>
     </tr>
     <tr>
-      <th>75</th>
+      <th>92</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS2</td>
@@ -2902,7 +3189,7 @@ LS_fromRS3 (loaded from cache)
       <td>6.470187e+07</td>
     </tr>
     <tr>
-      <th>76</th>
+      <th>93</th>
       <td>LS</td>
       <td>terrain</td>
       <td>LS_fromRS3</td>
@@ -2911,7 +3198,7 @@ LS_fromRS3 (loaded from cache)
       <td>9.727484e+07</td>
     </tr>
     <tr>
-      <th>77</th>
+      <th>94</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC1</td>
@@ -2920,7 +3207,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.612134e+09</td>
     </tr>
     <tr>
-      <th>78</th>
+      <th>95</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC2</td>
@@ -2929,7 +3216,7 @@ LS_fromRS3 (loaded from cache)
       <td>5.392059e+09</td>
     </tr>
     <tr>
-      <th>79</th>
+      <th>96</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC3</td>
@@ -2938,7 +3225,7 @@ LS_fromRS3 (loaded from cache)
       <td>1.264042e+10</td>
     </tr>
     <tr>
-      <th>80</th>
+      <th>97</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC4</td>
@@ -2947,7 +3234,7 @@ LS_fromRS3 (loaded from cache)
       <td>2.948587e+10</td>
     </tr>
     <tr>
-      <th>81</th>
+      <th>98</th>
       <td>SS</td>
       <td>coastline</td>
       <td>SS_fromTC5</td>
@@ -2969,9 +3256,9 @@ LS_fromRS3 (loaded from cache)
 <span class="n">vmax</span> <span class="o">=</span> <span class="mf">.05</span> <span class="o">*</span> <span class="n">mean_bldg_blockValue</span>
 <span class="n">levels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">vmin</span><span class="p">,</span> <span class="n">vmax</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 
-<span class="n">ncols</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">ncols</span> <span class="o">=</span> <span class="mi">5</span>
 <span class="n">nrows</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">nfp</span> <span class="o">/</span> <span class="n">ncols</span><span class="p">))</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">5</span><span class="o">*</span><span class="n">nrows</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">4</span><span class="o">*</span><span class="n">nrows</span><span class="p">))</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>  
 
 <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nfp</span><span class="p">):</span>
@@ -2994,7 +3281,7 @@ LS_fromRS3 (loaded from cache)
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/1cf2b939e1977f37bee383165e07c29dc25e65d07ad789b0e8ac6cc6841a09a6.png" src="../_images/1cf2b939e1977f37bee383165e07c29dc25e65d07ad789b0e8ac6cc6841a09a6.png" />
+<img alt="../_images/5bc95e627208388464b8b2fa4767fd6d74111c414083466fe7f7de4e0ab33b78.png" src="../_images/5bc95e627208388464b8b2fa4767fd6d74111c414083466fe7f7de4e0ab33b78.png" />
 </div>
 </div>
 </section>
@@ -3031,12 +3318,12 @@ LS_fromRS3 (loaded from cache)
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>** from ELT **
-AAL [$ M.]: 351.51218366518975
-VaR_q [$ B.]: 10.778765163242575
-TVaR_q [$ B.]: 117.24834997616469
+AAL [$ M.]: 460.4952598171841
+VaR_q [$ B.]: 14.327423899181666
+TVaR_q [$ B.]: 125.95869251717579
 </pre></div>
 </div>
-<img alt="../_images/d58dcadfe21b8ba79f9953893df4cb9a7463cc75d9b435c86d75e249f1ba173d.png" src="../_images/d58dcadfe21b8ba79f9953893df4cb9a7463cc75d9b435c86d75e249f1ba173d.png" />
+<img alt="../_images/3021c1db1044ab351361b895e88a2ad5a7f797113b5566dfb3adf7a362754fa7.png" src="../_images/3021c1db1044ab351361b895e88a2ad5a7f797113b5566dfb3adf7a362754fa7.png" />
 </div>
 </div>
 </section>
@@ -3060,10 +3347,14 @@ TVaR_q [$ B.]: 117.24834997616469
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">EQcoord</span> <span class="o">=</span> <span class="n">evchar</span><span class="p">[</span><span class="n">GenMR_perils</span><span class="o">.</span><span class="n">get_peril_evID</span><span class="p">(</span><span class="n">evchar</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">])</span> <span class="o">==</span> <span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
 <span class="n">EQi</span> <span class="o">=</span> <span class="n">evtable</span><span class="p">[</span><span class="n">evtable</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;EQ&#39;</span><span class="p">][</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 
+<span class="n">nev</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">EQi</span><span class="p">)</span>
+<span class="n">ncols</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">nrows</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">nev</span> <span class="o">/</span> <span class="n">ncols</span><span class="p">))</span>
+
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;font.size&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;18&#39;</span>
-<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">16</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">nrows</span><span class="p">,</span> <span class="n">ncols</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">5</span><span class="o">*</span><span class="n">ncols</span><span class="p">))</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
-<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sizeDistr</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">][</span><span class="s1">&#39;Nstoch&#39;</span><span class="p">]):</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nev</span><span class="p">):</span>
     <span class="n">EQcoord_evID</span> <span class="o">=</span> <span class="n">EQcoord</span><span class="p">[</span><span class="n">EQcoord</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">EQi</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">xx</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">yy</span><span class="p">,</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">ls</span><span class="o">.</span><span class="n">hillshade</span><span class="p">(</span><span class="n">topoLayer</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">vert_exag</span><span class="o">=</span><span class="mf">.1</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">EQcoord_evID</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">EQcoord_evID</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">&#39;darkred&#39;</span><span class="p">,</span> <span class="n">linewidth</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
@@ -3073,6 +3364,10 @@ TVaR_q [$ B.]: 117.24834997616469
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;$y$ (km)&#39;</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">EQi</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">pad</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">nev</span><span class="p">,</span> <span class="n">nrows</span><span class="o">*</span><span class="n">ncols</span><span class="p">):</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">&#39;off&#39;</span><span class="p">)</span>
+
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">pause</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># to avoid rare case where plot not displayed on notebook</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -3080,7 +3375,7 @@ TVaR_q [$ B.]: 117.24834997616469
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/5632b1fefab0d523657fd10397662965fc39c7036a59d131305574e491ae1a75.png" src="../_images/5632b1fefab0d523657fd10397662965fc39c7036a59d131305574e491ae1a75.png" />
+<img alt="../_images/a38cfa62079fa8974ba5dcf69c1f45e44108a73e89b370e91cde3104d5bd74f1.png" src="../_images/a38cfa62079fa8974ba5dcf69c1f45e44108a73e89b370e91cde3104d5bd74f1.png" />
 </div>
 </div>
 </section>
