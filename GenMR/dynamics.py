@@ -43,10 +43,6 @@ from GenMR import utils as GenMR_utils
 
 
 
-###########################
-## TIME SERIES MODELLING ##
-###########################
-
 def get_consecutive_days(mask):
     '''
     Split a boolean daily mask into runs of consecutive True days.
@@ -65,6 +61,10 @@ def get_consecutive_days(mask):
     list_True = np.split(ind_True, np.where(np.diff(ind_True) > 1)[0] + 1) if len(ind_True) else []
     return list_True
 
+
+#####################
+## EMERGENT PERILS ##
+#####################
 
 ## TEMPERATURE TIME SERIES ##
 def sample_DT_adv_daily(par_HW, rng, Ndays = 365):
@@ -540,6 +540,109 @@ def gen_YET_wfpCatalog_WF(seeds, urbLandLayer, par, rng):
     return (pd.DataFrame(rows, columns = ['simID', 'evID', 't', 'S', 'S_raw']), catalog_fp, np.array(seed_xy, dtype = np.int32))
 
 
+############################
+## PRIMARY EVENT SAMPLING ##
+############################
+
+def sample_seasonal_t(peak_day, kappa, Nevents, Ndays = 365, rng = None):
+    '''
+    Sample event occurrence times (decimal-year fraction) from a von Mises
+    seasonal distribution, for perils without a direct thermodynamic driver
+    in the present framework (TC, WS, CS, To).
+
+    Parameters
+    ----------
+    peak_day : float
+        Day of year (1-365) of peak seasonal occurrence.
+    kappa : float
+        Concentration parameter. kappa=0 -> uniform (no seasonality).
+        Higher kappa -> more sharply peaked season.
+    Nevents : int
+        Number of event times to draw.
+    Ndays : int
+        Days per year, for angle conversion.
+    rng : numpy.random.Generator
+        Random number generator (optional).
+
+    Returns
+    -------
+    t : ndarray of shape (Nevents,)
+        Decimal-year fraction in [0, 1).
+    '''
+    rng = np.random if rng is None else rng
+    mu = 2 * np.pi * (peak_day / Ndays)
+    theta = rng.vonmises(mu, kappa, Nevents)   # in (-pi, pi]
+    theta = np.mod(theta, 2*np.pi)                   # wrap to [0, 2pi)
+    t = theta / (2 * np.pi)
+    return t
+
+def gen_YET_primary(evTable, Nsim, par, rng):
+    '''
+    Generate a Year Event Table (YET) for primary perils.
+
+    Parameters
+    ----------
+    evTable : pandas.DataFrame
+        Event table with columns 'ID', 'evID', 'S' and 'lbd' (annual rate).
+    Nsim : int
+        Number of simulated years.
+    par : dict
+        One entry per primary peril to simulate, {ID: dict} with keys:
+
+        - 'count'  : 'Poisson' or 'negative binomial'
+        - 'phi'    : overdispersion var/mean - 1 (negative binomial only)
+        - 'season' : optional, {'peak_day', 'kappa'}; uniform in time if absent
+    rng : numpy.random.Generator
+        Random number generator (optional).
+
+    Returns
+    -------
+    YET : pandas.DataFrame
+        Columns 'simID' (1 to Nsim), 'evID', 'ID', 't' (fraction of year), 'S'.
+    '''
+    years = np.arange(1, Nsim + 1)
+    out = []
+
+    for peril, p in par.items():
+        sub = evTable[evTable['ID'] == peril]
+        if len(sub) == 0:
+            continue
+        lbd = sub['lbd'].sum()
+
+        # number of events per year
+        if p['count'] == 'Poisson':
+            k = rng.poisson(lbd, Nsim)
+        elif p['count'] == 'negative binomial':
+            k = rng.negative_binomial(lbd / p['phi'], 1 / (1 + p['phi']), Nsim)
+        else:
+            raise ValueError(f"unknown count distribution: {p['count']}")
+        n = int(k.sum())
+
+        # which events
+        # Original explicit inverse-CDF version (same statistics as np.random.choice):
+        # sub_s = sub_evTable.sort_values('lbd').reset_index(drop=True)
+        # EF_norm = sub_s['lbd'].cumsum().values / lbd
+        # u = np.random.random(int(k.sum()))
+        # idx = np.clip(np.searchsorted(EF_norm, u, side='left'), 0, len(sub_s) - 1)
+        # evIDs = sub_s['evID'].values[idx]
+        evIDs = rng.choice(sub['evID'].values, size=n, p=(sub['lbd'] / lbd).values.astype(float))
+
+        # when
+        if 'season' in p:
+            t = sample_seasonal_t(p['season']['peak_day'], p['season']['kappa'], n, rng = rng)
+        else:
+            t = rng.random(n)
+
+        out.append(pd.DataFrame({'simID': np.repeat(years, k), 'evID': evIDs, 'ID': peril, 't': t}))
+
+    YET = pd.concat(out, ignore_index=True)
+    YET['S'] = YET['evID'].map(evTable.set_index('evID')['S'])
+    return YET.sort_values(['simID', 't']).reset_index(drop=True)
+
+
+######################
+## EVENT TRIGGERING ##
+######################
 
 
 
@@ -713,34 +816,7 @@ def gen_YLT(ELT, Nsim, distr_dict, phi_dict = None):
     return YLT
 
 
-def sample_seasonal_t(peak_day, kappa, Nevents, Ndays = 365):
-    '''
-    Sample event occurrence times (decimal-year fraction) from a von Mises
-    seasonal distribution, for perils without a direct thermodynamic driver
-    in the present framework (TC, WS, CS, To).
 
-    Parameters
-    ----------
-    peak_day : float
-        Day of year (1-365) of peak seasonal occurrence.
-    kappa : float
-        Concentration parameter. kappa=0 -> uniform (no seasonality).
-        Higher kappa -> more sharply peaked season.
-    Nevents : int
-        Number of event times to draw.
-    Ndays : int
-        Days per year, for angle conversion.
-
-    Returns
-    -------
-    t : ndarray of shape (Nevents,)
-        Decimal-year fraction in [0, 1).
-    '''
-    mu = 2 * np.pi * (peak_day / Ndays)
-    theta = np.random.vonmises(mu, kappa, Nevents)   # in (-pi, pi]
-    theta = np.mod(theta, 2*np.pi)                   # wrap to [0, 2pi)
-    t = theta / (2 * np.pi)
-    return t
 
 
 
