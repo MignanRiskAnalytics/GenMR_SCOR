@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-22
+:Date: 2026-12-26
 :License: AGPL-3
 """
 
@@ -650,9 +650,28 @@ class EventSetGenerator:
         self.ev_char = pd.DataFrame({'evID': pd.Series(dtype='object'), 'x': pd.Series(dtype=float), 'y': pd.Series(dtype=float)})
         self.srcIDs = []
 
+    def _n_events(self, ID):
+        return int((self.ev_stoch['ID'] == ID).sum())
+
     def generate(self):
+        '''
+        Generate events for the perils listed in both src.par['perils'] and sizeDistr.
+        Special and triggered perils are skipped if their trigger has no event.
+        '''
+        self.ev_stoch = self.ev_stoch.iloc[0:0]       # reset, so that generate() can be re-run
+        self.ev_char = self.ev_char.iloc[0:0]
+        self.srcIDs = []
+        categories = ['primary', 'special', 'emergent', 'triggered']
+
         for ID in self.src.par['perils']:
-            ev_ID = ev_x = ev_y = None
+            if not any(ID in self.sizeDistr.get(c, []) for c in categories):
+                continue                              # peril not modelled
+            if ID == 'CS' and self._n_events('To') == 0:
+                continue
+            if ID in self.sizeDistr.get('triggered', []):
+                trigger = self.sizeDistr[ID]['trigger']
+                if trigger != 'dg' and self._n_events(trigger) == 0:
+                    continue
 
             ## PRIMARY EVENTS ##
             if ID in self.sizeDistr['primary']:
@@ -771,34 +790,6 @@ class EventSetGenerator:
         lbdi = self._transform_cum2noncum(Si_vec, self.sizeDistr[ID]) * wi_vec
         return evID, Si_vec, lbdi
 
-#    def _generate_primary_OLD(self, ID):
-#        N = self.sizeDistr[ID]['Nstoch']
-#        evID = [f"{ID}{i+1}" for i in range(N)]
-#
-#        # Generate size distribution
-#        Si = incrementing(self.sizeDistr[ID]['Smin'], self.sizeDistr[ID]['Smax'], self.sizeDistr[ID]['Sbin'], self.sizeDistr[ID]['Sscale'])
-#
-#        # Weighting logic
-#        Si_vec, wi_vec = self._distribute_sizes(ID, Si)
-#
-#        # Calibration for rate calculation
-#        if self.sizeDistr[ID]['distr'] == 'powerlaw':
-#            if 'a' not in self.sizeDistr[ID]:
-#                rescaled = self.src.par['grid_A_km2'] / self.utils.fetch_A0(self.sizeDistr[ID]['region'])
-#                self.sizeDistr[ID]['a'] = self.sizeDistr[ID]['a0'] + np.log10(rescaled)
-#        if self.sizeDistr[ID]['distr'] == 'exponential':
-#            if 'a' not in self.sizeDistr[ID]:
-#                rescaled = self.src.par['grid_A_km2'] / self.utils.fetch_A0(self.sizeDistr[ID]['region'])
-#                self.sizeDistr[ID]['a'] = self.sizeDistr[ID]['a0'] + np.log10(rescaled)
-#            if 'Lbdmin' not in self.sizeDistr[ID]:
-#        if self.sizeDistr[ID]['distr'] == 'GPD':
-#                rescaled = self.src.par['grid_A_km2'] / self.utils.fetch_A0(self.sizeDistr[ID]['region'])
-#                self.sizeDistr[ID]['Lbdmin'] = self.sizeDistr[ID]['Lbdmin0'] * rescaled
-#
-#        # Calculate weighted event rates
-#        lbdi = self._transform_cum2noncum(Si_vec, self.sizeDistr[ID]) * wi_vec
-#        return evID, Si_vec, lbdi
-
     def _generate_secondary(self, ID):
         trigger = self.sizeDistr[ID]['trigger']
         if ID == 'Ex':
@@ -807,8 +798,8 @@ class EventSetGenerator:
             Si_vec = np.array([self.sizeDistr[ID]['S']])
             lbdi = np.array([np.nan])
         else:
-            N = self.sizeDistr[trigger]['Nstoch']
-            ID_trigger = np.repeat(ID, self.sizeDistr[trigger]['Nstoch'])
+            N = self._n_events(trigger)
+            ID_trigger = np.repeat(ID, N)
             evID = [f"{ID}_from{trigger}{i+1}" for i in range(N)]
             Si_vec = np.repeat(np.nan, N)
             lbdi = np.repeat(np.nan, N)
@@ -906,20 +897,15 @@ class EventSetGenerator:
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['RS']['object'], self.sizeDistr['RS']['Nstoch']))
 
         elif ID == 'FF':
-            trigger = self.sizeDistr[ID]['trigger']
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.FF_char['srcID'], self.sizeDistr[trigger]['Nstoch']))
+            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.FF_char['srcID'], len(evID)))
         elif ID == 'Li':
-            trigger = self.sizeDistr[ID]['trigger']
             Si_CS = self.ev_stoch[self.ev_stoch['ID'] == 'CS']['S'].values
             pointSet_coord = self._get_LipointSet(evID, Si_CS)
             ev_ID, ev_x, ev_y = pointSet_coord['evID'], pointSet_coord['x'], pointSet_coord['y']
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['Li']['object'], self.sizeDistr[trigger]['Nstoch']))
-        elif ID == 'LS':
-            trigger = self.sizeDistr[ID]['trigger']
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['LS']['object'], self.sizeDistr[trigger]['Nstoch']))
-        elif ID == 'SS':
-            trigger = self.sizeDistr[ID]['trigger']
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['SS']['object'], self.sizeDistr[trigger]['Nstoch']))
+            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['Li']['object'], len(evID)))
+        elif ID in ['LS', 'SS', 'Dr', 'HW', 'PI', 'WF']:
+            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par[ID]['object'], len(evID)))
+
         elif ID == 'Ex':
             ev_ID, ev_x, ev_y = np.array(['Ex_fromCIf']), np.array([self.src.par['Ex']['x']]), np.array([self.src.par['Ex']['y']])
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['Ex']['object'], 1))
