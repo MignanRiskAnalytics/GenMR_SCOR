@@ -670,7 +670,8 @@ class EventSetGenerator:
                 continue
             if ID in self.sizeDistr.get('triggered', []):
                 trigger = self.sizeDistr[ID]['trigger']
-                if trigger != 'dg' and self._n_events(trigger) == 0:
+                triggers = [trigger] if isinstance(trigger, str) else trigger
+                if trigger != 'dg' and sum(self._n_events(tr) for tr in triggers) == 0:
                     continue
 
             ## PRIMARY EVENTS ##
@@ -798,11 +799,21 @@ class EventSetGenerator:
             Si_vec = np.array([self.sizeDistr[ID]['S']])
             lbdi = np.array([np.nan])
         else:
-            N = self._n_events(trigger)
+            triggers = [trigger] if isinstance(trigger, str) else list(trigger)
+            evID = []
+            for tr in triggers:
+                if tr == 'EQ':                        # keep the EQ evID, needed to find its footprint
+                    names = self.ev_stoch.loc[self.ev_stoch['ID'] == tr, 'evID']
+                else:
+                    names = [f"{tr}{i+1}" for i in range(self._n_events(tr))]
+                evID += [f"{ID}_from{name}" for name in names]
+            if ID == 'LS' and {'RS', 'EQ'} <= set(triggers):     # compound: RS before EQ
+                evID += [f"LS_from{eq}_RS{i+1}" for eq in self.ev_stoch.loc[self.ev_stoch['ID'] == 'EQ', 'evID']
+                         for i in range(self._n_events('RS'))]
+            N = len(evID)
             ID_trigger = np.repeat(ID, N)
-            evID = [f"{ID}_from{trigger}{i+1}" for i in range(N)]
             Si_vec = np.repeat(np.nan, N)
-            lbdi = np.repeat(np.nan, N)
+            lbdi = np.repeat(np.nan, N)        
         return ID_trigger, evID, Si_vec, lbdi
 
 
@@ -2192,6 +2203,8 @@ class HazardFootprintGenerator:
         for ID in self.src.par['perils']:
             indperil = np.where(self.stochset['ID'] == ID)[0]
             Nev_peril = len(indperil)
+            if Nev_peril == 0:          # peril not in the event table
+                continue
             print(ID, end='... ')
 
             if ID == 'AI':
@@ -2988,12 +3001,13 @@ class DynamicHazardFootprintGenerator:
     urbLandLayer : class
         Environmental layer object representing urban land-use
     '''
-    def __init__(self, stochset, src, soilLayer, urbLandLayer):
+    def __init__(self, stochset, src, soilLayer, urbLandLayer, catalog_hazFp_trigger = None):
         self.stochset = stochset
         self.src = src
         self.soil = soilLayer
         self.urb = urbLandLayer
         self.grid = urbLandLayer.grid
+        self.hazFp_trigger = catalog_hazFp_trigger   # EQ PGA footprints, needed for LS from EQ
         self.catalog_hazFootprints = {}
         self.cache_dir = 'io/cache_dynHazFootprints'
         os.makedirs(self.cache_dir, exist_ok = True)
@@ -3047,7 +3061,6 @@ class DynamicHazardFootprintGenerator:
 
 
     def _run_LS(self, indperil, Nev_peril):
-        pattern = re.compile(r'RS(\d+)')
         movie = {'create': False}
         for i in range(Nev_peril):
             evID = self.stochset['evID'][indperil].values[i]
@@ -3055,15 +3068,18 @@ class DynamicHazardFootprintGenerator:
 
             if os.path.exists(cache_file) and not self.force_recompute:
                 self.catalog_hazFootprints[evID] = np.load(cache_file)
-                print(f'{evID} (loaded from cache)')
+                print(f'\r{evID:<25}loaded from cache'.ljust(60), end = '', flush = True)
             else:
-                print(f'{evID} (computing)')
-                evID_trigger = re.search(pattern, evID).group()
-                        
-                S_trigger = self.stochset['S'][self.stochset['evID'] == evID_trigger].values[0]
-                wetness = GenMR_env.calc_wetness_LS(self.soil.h, S_trigger, self.soil.par)
-
-                LS_CA = CellularAutomaton_LS(self.soil, wetness, movie)
+                EQ = re.search(r'EQ\d+(_\d+)?', evID)
+                RS = re.search(r'RS\d+', evID)
+                # no RS: 0 mm of rain, i.e. initial soil water only (theta0 <= theta_fc => no water table)
+                S_RS = self.stochset['S'][self.stochset['evID'] == RS.group()].values[0] if RS else 0.
+                wetness = GenMR_env.calc_wetness_LS(self.soil.h, S_RS, self.soil.par)
+                if EQ:
+                    LS_CA = CellularAutomaton_LS(self.soil, wetness, movie, trigger = 'EQ', amax = self.hazFp_trigger[EQ.group()])
+                else:
+                    LS_CA = CellularAutomaton_LS(self.soil, wetness, movie)
+                LS_CA.label = f'{evID:<25}'
                 LS_CA.run()
 
                 LS_footprint_hmax = LS_CA.result()                    
@@ -3364,7 +3380,8 @@ class CellularAutomaton_LS:
         if self.k > self.kmax:
             raise StopIteration
 
-        print(f'\riteration {self.k} / {self.kmax}', end = '', flush = True)
+#        print(f'\riteration {self.k} / {self.kmax}', end = '', flush = True)
+        print(f'\r{getattr(self, "label", "")}iteration {self.k} / {self.kmax}'.ljust(60), end = '', flush = True)
 
         LS_footprint = self.LS_footprint
         h  = self.h
