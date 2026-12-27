@@ -17,6 +17,8 @@
       <script src="../_static/documentation_options.js?v=58fbf978"></script>
       <script src="../_static/doctools.js?v=9a2dae69"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -492,13 +494,14 @@
 <li class="toctree-l4"><a class="reference internal" href="#wf-ignition-hw-wf-footprint-generation">1.1.2. WF ignition &amp; [HW, WF] footprint generation</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#simulation-of-primary-secondary-events">1.2. Simulation of primary &amp; secondary events</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#primary-event-sampling">1.2.1. Primary event sampling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#secondary-event-sampling">1.2.2. Secondary event sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simulation-of-primary-events">1.2. Simulation of primary events</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simulation-of-triggered-events">1.3. Simulation of triggered events</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#geological-peril-triggering-eq-eq-eq-rs-eq-rs-ls">1.3.1. Geological peril triggering: EQ → EQ,  (EQ, RS, EQ+RS) → LS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tropical-cyclone-as-trigger">1.3.2. Tropical cyclone as trigger</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#simulation-of-event-damage-damage-amplification-in-critical-infrastructures">1.3. Simulation of event damage &amp; damage amplification in critical infrastructures</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#id1">1.3.1.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#simulation-of-event-damage-damage-amplification-in-critical-infrastructures">1.4. Simulation of event damage &amp; damage amplification in critical infrastructures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#triggering-of-industrial-explosion-ex-by-other-events">1.4.1. Triggering of industrial explosion (<code class="docutils literal notranslate"><span class="pre">Ex</span></code>) by other events</a></li>
 </ul>
 </li>
 </ul>
@@ -552,6 +555,159 @@
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>A tutorial on catastrophe dynamics, demonstrating how to model temporal event occurrence, chains of events, and their cascading impacts within the GenMR framework.</p>
 <p>⚠️ <strong>WORK IN PROGRESS — Please revisit later.</strong> This section is currently under active development and is not yet ready for end users.</p>
+<br>
+<center><small><b>Tab. 1.</b> Compound processes modelled in Tutorial 3.</small></center>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>ID</p></th>
+<th class="head text-left"><p>Peril compounding</p></th>
+<th class="head text-left"><p>Driver or trigger</p></th>
+<th class="head text-left"><p>Dynamic link</p></th>
+<th class="head text-left"><p>Occurrence model</p></th>
+<th class="head text-left"><p>Sec.</p></th>
+<th class="head text-left"><p>Status<sup>‡</sup></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>EMERGENT</strong></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">HW</span></code></p></td>
+<td class="text-left"><p>Heatwave</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code></p></td>
+<td class="text-left"><p>Daily temperature <span class="math notranslate nohighlight">\(T\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span> above threshold</p></td>
+<td class="text-left"><p>1.1.1</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RS</span></code></p></td>
+<td class="text-left"><p>Rainstorm</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span>, ascent days, precipitation <span class="math notranslate nohighlight">\(P\)</span></p></td>
+<td class="text-left"><p>Rain column over <span class="math notranslate nohighlight">\(\Delta t\)</span></p></td>
+<td class="text-left"><p>1.1.1</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Dr</span></code></p></td>
+<td class="text-left"><p>Drought</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code>, <code class="docutils literal notranslate"><span class="pre">soil</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span>, <span class="math notranslate nohighlight">\(P\)</span> → root-zone soil water</p></td>
+<td class="text-left"><p>Soil water below threshold</p></td>
+<td class="text-left"><p>1.1.1</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WF</span></code></p></td>
+<td class="text-left"><p>Wildfire</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code>, <code class="docutils literal notranslate"><span class="pre">soil</span></code>, <code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span> and soil water → ignition and spread</p></td>
+<td class="text-left"><p>Conditional probability</p></td>
+<td class="text-left"><p>1.1.2</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>PRIMARY</strong></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">EQ</span></code></p></td>
+<td class="text-left"><p>Earthquake (mainshock)</p></td>
+<td class="text-left"><p>None</p></td>
+<td class="text-left"><p>Purely statistical</p></td>
+<td class="text-left"><p>Poisson, uniform <span class="math notranslate nohighlight">\(t\)</span></p></td>
+<td class="text-left"><p>1.2</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TC</span></code></p></td>
+<td class="text-left"><p>Tropical cyclone</p></td>
+<td class="text-left"><p>None</p></td>
+<td class="text-left"><p>Purely statistical</p></td>
+<td class="text-left"><p>Neg. binomial, seasonal</p></td>
+<td class="text-left"><p>1.2</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>TRIGGERED</strong> (geological)</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">EQ</span></code></p></td>
+<td class="text-left"><p>Earthquake (aftershock)</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">EQ</span></code></p></td>
+<td class="text-left"><p>Coulomb stress transfer (simplified)</p></td>
+<td class="text-left"><p>Conditional probability</p></td>
+<td class="text-left"><p>1.3.1</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LS</span></code></p></td>
+<td class="text-left"><p>Landslide</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RS</span></code></p></td>
+<td class="text-left"><p>Soil wetness → slope instability</p></td>
+<td class="text-left"><p>One per <code class="docutils literal notranslate"><span class="pre">RS</span></code></p></td>
+<td class="text-left"><p>1.3.1</p></td>
+<td class="text-left"><p>◐</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LS</span></code></p></td>
+<td class="text-left"><p>Landslide</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">EQ</span></code></p></td>
+<td class="text-left"><p>PGA → Newmark displacement</p></td>
+<td class="text-left"><p>One per <code class="docutils literal notranslate"><span class="pre">EQ</span></code></p></td>
+<td class="text-left"><p>1.3.1</p></td>
+<td class="text-left"><p>◐</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LS</span></code></p></td>
+<td class="text-left"><p>Landslide</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">EQ</span></code> after <code class="docutils literal notranslate"><span class="pre">RS</span></code></p></td>
+<td class="text-left"><p>Residual water table and PGA</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RS</span></code> within drainage window</p></td>
+<td class="text-left"><p>1.3.1</p></td>
+<td class="text-left"><p>◐</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>TRIGGERED</strong> (other natural)</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">SS</span></code></p></td>
+<td class="text-left"><p>Storm surge</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TC</span></code></p></td>
+<td class="text-left"><p>Wind → surge</p></td>
+<td class="text-left"><p>One per <code class="docutils literal notranslate"><span class="pre">TC</span></code></p></td>
+<td class="text-left"><p>1.3.2</p></td>
+<td class="text-left"><p><span style="color: orange">✗</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>TRIGGERED</strong> (critical infrastructure)</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Ex</span></code></p></td>
+<td class="text-left"><p>Explosion</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dg</span></code></p></td>
+<td class="text-left"><p>Damage from other perils</p></td>
+<td class="text-left"><p>MDR above threshold</p></td>
+<td class="text-left"><p>1.4.x</p></td>
+<td class="text-left"><p><span style="color: orange">✗</span></p></td>
+</tr>
+</tbody>
+</table>
+<p><small><sup>‡</sup> <span style="color: green">✓</span> implemented, ◐ in progress, <span style="color: orange">✗</span> planned.</small></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -629,7 +785,7 @@
 <p>TO DEVELOP</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># main parameters </span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## main parameters ##</span>
 
 <span class="n">Nsim</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">1e6</span><span class="p">)</span>                <span class="c1"># Number of 1-year simulations</span>
 <span class="n">rdm_seed</span> <span class="o">=</span> <span class="mi">1</span>
@@ -1226,10 +1382,8 @@ WF  3.48  5.26  0.93   NaN
 </div>
 </section>
 </section>
-<section id="simulation-of-primary-secondary-events">
-<h3>1.2. Simulation of primary &amp; secondary events<a class="headerlink" href="#simulation-of-primary-secondary-events" title="Link to this heading"></a></h3>
-<section id="primary-event-sampling">
-<h4>1.2.1. Primary event sampling<a class="headerlink" href="#primary-event-sampling" title="Link to this heading"></a></h4>
+<section id="simulation-of-primary-events">
+<h3>1.2. Simulation of primary events<a class="headerlink" href="#simulation-of-primary-events" title="Link to this heading"></a></h3>
 <p>⚠️ <strong>WORK IN PROGRESS</strong> - More perils to be added later.</p>
 <p><code class="docutils literal notranslate"><span class="pre">sizeDistr</span></code> includes the final size distribution parameterisation for compound event modelling, while the version from Tutorial 2 was only for illustration purposes (with less events sampled).</p>
 <div class="cell docutils container">
@@ -1241,8 +1395,8 @@ WF  3.48  5.26  0.93   NaN
     <span class="c1"># WARNING: all src.par[&#39;perils&#39;] modelled, do not remove perils below if listed in src.par[&#39;perils&#39;]</span>
     <span class="s1">&#39;primary&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">,</span> <span class="s1">&#39;TC&#39;</span><span class="p">],</span>
     <span class="s1">&#39;special&#39;</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s1">&#39;emergent&#39;</span><span class="p">:</span> <span class="p">[],</span>
-    <span class="s1">&#39;triggered&#39;</span><span class="p">:</span> <span class="p">[],</span>
+    <span class="s1">&#39;emergent&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;triggered&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">],</span>
     
     <span class="c1">####################</span>
     <span class="c1">## primary perils ##</span>
@@ -1264,84 +1418,101 @@ WF  3.48  5.26  0.93   NaN
         <span class="s1">&#39;calibration_source&#39;</span><span class="p">:</span> <span class="s1">&#39;IBTrACS&#39;</span><span class="p">,</span>
         <span class="s1">&#39;reference&#39;</span><span class="p">:</span> <span class="s1">&#39;to_add&#39;</span>
     <span class="p">},</span>
+
+    <span class="c1">#####################</span>
+    <span class="c1">## emergent perils ##</span>
+    <span class="c1">#####################</span>
+    <span class="s1">&#39;RS&#39;</span><span class="p">:{</span>
+        <span class="s1">&#39;Nstoch&#39;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">][</span><span class="s1">&#39;Si_mm&#39;</span><span class="p">])</span>        
+    <span class="p">},</span>
+
+    <span class="c1">######################</span>
+    <span class="c1">## secondary perils ##</span>
+    <span class="c1">######################</span>
+    <span class="s1">&#39;LS&#39;</span><span class="p">:{</span><span class="s1">&#39;trigger&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">,</span><span class="s1">&#39;RS&#39;</span><span class="p">]},</span>
+<span class="c1">#    &#39;SS&#39;:{&#39;trigger&#39;: [&#39;TC&#39;]},</span>
+
 <span class="p">}</span>
 
 <span class="n">eventSet</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">EventSetGenerator</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">sizeDistr</span><span class="p">,</span> <span class="n">GenMR_utils</span><span class="p">)</span>
 <span class="n">evtable</span><span class="p">,</span> <span class="n">evchar</span> <span class="o">=</span> <span class="n">eventSet</span><span class="o">.</span><span class="n">generate</span><span class="p">()</span>
-<span class="n">evtable</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+<span class="n">evtable</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>ID</th>
-      <th>srcID</th>
-      <th>evID</th>
-      <th>S</th>
-      <th>lbd</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ1_1</td>
-      <td>6.0</td>
-      <td>0.000187</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ1_2</td>
-      <td>6.0</td>
-      <td>0.000187</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ1_3</td>
-      <td>6.0</td>
-      <td>0.000187</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ1_4</td>
-      <td>6.0</td>
-      <td>0.000187</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>EQ</td>
-      <td>fault1</td>
-      <td>EQ1_5</td>
-      <td>6.0</td>
-      <td>0.000187</td>
-    </tr>
-  </tbody>
-</table>
-</div></div></div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([&#39;EQ1_1&#39;, &#39;EQ1_2&#39;, &#39;EQ1_3&#39;, &#39;EQ1_4&#39;, &#39;EQ1_5&#39;, &#39;EQ1_6&#39;, &#39;EQ1_7&#39;,
+       &#39;EQ1_8&#39;, &#39;EQ1_9&#39;, &#39;EQ1_10&#39;, &#39;EQ1_11&#39;, &#39;EQ2_1&#39;, &#39;EQ2_2&#39;, &#39;EQ2_3&#39;,
+       &#39;EQ2_4&#39;, &#39;EQ2_5&#39;, &#39;EQ2_6&#39;, &#39;EQ2_7&#39;, &#39;EQ2_8&#39;, &#39;EQ3_1&#39;, &#39;EQ3_2&#39;,
+       &#39;EQ3_3&#39;, &#39;EQ3_4&#39;, &#39;EQ3_5&#39;, &#39;EQ3_6&#39;, &#39;EQ3_7&#39;, &#39;EQ4_1&#39;, &#39;EQ4_2&#39;,
+       &#39;EQ4_3&#39;, &#39;EQ4_4&#39;, &#39;EQ4_5&#39;, &#39;EQ5_1&#39;, &#39;EQ5_2&#39;, &#39;EQ5_3&#39;, &#39;EQ5_4&#39;,
+       &#39;EQ6_1&#39;, &#39;EQ6_2&#39;, &#39;EQ6_3&#39;, &#39;EQ6_4&#39;, &#39;EQ7_1&#39;, &#39;EQ7_2&#39;, &#39;EQ7_3&#39;,
+       &#39;EQ8_1&#39;, &#39;EQ8_2&#39;, &#39;EQ9_1&#39;, &#39;EQ10_1&#39;, &#39;EQ11_1&#39;, &#39;EQ12_1&#39;, &#39;TC1&#39;,
+       &#39;TC2&#39;, &#39;TC3&#39;, &#39;TC4&#39;, &#39;TC5&#39;, &#39;RS1&#39;, &#39;RS2&#39;, &#39;RS3&#39;, &#39;LS_fromEQ1_1&#39;,
+       &#39;LS_fromEQ1_2&#39;, &#39;LS_fromEQ1_3&#39;, &#39;LS_fromEQ1_4&#39;, &#39;LS_fromEQ1_5&#39;,
+       &#39;LS_fromEQ1_6&#39;, &#39;LS_fromEQ1_7&#39;, &#39;LS_fromEQ1_8&#39;, &#39;LS_fromEQ1_9&#39;,
+       &#39;LS_fromEQ1_10&#39;, &#39;LS_fromEQ1_11&#39;, &#39;LS_fromEQ2_1&#39;, &#39;LS_fromEQ2_2&#39;,
+       &#39;LS_fromEQ2_3&#39;, &#39;LS_fromEQ2_4&#39;, &#39;LS_fromEQ2_5&#39;, &#39;LS_fromEQ2_6&#39;,
+       &#39;LS_fromEQ2_7&#39;, &#39;LS_fromEQ2_8&#39;, &#39;LS_fromEQ3_1&#39;, &#39;LS_fromEQ3_2&#39;,
+       &#39;LS_fromEQ3_3&#39;, &#39;LS_fromEQ3_4&#39;, &#39;LS_fromEQ3_5&#39;, &#39;LS_fromEQ3_6&#39;,
+       &#39;LS_fromEQ3_7&#39;, &#39;LS_fromEQ4_1&#39;, &#39;LS_fromEQ4_2&#39;, &#39;LS_fromEQ4_3&#39;,
+       &#39;LS_fromEQ4_4&#39;, &#39;LS_fromEQ4_5&#39;, &#39;LS_fromEQ5_1&#39;, &#39;LS_fromEQ5_2&#39;,
+       &#39;LS_fromEQ5_3&#39;, &#39;LS_fromEQ5_4&#39;, &#39;LS_fromEQ6_1&#39;, &#39;LS_fromEQ6_2&#39;,
+       &#39;LS_fromEQ6_3&#39;, &#39;LS_fromEQ6_4&#39;, &#39;LS_fromEQ7_1&#39;, &#39;LS_fromEQ7_2&#39;,
+       &#39;LS_fromEQ7_3&#39;, &#39;LS_fromEQ8_1&#39;, &#39;LS_fromEQ8_2&#39;, &#39;LS_fromEQ9_1&#39;,
+       &#39;LS_fromEQ10_1&#39;, &#39;LS_fromEQ11_1&#39;, &#39;LS_fromEQ12_1&#39;, &#39;LS_fromRS1&#39;,
+       &#39;LS_fromRS2&#39;, &#39;LS_fromRS3&#39;, &#39;LS_fromEQ1_1_RS1&#39;, &#39;LS_fromEQ1_1_RS2&#39;,
+       &#39;LS_fromEQ1_1_RS3&#39;, &#39;LS_fromEQ1_2_RS1&#39;, &#39;LS_fromEQ1_2_RS2&#39;,
+       &#39;LS_fromEQ1_2_RS3&#39;, &#39;LS_fromEQ1_3_RS1&#39;, &#39;LS_fromEQ1_3_RS2&#39;,
+       &#39;LS_fromEQ1_3_RS3&#39;, &#39;LS_fromEQ1_4_RS1&#39;, &#39;LS_fromEQ1_4_RS2&#39;,
+       &#39;LS_fromEQ1_4_RS3&#39;, &#39;LS_fromEQ1_5_RS1&#39;, &#39;LS_fromEQ1_5_RS2&#39;,
+       &#39;LS_fromEQ1_5_RS3&#39;, &#39;LS_fromEQ1_6_RS1&#39;, &#39;LS_fromEQ1_6_RS2&#39;,
+       &#39;LS_fromEQ1_6_RS3&#39;, &#39;LS_fromEQ1_7_RS1&#39;, &#39;LS_fromEQ1_7_RS2&#39;,
+       &#39;LS_fromEQ1_7_RS3&#39;, &#39;LS_fromEQ1_8_RS1&#39;, &#39;LS_fromEQ1_8_RS2&#39;,
+       &#39;LS_fromEQ1_8_RS3&#39;, &#39;LS_fromEQ1_9_RS1&#39;, &#39;LS_fromEQ1_9_RS2&#39;,
+       &#39;LS_fromEQ1_9_RS3&#39;, &#39;LS_fromEQ1_10_RS1&#39;, &#39;LS_fromEQ1_10_RS2&#39;,
+       &#39;LS_fromEQ1_10_RS3&#39;, &#39;LS_fromEQ1_11_RS1&#39;, &#39;LS_fromEQ1_11_RS2&#39;,
+       &#39;LS_fromEQ1_11_RS3&#39;, &#39;LS_fromEQ2_1_RS1&#39;, &#39;LS_fromEQ2_1_RS2&#39;,
+       &#39;LS_fromEQ2_1_RS3&#39;, &#39;LS_fromEQ2_2_RS1&#39;, &#39;LS_fromEQ2_2_RS2&#39;,
+       &#39;LS_fromEQ2_2_RS3&#39;, &#39;LS_fromEQ2_3_RS1&#39;, &#39;LS_fromEQ2_3_RS2&#39;,
+       &#39;LS_fromEQ2_3_RS3&#39;, &#39;LS_fromEQ2_4_RS1&#39;, &#39;LS_fromEQ2_4_RS2&#39;,
+       &#39;LS_fromEQ2_4_RS3&#39;, &#39;LS_fromEQ2_5_RS1&#39;, &#39;LS_fromEQ2_5_RS2&#39;,
+       &#39;LS_fromEQ2_5_RS3&#39;, &#39;LS_fromEQ2_6_RS1&#39;, &#39;LS_fromEQ2_6_RS2&#39;,
+       &#39;LS_fromEQ2_6_RS3&#39;, &#39;LS_fromEQ2_7_RS1&#39;, &#39;LS_fromEQ2_7_RS2&#39;,
+       &#39;LS_fromEQ2_7_RS3&#39;, &#39;LS_fromEQ2_8_RS1&#39;, &#39;LS_fromEQ2_8_RS2&#39;,
+       &#39;LS_fromEQ2_8_RS3&#39;, &#39;LS_fromEQ3_1_RS1&#39;, &#39;LS_fromEQ3_1_RS2&#39;,
+       &#39;LS_fromEQ3_1_RS3&#39;, &#39;LS_fromEQ3_2_RS1&#39;, &#39;LS_fromEQ3_2_RS2&#39;,
+       &#39;LS_fromEQ3_2_RS3&#39;, &#39;LS_fromEQ3_3_RS1&#39;, &#39;LS_fromEQ3_3_RS2&#39;,
+       &#39;LS_fromEQ3_3_RS3&#39;, &#39;LS_fromEQ3_4_RS1&#39;, &#39;LS_fromEQ3_4_RS2&#39;,
+       &#39;LS_fromEQ3_4_RS3&#39;, &#39;LS_fromEQ3_5_RS1&#39;, &#39;LS_fromEQ3_5_RS2&#39;,
+       &#39;LS_fromEQ3_5_RS3&#39;, &#39;LS_fromEQ3_6_RS1&#39;, &#39;LS_fromEQ3_6_RS2&#39;,
+       &#39;LS_fromEQ3_6_RS3&#39;, &#39;LS_fromEQ3_7_RS1&#39;, &#39;LS_fromEQ3_7_RS2&#39;,
+       &#39;LS_fromEQ3_7_RS3&#39;, &#39;LS_fromEQ4_1_RS1&#39;, &#39;LS_fromEQ4_1_RS2&#39;,
+       &#39;LS_fromEQ4_1_RS3&#39;, &#39;LS_fromEQ4_2_RS1&#39;, &#39;LS_fromEQ4_2_RS2&#39;,
+       &#39;LS_fromEQ4_2_RS3&#39;, &#39;LS_fromEQ4_3_RS1&#39;, &#39;LS_fromEQ4_3_RS2&#39;,
+       &#39;LS_fromEQ4_3_RS3&#39;, &#39;LS_fromEQ4_4_RS1&#39;, &#39;LS_fromEQ4_4_RS2&#39;,
+       &#39;LS_fromEQ4_4_RS3&#39;, &#39;LS_fromEQ4_5_RS1&#39;, &#39;LS_fromEQ4_5_RS2&#39;,
+       &#39;LS_fromEQ4_5_RS3&#39;, &#39;LS_fromEQ5_1_RS1&#39;, &#39;LS_fromEQ5_1_RS2&#39;,
+       &#39;LS_fromEQ5_1_RS3&#39;, &#39;LS_fromEQ5_2_RS1&#39;, &#39;LS_fromEQ5_2_RS2&#39;,
+       &#39;LS_fromEQ5_2_RS3&#39;, &#39;LS_fromEQ5_3_RS1&#39;, &#39;LS_fromEQ5_3_RS2&#39;,
+       &#39;LS_fromEQ5_3_RS3&#39;, &#39;LS_fromEQ5_4_RS1&#39;, &#39;LS_fromEQ5_4_RS2&#39;,
+       &#39;LS_fromEQ5_4_RS3&#39;, &#39;LS_fromEQ6_1_RS1&#39;, &#39;LS_fromEQ6_1_RS2&#39;,
+       &#39;LS_fromEQ6_1_RS3&#39;, &#39;LS_fromEQ6_2_RS1&#39;, &#39;LS_fromEQ6_2_RS2&#39;,
+       &#39;LS_fromEQ6_2_RS3&#39;, &#39;LS_fromEQ6_3_RS1&#39;, &#39;LS_fromEQ6_3_RS2&#39;,
+       &#39;LS_fromEQ6_3_RS3&#39;, &#39;LS_fromEQ6_4_RS1&#39;, &#39;LS_fromEQ6_4_RS2&#39;,
+       &#39;LS_fromEQ6_4_RS3&#39;, &#39;LS_fromEQ7_1_RS1&#39;, &#39;LS_fromEQ7_1_RS2&#39;,
+       &#39;LS_fromEQ7_1_RS3&#39;, &#39;LS_fromEQ7_2_RS1&#39;, &#39;LS_fromEQ7_2_RS2&#39;,
+       &#39;LS_fromEQ7_2_RS3&#39;, &#39;LS_fromEQ7_3_RS1&#39;, &#39;LS_fromEQ7_3_RS2&#39;,
+       &#39;LS_fromEQ7_3_RS3&#39;, &#39;LS_fromEQ8_1_RS1&#39;, &#39;LS_fromEQ8_1_RS2&#39;,
+       &#39;LS_fromEQ8_1_RS3&#39;, &#39;LS_fromEQ8_2_RS1&#39;, &#39;LS_fromEQ8_2_RS2&#39;,
+       &#39;LS_fromEQ8_2_RS3&#39;, &#39;LS_fromEQ9_1_RS1&#39;, &#39;LS_fromEQ9_1_RS2&#39;,
+       &#39;LS_fromEQ9_1_RS3&#39;, &#39;LS_fromEQ10_1_RS1&#39;, &#39;LS_fromEQ10_1_RS2&#39;,
+       &#39;LS_fromEQ10_1_RS3&#39;, &#39;LS_fromEQ11_1_RS1&#39;, &#39;LS_fromEQ11_1_RS2&#39;,
+       &#39;LS_fromEQ11_1_RS3&#39;, &#39;LS_fromEQ12_1_RS1&#39;, &#39;LS_fromEQ12_1_RS2&#39;,
+       &#39;LS_fromEQ12_1_RS3&#39;], dtype=object)
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1394,13 +1565,16 @@ WF  3.48  5.26  0.93   NaN
 </div>
 </div>
 </section>
-<section id="secondary-event-sampling">
-<h4>1.2.2. Secondary event sampling<a class="headerlink" href="#secondary-event-sampling" title="Link to this heading"></a></h4>
-<section id="earthquake-as-trigger">
-<h5>1.2.2.1. Earthquake as trigger<a class="headerlink" href="#earthquake-as-trigger" title="Link to this heading"></a></h5>
+<section id="simulation-of-triggered-events">
+<h3>1.3. Simulation of triggered events<a class="headerlink" href="#simulation-of-triggered-events" title="Link to this heading"></a></h3>
+<p>⚠️ <strong>WORK IN PROGRESS</strong> - More interactions to be added later.</p>
+<section id="geological-peril-triggering-eq-eq-eq-rs-eq-rs-ls">
+<h4>1.3.1. Geological peril triggering: EQ → EQ,  (EQ, RS, EQ+RS) → LS<a class="headerlink" href="#geological-peril-triggering-eq-eq-eq-rs-eq-rs-ls" title="Link to this heading"></a></h4>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">EQ</span></code> → <code class="docutils literal notranslate"><span class="pre">EQ</span></code>: Physical modelling of earthquake clustering is beyond the scope of the present project, as it would require dedicated Coulomb stress-transfer modelling tools. Instead, given the simplified geometry and the common reverse-faulting mechanism adopted in the model (see Tutorial 1 fault configuration), earthquake clusters are represented by allowing successive events to occur on the same fault, provided that their rupture areas do not overlap. Conditional probabilities of occurrence are calculated according to an analytical approximation of Coulomb stress transfer (Dieterich, 1994; Mignan, 2018:eq.6 - see <code class="docutils literal notranslate"><span class="pre">calc_EQ_Dsigma()</span></code>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">EQ</span></code> → <code class="docutils literal notranslate"><span class="pre">LS</span></code>: Earthquake-induced landslide initiation is represented using a Newmark sliding-block approach (Newmark, 1965). For each EQ event, the PGA footprint is combined with the local slope stability conditions to calculate the critical acceleration and the resulting permanent displacement using the empirical formulation of Jibson (2007). A displacement threshold is then applied to define the deterministic EQ-triggered LS initiation footprint. The triggered cells are subsequently propagated using <code class="docutils literal notranslate"><span class="pre">CellularAutomaton_LS()</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RS</span></code> → <code class="docutils literal notranslate"><span class="pre">LS</span></code>: …</p></li>
+<li><p>(<code class="docutils literal notranslate"><span class="pre">EQ</span></code> + <code class="docutils literal notranslate"><span class="pre">RS</span></code>) → <code class="docutils literal notranslate"><span class="pre">LS</span></code>: …</p></li>
 </ul>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -1450,16 +1624,16 @@ WF  3.48  5.26  0.93   NaN
     <span class="n">p_ij</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;p_ij&#39;</span><span class="p">]</span>
 
     <span class="k">if</span> <span class="n">p_ij</span> <span class="o">&gt;=</span> <span class="mf">.9</span><span class="p">:</span>
-        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span>         <span class="c1"># almost certain triggering</span>
+        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;firebrick&#39;</span>         <span class="c1"># almost certain triggering</span>
     <span class="k">elif</span> <span class="n">p_ij</span> <span class="o">&gt;=</span> <span class="mf">.1</span><span class="p">:</span>
-        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;darkorange&#39;</span>  <span class="c1"># likely triggering</span>
+        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;red&#39;</span>             <span class="c1"># likely triggering</span>
     <span class="k">elif</span> <span class="n">p_ij</span> <span class="o">&gt;=</span> <span class="mf">.01</span><span class="p">:</span>
-        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;orange&#39;</span>      <span class="c1"># possible triggering</span>
+        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;darkorange&#39;</span>      <span class="c1"># possible triggering</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;yellow&#39;</span>      <span class="c1"># much less likely triggering</span>
+        <span class="n">target_color</span> <span class="o">=</span> <span class="s1">&#39;orange&#39;</span>          <span class="c1"># much less likely triggering</span>
 
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">xx</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">yy</span><span class="p">,</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">ls</span><span class="o">.</span><span class="n">hillshade</span><span class="p">(</span><span class="n">topoLayer</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">vert_exag</span><span class="o">=</span><span class="mf">.1</span><span class="p">),</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.1</span><span class="p">)</span>
-    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rup1</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">rup1</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span><span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span><span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">,</span><span class="n">markersize</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">label</span><span class="o">=</span><span class="n">ev1</span><span class="p">,</span><span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rup1</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">rup1</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;o&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">ev1</span><span class="p">,</span><span class="n">zorder</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rup2</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">rup2</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">target_color</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;+&#39;</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">ev2</span><span class="p">,</span>
         <span class="n">zorder</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">ax</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">xmin</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">xmax</span><span class="p">)</span>
@@ -1477,7 +1651,7 @@ WF  3.48  5.26  0.93   NaN
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/88b566c5b763de51542c0c113a38ed10a21ee6d72a8f1d124164ec968ac967ea.png" src="../_images/88b566c5b763de51542c0c113a38ed10a21ee6d72a8f1d124164ec968ac967ea.png" />
+<img alt="../_images/f5bc8cded9213bd6cf020163ab3daae787c5343d0f2d60592a09e89f02f94f53.png" src="../_images/f5bc8cded9213bd6cf020163ab3daae787c5343d0f2d60592a09e89f02f94f53.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1499,17 +1673,16 @@ WF  3.48  5.26  0.93   NaN
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>events per generation (0 = primary):
  gen
 0    9326
-1     735
-2       1
+1     730
 Name: count, dtype: int64
 number of direct children per triggering event:
- 1    214
+ 1    208
 2    261
 Name: count, dtype: int64
 number of EQs per year:
- 1    8780
-2     243
-3     264
+ 1    8785
+2     239
+3     263
 4       1
 Name: count, dtype: int64
 </pre></div>
@@ -1565,29 +1738,109 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3     2
-2    29
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>3     1
+2    26
 Name: count, dtype: int64
 </pre></div>
 </div>
-<img alt="../_images/bb463c5d619b30248901d240b53029b4e7bb1eb8b615f933200a394c070b4ef3.png" src="../_images/bb463c5d619b30248901d240b53029b4e7bb1eb8b615f933200a394c070b4ef3.png" />
+<img alt="../_images/d07fb2d565312551f822ffa62b5ce9c3d23350caa76567a98aed2a3cbe794c9d.png" src="../_images/d07fb2d565312551f822ffa62b5ce9c3d23350caa76567a98aed2a3cbe794c9d.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## (EQ, RS, EQ+RS) → LS CASE ##</span>
+
+<span class="c1"># compute EQ PGA footprints</span>
+<span class="n">evtable_EQ</span> <span class="o">=</span> <span class="n">evtable</span><span class="p">[</span><span class="n">evtable</span><span class="p">[</span><span class="s1">&#39;ID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">hazFootprints_EQ</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="p">(</span><span class="n">evtable_EQ</span><span class="p">,</span> <span class="n">evchar</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">topoLayer</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+<span class="n">catalog_hazFp_EQ</span> <span class="o">=</span> <span class="n">hazFootprints_EQ</span><span class="o">.</span><span class="n">generate</span><span class="p">()</span>
+
+<span class="c1"># compute LS foortprints</span>
+<span class="n">dynhazFootprints</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">DynamicHazardFootprintGenerator</span><span class="p">(</span><span class="n">evtable</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">soilLayer</span><span class="p">,</span> <span class="n">urbLandLayer</span><span class="p">,</span>
+                                                               <span class="n">catalog_hazFp_EQ</span><span class="p">)</span>
+<span class="n">catalog_dynhazFootprints</span> <span class="o">=</span> <span class="n">dynhazFootprints</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">selected_perils</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>generating footprints for: EQ... catalogue completed
+generating footprints for:
+LS_fromEQ12_1_RS3        iteration 20 / 20                 ... catalogue completed
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># table of all LS footprints</span>
+<span class="n">ls</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;LS&#39;</span><span class="p">:</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">catalog_dynhazFootprints</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;LS_&#39;</span><span class="p">)]})</span>
+<span class="n">ls</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;(EQ\d+(?:_\d+)?)&#39;</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ls</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="sa">r</span><span class="s1">&#39;(RS\d+)&#39;</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ls</span><span class="p">[</span><span class="s1">&#39;M&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">evtable</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">&#39;evID&#39;</span><span class="p">)[</span><span class="s1">&#39;S&#39;</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">ls</span><span class="p">[</span><span class="s1">&#39;vol_m3&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">catalog_dynhazFootprints</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">*</span> <span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">w</span> <span class="o">*</span> <span class="mf">1e3</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="p">(</span><span class="n">ls</span><span class="p">[</span><span class="s1">&#39;vol_m3&#39;</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2"> scenarios with no landslide&quot;</span><span class="p">)</span>
+
+<span class="n">fig</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">))</span>
+<span class="n">gs</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_gridspec</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># largest footprint of each case</span>
+<span class="n">cases</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;LS from RS&#39;</span><span class="p">:</span> <span class="n">ls</span><span class="p">[</span><span class="n">ls</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()],</span>
+         <span class="s1">&#39;LS from EQ&#39;</span><span class="p">:</span> <span class="n">ls</span><span class="p">[</span><span class="n">ls</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">ls</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()],</span>
+         <span class="s1">&#39;LS from EQ+RS&#39;</span><span class="p">:</span> <span class="n">ls</span><span class="p">[</span><span class="n">ls</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">ls</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]}</span>
+<span class="n">shade</span> <span class="o">=</span> <span class="n">GenMR_env</span><span class="o">.</span><span class="n">ls</span><span class="o">.</span><span class="n">hillshade</span><span class="p">(</span><span class="n">topoLayer</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">vert_exag</span><span class="o">=</span><span class="mf">.1</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">g</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">cases</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">g</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">g</span><span class="p">[</span><span class="s1">&#39;vol_m3&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()]</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">xx</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">yy</span><span class="p">,</span> <span class="n">catalog_dynhazFootprints</span><span class="p">[</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">]],</span> <span class="n">cmap</span> <span class="o">=</span> <span class="s1">&#39;Reds&#39;</span><span class="p">,</span> <span class="n">vmin</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">contourf</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">xx</span><span class="p">,</span> <span class="n">grid</span><span class="o">.</span><span class="n">yy</span><span class="p">,</span> <span class="n">shade</span><span class="p">,</span> <span class="n">cmap</span> <span class="o">=</span> <span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">alpha</span> <span class="o">=</span> <span class="mf">.1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">notna</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]):</span>
+        <span class="n">rup</span> <span class="o">=</span> <span class="n">EQcoord</span><span class="p">[</span><span class="n">EQcoord</span><span class="p">[</span><span class="s1">&#39;evID&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]]</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">rup</span><span class="p">[</span><span class="s1">&#39;x&#39;</span><span class="p">],</span> <span class="n">rup</span><span class="p">[</span><span class="s1">&#39;y&#39;</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">linestyle</span> <span class="o">=</span> <span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">linewidth</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;LS&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;vol_m3&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2g</span><span class="si">}</span><span class="s2"> m$^3$&quot;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># volume vs magnitude</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">fig</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="n">gs</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:])</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;dry&#39;</span><span class="p">:</span> <span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="s1">&#39;RS1&#39;</span><span class="p">:</span> <span class="s1">&#39;C0&#39;</span><span class="p">,</span> <span class="s1">&#39;RS2&#39;</span><span class="p">:</span> <span class="s1">&#39;C1&#39;</span><span class="p">,</span> <span class="s1">&#39;RS3&#39;</span><span class="p">:</span> <span class="s1">&#39;C3&#39;</span><span class="p">}</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">ls</span><span class="p">[</span><span class="n">ls</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()]</span><span class="o">.</span><span class="n">fillna</span><span class="p">({</span><span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="s1">&#39;dry&#39;</span><span class="p">})</span>
+<span class="k">for</span> <span class="n">RSev</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">colors</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">med</span> <span class="o">=</span> <span class="n">p</span><span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">RSev</span><span class="p">]</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;M&#39;</span><span class="p">)[</span><span class="s1">&#39;vol_m3&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">med</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">med</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;EQ, </span><span class="si">{</span><span class="n">RSev</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">ls</span><span class="p">[</span><span class="n">ls</span><span class="p">[</span><span class="s1">&#39;EQ&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()]</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>        <span class="c1"># RS only, for reference</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">vol_m3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">row</span><span class="o">.</span><span class="n">RS</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">.6</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">RS</span><span class="si">}</span><span class="s1"> only&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s1">&#39;log&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Earthquake magnitude $M$&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Median LS deposit volume (m$^3$)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">loc</span> <span class="o">=</span> <span class="s1">&#39;lower right&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0 scenarios with no landslide
+</pre></div>
+</div>
+<img alt="../_images/337a99475b602401ea2769ad3d145d8b18553918e7b7c844293a12584bdc8e08.png" src="../_images/337a99475b602401ea2769ad3d145d8b18553918e7b7c844293a12584bdc8e08.png" />
 </div>
 </div>
 </section>
 <section id="tropical-cyclone-as-trigger">
-<h5>1.2.2.2. Tropical cyclone as trigger<a class="headerlink" href="#tropical-cyclone-as-trigger" title="Link to this heading"></a></h5>
+<h4>1.3.2. Tropical cyclone as trigger<a class="headerlink" href="#tropical-cyclone-as-trigger" title="Link to this heading"></a></h4>
 <p>TO DO</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">TC</span></code> → <code class="docutils literal notranslate"><span class="pre">SS</span></code>:</p></li>
 </ul>
 </section>
 </section>
-</section>
 <section id="simulation-of-event-damage-damage-amplification-in-critical-infrastructures">
-<h3>1.3. Simulation of event damage &amp; damage amplification in critical infrastructures<a class="headerlink" href="#simulation-of-event-damage-damage-amplification-in-critical-infrastructures" title="Link to this heading"></a></h3>
+<h3>1.4. Simulation of event damage &amp; damage amplification in critical infrastructures<a class="headerlink" href="#simulation-of-event-damage-damage-amplification-in-critical-infrastructures" title="Link to this heading"></a></h3>
 <p>TO DO</p>
-<section id="id1">
-<h4>1.3.1.<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
+<section id="triggering-of-industrial-explosion-ex-by-other-events">
+<h4>1.4.1. Triggering of industrial explosion (<code class="docutils literal notranslate"><span class="pre">Ex</span></code>) by other events<a class="headerlink" href="#triggering-of-industrial-explosion-ex-by-other-events" title="Link to this heading"></a></h4>
 </section>
 </section>
 </section>
