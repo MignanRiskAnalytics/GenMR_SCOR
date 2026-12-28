@@ -403,8 +403,8 @@ def gen_fpCatalog_HW(YET, T_sim, T_th, Si, dT_z, Nmax = 100, seed = 0):
         sub = sub.sample(min(Nmax, len(sub)), random_state = seed)
         maps = []
         for sim, t in zip(sub['simID'], sub['t']):
-            dur = dict(extract_HW(T_sim[sim], T_th, Si))[t]
-            window = T_sim[sim, int(t) - 1:int(t) - 1 + dur][:, None, None] + dT_lev[None, :, None]   # (dur, Nlev, 1)
+            dur = dict(extract_HW(T_sim[sim-1], T_th, Si))[t]
+            window = T_sim[sim-1, int(t) - 1:int(t) - 1 + dur][:, None, None] + dT_lev[None, :, None]   # (dur, Nlev, 1)
             maps.append(GenMR_perils.HazardFootprintGenerator.get_HW_footprint(window, T_th, Dt)[0][:, 0])
         maps = np.array(maps)
         freq = np.mean(~np.isnan(maps), axis = 0)
@@ -475,7 +475,7 @@ def sample_WFseeds(T_sim, hw_sim, dT_z, grid, par, rng, Nchunk = 10000, Nz = 200
         l = (cum < (rng.random(len(s)) * cum[:, -1])[:, None]).sum(axis = 1)
         cell = order[start[l] + (rng.random(len(s)) * n_lev[l]).astype(int)]
         x0, y0 = np.unravel_index(cell, lev.shape)
-        out.append(pd.DataFrame({'simID': s + i0, 't': d + 1, 'x0': x0, 'y0': y0}))
+        out.append(pd.DataFrame({'simID': s + i0 + 1, 't': d + 1, 'x0': x0, 'y0': y0}))
     return pd.concat(out, ignore_index = True)
 
 
@@ -632,7 +632,7 @@ def gen_YET_primary(evTable, Nsim, par, rng):
             t = sample_seasonal_t(p['season']['peak_day'], p['season']['kappa'], n, rng = rng)
         else:
             t = rng.random(n)
-
+        t = np.minimum((t * 365).astype(int) + 1, 365)      # day of year (1-365)
         out.append(pd.DataFrame({'simID': np.repeat(years, k), 'evID': evIDs, 'ID': peril, 't': t}))
 
     YET = pd.concat(out, ignore_index=True)
@@ -841,7 +841,7 @@ def fill_transitionMatrix_EQ(EQi, EQcluster, evTable_EQ, EQdyn_par, verbose=Fals
     return p_ij
 
 
-def update_YET_EQ2EQ(YET, evTable, EQpairs, p_ij, rng, eps_t = .01):
+def update_YET_EQ2EQ(YET, evTable, EQpairs, p_ij, rng):
     '''
     Add EQ-to-EQ triggered events (cascades) to a YET. All existing events are kept.
 
@@ -856,8 +856,6 @@ def update_YET_EQ2EQ(YET, evTable, EQpairs, p_ij, rng, eps_t = .01):
     p_ij : pandas.DataFrame
         Triggering probability matrix, p_ij.loc[trigger, target].
     rng : numpy.random.Generator
-    eps_t : float
-        Delay between parent and child (fraction of year). Default is 0.01.
 
     Returns
     -------
@@ -888,7 +886,8 @@ def update_YET_EQ2EQ(YET, evTable, EQpairs, p_ij, rng, eps_t = .01):
                     continue
                 if rng.random() < p:
                     child = {'simID': simID, 'evID': ev, 'ID': 'EQ',
-                             't': min(parent['t'] + eps_t, .999999), 'S': S[ev],
+                             't': parent['t'] + int((366 - parent['t'])**rng.random()) - 1,  # Omori: delay ~ 1/t, 
+                             'S': S[ev],
                              'gen': parent['gen'] + 1, 'parent': parent['evID']}
                     new.append(child)
                     queue.append(child)
