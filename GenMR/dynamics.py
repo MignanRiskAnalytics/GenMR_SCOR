@@ -885,14 +885,14 @@ def update_YET_EQ2EQ(YET, evTable, EQpairs, p_ij, rng):
                                          for old in occurred):
                     continue
                 if rng.random() < p:
-                    child = {'simID': simID, 'evID': ev, 'ID': 'EQ',
-                             't': parent['t'] + int((366 - parent['t'])**rng.random()) - 1,  # Omori: delay ~ 1/t, 
-                             'S': S[ev],
+                    t_child = parent['t'] + int(366**rng.random()) - 1      # Omori: delay ~ 1/t, up to 1 yr
+                    if t_child > 365:                                       # not included if beyond the simulated year
+                        continue
+                    child = {'simID': simID, 'evID': ev, 'ID': 'EQ', 't': t_child, 'S': S[ev],
                              'gen': parent['gen'] + 1, 'parent': parent['evID']}
                     new.append(child)
                     queue.append(child)
                     occurred.add(ev)
-
     if new:
         YET = pd.concat([YET, pd.DataFrame(new)], ignore_index = True)
     return YET.sort_values(['simID', 't', 'gen']).reset_index(drop = True)
