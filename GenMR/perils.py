@@ -52,7 +52,7 @@ Peril models (v1.1.2)
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-26
+:Date: 2026-12-29
 :License: AGPL-3
 """
 
@@ -696,47 +696,14 @@ class EventSetGenerator:
 
             ## EMERGENT EVENTS ##
             if ID in self.sizeDistr['emergent']:
-                if ID == 'Dr':
-                    evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['Dr']['Nstoch'])]
-                    Si_vec = self.src.par['Dr']['Si_mo']
-                    lbdi = np.repeat(np.nan, self.sizeDistr['Dr']['Nstoch'])
-                    self.ev_stoch = pd.concat([
-                        self.ev_stoch,
-                        pd.DataFrame({'ID': np.repeat('Dr', self.sizeDistr['Dr']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
-                    ], ignore_index=True)
-                if ID == 'HW':
-                    evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['HW']['Nstoch'])]
-                    Si_vec = self.src.par['HW']['Si_da']
-                    lbdi = np.repeat(np.nan, self.sizeDistr['HW']['Nstoch'])
-                    self.ev_stoch = pd.concat([
-                        self.ev_stoch,
-                        pd.DataFrame({'ID': np.repeat('HW', self.sizeDistr['HW']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
-                    ], ignore_index=True)
-                if ID == 'PI':
-                    evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['PI']['Nstoch'])]
-                    Si_vec = self.src.par['PI']['Si_yieldloss']
-                    lbdi = np.repeat(np.nan, self.sizeDistr['PI']['Nstoch'])
-                    self.ev_stoch = pd.concat([
-                        self.ev_stoch,
-                        pd.DataFrame({'ID': np.repeat('PI', self.sizeDistr['PI']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
-                    ], ignore_index=True)
-                if ID == 'RS':
-                    evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['RS']['Nstoch'])]
-                    Si_vec = self.src.par['RS']['Si_mm']
-                    lbdi = np.repeat(np.nan, self.sizeDistr['RS']['Nstoch'])
-                    self.ev_stoch = pd.concat([
-                        self.ev_stoch,
-                        pd.DataFrame({'ID': np.repeat('RS', self.sizeDistr['RS']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
-                    ], ignore_index=True)
-                if ID == 'WF':
-                    evID = [f"{ID}{i+1}" for i in range(self.sizeDistr['WF']['Nstoch'])]
-                    Si_vec = self.src.par['WF']['Si_ha']
-                    lbdi = np.repeat(np.nan, self.sizeDistr['WF']['Nstoch'])
-                    self.ev_stoch = pd.concat([
-                        self.ev_stoch,
-                        pd.DataFrame({'ID': np.repeat('WF', self.sizeDistr['WF']['Nstoch']), 'evID': evID, 'S': Si_vec, 'lbd': lbdi})
-                    ], ignore_index=True)
-
+                # one event per size (no stochastic variants): for illustrative examples in tutorial 2
+                Si_key = {'Dr': 'Si_mo', 'HW': 'Si_da', 'PI': 'Si_yieldloss', 'RS': 'Si_mm', 'WF': 'Si_ha'}
+                Si_vec = self.src.par[ID][Si_key[ID]]
+                evID = [f"{ID}{i+1}" for i in range(len(Si_vec))]
+                self.ev_stoch = pd.concat([
+                    self.ev_stoch,
+                    pd.DataFrame({'ID': ID, 'evID': evID, 'S': Si_vec, 'lbd': np.nan})
+                ], ignore_index=True)
 
             ## SECONDARY EVENTS ##
             if ID in self.sizeDistr['triggered']:
@@ -905,7 +872,7 @@ class EventSetGenerator:
             ev_y = np.concatenate(ev_y_list)
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['CS']['object'], self.sizeDistr['CS']['Nstoch']))
         elif ID == 'RS':
-            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['RS']['object'], self.sizeDistr['RS']['Nstoch']))
+            self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.par['RS']['object'], len(evID)))
 
         elif ID == 'FF':
             self.srcIDs = np.append(self.srcIDs, np.repeat(self.src.FF_char['srcID'], len(evID)))

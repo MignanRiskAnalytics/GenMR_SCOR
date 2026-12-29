@@ -645,12 +645,10 @@ def gen_YET_primary(evTable, Nsim, par, rng):
 ######################
 
 ## EQ CLUSTERING ##
-
 def rupture_overlap(rup1, rup2):
     s1 = set(map(tuple, rup1))
     s2 = set(map(tuple, rup2))
     return len(s1 & s2) > 0
-
 
 def get_evPairs_EQ(EQrup, EQfault):
     '''
@@ -711,7 +709,6 @@ def get_evPairs_EQ(EQrup, EQfault):
     EQcluster = pd.concat([EQcluster, EQcluster_rev], ignore_index=True)
     return EQcluster
 
-
 def calc_EQ_Dsigma(d_ij, Li, Dsigma0):
     '''
     Calculate the positive static stress perturbation induced by an earthquake
@@ -754,7 +751,6 @@ def calc_EQ_Dsigma(d_ij, Li, Dsigma0):
     c = Li / 2.     # crack radius
     Dsigma = Dsigma0 * ((1. - (c / (d_ij + c))**3)**(-.5) - 1.)
     return Dsigma
-
 
 def fill_transitionMatrix_EQ(EQi, EQcluster, evTable_EQ, EQdyn_par, verbose=False):
     '''
@@ -840,7 +836,6 @@ def fill_transitionMatrix_EQ(EQi, EQcluster, evTable_EQ, EQdyn_par, verbose=Fals
 
     return p_ij
 
-
 def update_YET_EQ2EQ(YET, evTable, EQpairs, p_ij, rng):
     '''
     Add EQ-to-EQ triggered events (cascades) to a YET. All existing events are kept.
@@ -898,7 +893,79 @@ def update_YET_EQ2EQ(YET, evTable, EQpairs, p_ij, rng):
     return YET.sort_values(['simID', 't', 'gen']).reset_index(drop = True)
 
 
+## EQ+RS -> LS ##
+def calc_drainage_LS(d, par):
+    '''
+    Drainage of the perched water table after a rainstorm.
 
+    The water table drains downslope (Darcy flow) and decays as exp(-d / tau),
+    with tau = n_drain * L / (K * sin(beta)).
+
+    Parameters
+    ----------
+    d : float or numpy.ndarray
+        Time since the end of the rainstorm (days).
+    par : dict
+        Soil parameters:
+
+        - 'n_drain' : drainable porosity (-); higher means slower drainage
+        - 'K_ms' : lateral saturated hydraulic conductivity (m/s); higher means faster drainage
+        - 'L_slope_m' : hillslope drainage length (m); longer means slower drainage
+        - 'beta_drain_deg' : representative slope (deg); steeper means faster drainage
+
+    Returns
+    -------
+    frac : float or numpy.ndarray
+        Fraction of the initial water table remaining at time d.
+    t_half : float
+        Half-life of the water table (days).
+    '''
+    beta = np.radians(par['beta_drain_deg'])
+    tau = par['n_drain'] * par['L_slope_m'] / (par['K_ms'] * np.sin(beta)) / 86400     # (days)
+    return np.exp(-d / tau), tau * np.log(2)
+
+def update_YET_EQRS2LS(YET, Dt_RS):
+    '''
+    Add landslides (LS) triggered by earthquakes (EQ) and rainstorms (RS) to a YET.
+
+    One LS is added per RS and one per EQ. An EQ LS occurs on wet soil if an RS
+    started within the previous Dt_RS days (the largest RS is kept), otherwise on
+    dry soil.
+
+    Parameters
+    ----------
+    YET : pandas.DataFrame
+        Year event table with columns 'simID', 'evID', 'ID', 't' (day of year),
+        'S', 'gen' and 'parent'.
+    Dt_RS : float
+        Time window between the first day of an RS and an EQ (days).
+
+    Returns
+    -------
+    YET : pandas.DataFrame
+        Input table with the LS rows added. LS evIDs are 'LS_fromRS1',
+        'LS_fromEQ1_1' (dry) or 'LS_fromEQ1_1_RS1' (after RS).
+    '''
+    YET = YET.reset_index(drop=True)
+    if 'gen' not in YET:
+        YET['gen'], YET['parent'] = 0, None
+    YET['gen'] = YET['gen'].fillna(0).astype(int)
+
+    eq = YET[YET['ID'] == 'EQ']
+    rs = YET[YET['ID'] == 'RS']
+    # for each EQ, find the largest RS of the same year that started at most Dt_RS days before
+    m = eq.reset_index().merge(rs[['simID', 'evID', 't', 'S']], on='simID', suffixes=('', '_RS'))
+    m = m[(m['t'] - m['t_RS']).between(0, Dt_RS)]
+    best = m.sort_values('S_RS').drop_duplicates('index', keep='last').set_index('index')['evID_RS']
+
+    ls = YET[YET['ID'].isin(['EQ', 'RS'])].copy()
+    ls['parent'] = ls['evID']
+    ls['evID'] = 'LS_from' + ls['evID']
+    ls.loc[best.index, 'evID'] += '_' + best
+    ls['ID'], ls['S'], ls['gen'] = 'LS', np.nan, ls['gen'] + 1
+
+    out = pd.concat([YET, ls], ignore_index=True)
+    return out.sort_values(['simID', 't', 'gen']).reset_index(drop=True)
 
 
 
