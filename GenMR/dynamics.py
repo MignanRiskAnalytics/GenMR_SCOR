@@ -598,7 +598,7 @@ def gen_YET_primary(evTable, Nsim, par, rng):
     Returns
     -------
     YET : pandas.DataFrame
-        Columns 'simID' (1 to Nsim), 'evID', 'ID', 't' (fraction of year), 'S'.
+        Columns 'simID' (1 to Nsim), 'evID', 'ID', 't' (day of year), 'S'.
     '''
     years = np.arange(1, Nsim + 1)
     out = []
