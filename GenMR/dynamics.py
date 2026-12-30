@@ -23,7 +23,7 @@ This module provides functions to quantify peril interactions and temporal depen
 
 :Author: Arnaud Mignan, Mignan Risk Analytics GmbH
 :Version: 1.2.3
-:Date: 2026-12-17
+:Date: 2026-12-30
 :License: AGPL-3
 """
 
@@ -325,6 +325,37 @@ def extract_Dr(hw, hw_th, Si):
     '''
     ti, du = GenMR_perils.get_Dr(hw, hw_th)
     return [(t0 + 1, d) for (t0, t1), d in zip(ti, du) if d >= Si[0]]
+
+def extract_PI(T, dT_crop, Si, Dt = 30):
+    '''
+    Pest infestation: the worst Dt-day window of the year, if its crop loss reaches Si[0].
+
+    Parameters
+    ----------
+    T : ndarray, shape (Ndays,)
+        Daily reference temperature at sea level (°C).
+    dT_crop : ndarray
+        Temperature offsets of the crop cells vs. sea level (°C).
+    Si : ndarray
+        Size classes (% crop loss); the first is the minimum declared loss.
+    Dt : int
+        Exposure duration (days).
+
+    Returns
+    -------
+    ev : list of tuple
+        Empty, or [(t, S_raw)] with t = first day of the window, S_raw = mean crop loss (%).
+    '''
+#    T_mean = np.convolve(T, np.ones(Dt) / Dt, mode = 'valid')    # all possible 30-day T windows in a year
+#    haz, _ = GenMR_perils.HazardFootprintGenerator.calc_PI_I(T_mean[:, None] + dT_crop, 'Shi', Dt)  # T+dT gives crop T list per t window
+#    loss = 100 * haz.mean(axis = 1)                              # mean over crop cells, per window
+#    i = np.argmax(loss)                                          # 30-day window with the highest average crop loss
+#    return [(i + 1, loss[i])] if loss[i] >= Si[0] else []
+    T_mean = np.convolve(T, np.ones(Dt) / Dt, mode = 'valid')
+    i = np.argmax(T_mean)          # hottest window = worst, valid below the pest's optimum (~33 °C) - otherwise see more complex commented version
+    haz, _ = GenMR_perils.HazardFootprintGenerator.calc_PI_I(T_mean[i] + dT_crop, 'Shi', Dt)
+    loss = 100 * haz.mean()        # mean over crop cells
+    return [(i + 1, loss)] if loss >= Si[0] else []
 
 
 ## SPATIAL COMPONENT ##
