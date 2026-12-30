@@ -999,8 +999,33 @@ def update_YET_EQRS2LS(YET, Dt_RS):
     return out.sort_values(['simID', 't', 'gen']).reset_index(drop=True)
 
 
+## RS -> FF ##
+def update_YET_RS2FF(YET):
+    '''
+    Add one fluvial flood (FF) per rainstorm (RS) to a YET.
 
+    Parameters
+    ----------
+    YET : pandas.DataFrame
+        Year event table with columns 'simID', 'evID', 'ID', 't' (day of year) and 'S'.
 
+    Returns
+    -------
+    YET : pandas.DataFrame
+        Input table with the FF rows added: evID 'FF_fromRS1', same day as the parent RS.
+    '''
+    YET = YET.reset_index(drop=True)
+    if 'gen' not in YET:
+        YET['gen'], YET['parent'] = 0, None
+    YET['gen'] = YET['gen'].fillna(0).astype(int)
+
+    ff = YET[YET['ID'] == 'RS'].copy()
+    ff['parent'] = ff['evID']
+    ff['evID'] = 'FF_from' + ff['evID']
+    ff['ID'], ff['S'], ff['gen'] = 'FF', np.nan, ff['gen'] + 1
+
+    out = pd.concat([YET, ff], ignore_index=True)
+    return out.sort_values(['simID', 't', 'gen']).reset_index(drop=True)
 
 
 

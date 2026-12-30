@@ -1156,6 +1156,7 @@ def col_peril(peril):
         - 'HW'  : Heatwave
         - 'WF'  : Wildfire
         - 'Ex'  : Explosion
+        - 'PI'  : Pest infestation
 
     Returns
     -------
@@ -1165,6 +1166,7 @@ def col_peril(peril):
         - '#CD853F' : 'EQ', 'LS', 'VE' (Peru)
         - '#20B2AA' : 'FF', 'SS' (MediumSeaGreen)
         - '#4169E1' : 'RS', 'TC', 'To', 'WS' (RoyalBlue)
+        - '#DC143C' : 'HW', 'PI' (Crimson)
         - '#FF8C00' : 'Ex' (Safety Orange)
     '''
     col_peril_extra = '#663399'    #Rebeccapurple
@@ -1181,7 +1183,7 @@ def col_peril(peril):
         col = col_peril_hydro
     if peril == 'CS' or peril == 'RS' or peril == 'HR' or peril == 'TC' or peril == 'To' or peril == 'WS':
         col = col_peril_meteo
-    if peril == 'HW':
+    if peril == 'HW' or peril == 'PI':
         col = col_peril_clim
     if peril == 'Dr':
         col = '#E9967A'            #DarkSalmon
