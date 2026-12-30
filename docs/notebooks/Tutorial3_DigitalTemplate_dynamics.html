@@ -552,7 +552,7 @@
 <p><strong>Copyright (C) 2025-2026 Mignan Risk Analytics GmbH</strong><br />
 <strong>Author:</strong> Arnaud Mignan, Mignan Risk Analytics GmbH<br />
 <strong>Version:</strong> 1.2.3<br />
-<strong>Last Updated:</strong> 2026-12-29<br />
+<strong>Last Updated:</strong> 2026-12-30<br />
 <strong>License:</strong> <a class="reference external" href="https://opensource.org/license/agpl-v3">AGPL-3</a></p>
 <p>A tutorial on catastrophe dynamics, demonstrating how to model temporal event occurrence, chains of events, and their cascading impacts within the GenMR framework.</p>
 <p>⚠️ <strong>WORK IN PROGRESS — Please revisit later.</strong> This section is currently under active development and is not yet ready for end users.</p>
@@ -602,21 +602,21 @@
 <td class="text-left"><p>1.1.1</p></td>
 <td class="text-left"><p><span style="color: green">✓</span></p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WF</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PI</span></code></p></td>
+<td class="text-left"><p>Pest infestation</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span> over crop footprint</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span> above threshold</p></td>
+<td class="text-left"><p>1.1.1</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">WF</span></code></p></td>
 <td class="text-left"><p>Wildfire</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code>, <code class="docutils literal notranslate"><span class="pre">soil</span></code>, <code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
 <td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span> and soil water → ignition and spread</p></td>
 <td class="text-left"><p>Conditional probability</p></td>
 <td class="text-left"><p>1.1.2</p></td>
 <td class="text-left"><p><span style="color: green">✓</span></p></td>
-</tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">PI</span></code></p></td>
-<td class="text-left"><p>Pest infestation</p></td>
-<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">atmo</span></code>, <code class="docutils literal notranslate"><span class="pre">urbLand</span></code></p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span> and crop distribution</p></td>
-<td class="text-left"><p><span class="math notranslate nohighlight">\(T\)</span> above threshold</p></td>
-<td class="text-left"><p>1.1.x</p></td>
-<td class="text-left"><p><span style="color: orange">✗</span></p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p></p></td>
 <td class="text-left"><p><strong>PRIMARY</strong></p></td>
@@ -664,7 +664,7 @@
 <td class="text-left"><p>Soil wetness → slope instability</p></td>
 <td class="text-left"><p>One per <code class="docutils literal notranslate"><span class="pre">RS</span></code></p></td>
 <td class="text-left"><p>1.3.1</p></td>
-<td class="text-left"><p>◐</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LS</span></code></p></td>
 <td class="text-left"><p>Landslide</p></td>
@@ -672,7 +672,7 @@
 <td class="text-left"><p>PGA → Newmark displacement</p></td>
 <td class="text-left"><p>One per <code class="docutils literal notranslate"><span class="pre">EQ</span></code></p></td>
 <td class="text-left"><p>1.3.1</p></td>
-<td class="text-left"><p>◐</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
 </tr>
 <tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">LS</span></code></p></td>
 <td class="text-left"><p>Landslide</p></td>
@@ -680,25 +680,33 @@
 <td class="text-left"><p>Residual water table and PGA</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RS</span></code> within drainage window</p></td>
 <td class="text-left"><p>1.3.1</p></td>
+<td class="text-left"><p><span style="color: green">✓</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p></p></td>
+<td class="text-left"><p><strong>TRIGGERED</strong> (by meteorological)</p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">FF</span></code></p></td>
+<td class="text-left"><p>Fluvial flood</p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">RS</span></code></p></td>
+<td class="text-left"><p>Rainstorm intensity</p></td>
+<td class="text-left"><p>One per <code class="docutils literal notranslate"><span class="pre">RS</span></code></p></td>
+<td class="text-left"><p>1.3.2</p></td>
 <td class="text-left"><p>◐</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p></p></td>
-<td class="text-left"><p><strong>TRIGGERED</strong> (other natural)</p></td>
-<td class="text-left"><p></p></td>
-<td class="text-left"><p></p></td>
-<td class="text-left"><p></p></td>
-<td class="text-left"><p></p></td>
-<td class="text-left"><p></p></td>
-</tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">SS</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">SS</span></code></p></td>
 <td class="text-left"><p>Storm surge</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">TC</span></code></p></td>
-<td class="text-left"><p>Wind → surge</p></td>
+<td class="text-left"><p>Wind → max. surge height</p></td>
 <td class="text-left"><p>One per <code class="docutils literal notranslate"><span class="pre">TC</span></code></p></td>
 <td class="text-left"><p>1.3.2</p></td>
-<td class="text-left"><p><span style="color: orange">✗</p></td>
+<td class="text-left"><p>◐</p></td>
 </tr>
-<tr class="row-even"><td class="text-left"><p></p></td>
+<tr class="row-odd"><td class="text-left"><p></p></td>
 <td class="text-left"><p><strong>TRIGGERED</strong> (critical infrastructure)</p></td>
 <td class="text-left"><p></p></td>
 <td class="text-left"><p></p></td>
@@ -706,7 +714,7 @@
 <td class="text-left"><p></p></td>
 <td class="text-left"><p></p></td>
 </tr>
-<tr class="row-odd"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Ex</span></code></p></td>
+<tr class="row-even"><td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Ex</span></code></p></td>
 <td class="text-left"><p>Explosion</p></td>
 <td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">dg</span></code></p></td>
 <td class="text-left"><p>Damage from other perils</p></td>
@@ -864,9 +872,13 @@
 <span class="n">hw0</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw0_root_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span>                <span class="c1"># for the plots</span>
 <span class="n">hw_th</span> <span class="o">=</span> <span class="n">soilLayer</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;hw_awc_m&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e3</span> <span class="o">*</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;hw_th&#39;</span><span class="p">]</span>      <span class="c1"># drought threshold (mm)</span>
 
+<span class="c1"># PI: T offsets of the crop cells, summarised by 100 quantiles</span>
+<span class="n">dT_crop</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">((</span><span class="n">atmoLayer</span><span class="o">.</span><span class="n">T</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">atmoLayer</span><span class="o">.</span><span class="n">T0</span><span class="p">[</span><span class="mi">0</span><span class="p">])[</span><span class="n">urbLandLayer</span><span class="o">.</span><span class="n">S</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">.005</span><span class="p">,</span> <span class="mf">.995</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+
 <span class="n">Si_step1</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;Si_da&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">),</span>
             <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">][</span><span class="s1">&#39;Si_mm&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">),</span>
-            <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="mf">30.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;Si_mo&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)}</span>
+            <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="mf">30.</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">][</span><span class="s1">&#39;Si_mo&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">),</span>
+            <span class="s1">&#39;PI&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;PI&#39;</span><span class="p">][</span><span class="s1">&#39;Si_yieldloss&#39;</span><span class="p">],</span> <span class="n">dtype</span> <span class="o">=</span> <span class="nb">float</span><span class="p">)}</span>
 </pre></div>
 </div>
 </div>
@@ -890,7 +902,8 @@
     <span class="c1"># event extraction (at ref. digital template location z=0)</span>
     <span class="n">ev</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;HW&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_HW</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">][</span><span class="s1">&#39;T_th&#39;</span><span class="p">],</span> <span class="n">Si_step1</span><span class="p">[</span><span class="s1">&#39;HW&#39;</span><span class="p">]),</span>
           <span class="s1">&#39;RS&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_RS</span><span class="p">(</span><span class="n">P_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">src</span><span class="o">.</span><span class="n">par</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">][</span><span class="s1">&#39;Dt_da&#39;</span><span class="p">],</span> <span class="n">Si_step1</span><span class="p">[</span><span class="s1">&#39;RS&#39;</span><span class="p">]),</span>
-          <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_Dr</span><span class="p">(</span><span class="n">hw_root_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si_step1</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">])}</span>
+          <span class="s1">&#39;Dr&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_Dr</span><span class="p">(</span><span class="n">hw_root_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">hw_th</span><span class="p">,</span> <span class="n">Si_step1</span><span class="p">[</span><span class="s1">&#39;Dr&#39;</span><span class="p">]),</span>
+          <span class="s1">&#39;PI&#39;</span><span class="p">:</span> <span class="n">GenMR_dyn</span><span class="o">.</span><span class="n">extract_PI</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">sim</span><span class="p">],</span> <span class="n">dT_crop</span><span class="p">,</span> <span class="n">Si_step1</span><span class="p">[</span><span class="s1">&#39;PI&#39;</span><span class="p">])}</span>
     <span class="k">for</span> <span class="n">ID</span><span class="p">,</span> <span class="n">lst</span> <span class="ow">in</span> <span class="n">ev</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="n">rows</span> <span class="o">+=</span> <span class="p">[(</span><span class="n">sim</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">ID</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">)</span> <span class="k">for</span> <span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">S_raw</span><span class="p">)</span> <span class="ow">in</span> <span class="n">lst</span><span class="p">]</span>
 
@@ -910,7 +923,7 @@
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100%|███████████████████████████████| 1000000/1000000 [04:49&lt;00:00, 3450.74it/s]
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100%|███████████████████████████████| 1000000/1000000 [05:32&lt;00:00, 3009.56it/s]
 </pre></div>
 </div>
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>evID
@@ -920,21 +933,22 @@ Dr3    0.017954
 HW1    0.023312
 HW2    0.002574
 HW3    0.000121
+PI1    0.004231
 RS1    0.067042
 RS2    0.015178
 RS3    0.004798
 dtype: float64
    simID evID    t      S       S_raw
-0     10  HW1  181    3.0    3.000000
-1     35  RS1  229  100.0  104.586087
-2     41  Dr2  164  120.0  121.000000
-3     42  Dr1  216   90.0  115.000000
-4     44  HW1  208    3.0    3.000000
-5     45  Dr2  187  120.0  135.000000
-6     48  Dr2  198  120.0  121.000000
-7     58  HW1  161    3.0    3.000000
-8     58  HW2  167    7.0   10.000000
-9     58  Dr1  172   90.0   94.000000
+0     10  PI1  169   50.0   53.605812
+1     10  HW1  181    3.0    3.000000
+2     35  RS1  229  100.0  104.586087
+3     41  Dr2  164  120.0  121.000000
+4     42  Dr1  216   90.0  115.000000
+5     44  HW1  208    3.0    3.000000
+6     45  Dr2  187  120.0  135.000000
+7     48  Dr2  198  120.0  121.000000
+8     58  PI1  159   50.0   56.402738
+9     58  HW1  161    3.0    3.000000
 </pre></div>
 </div>
 </div>
@@ -992,7 +1006,7 @@ dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="../_images/f4ef6c21ae1d22eca5aaf01d73ebfcd8421c58dcbfe3e0fd6a54a68fd09cc297.png" src="../_images/f4ef6c21ae1d22eca5aaf01d73ebfcd8421c58dcbfe3e0fd6a54a68fd09cc297.png" />
+<img alt="../_images/484ab37d0224c289f4c85d86cf4067a6d203d611a29b0acfa22fa4010da1af9d.png" src="../_images/484ab37d0224c289f4c85d86cf4067a6d203d611a29b0acfa22fa4010da1af9d.png" />
 </div>
 </div>
 <div class="cell docutils container">
@@ -1046,6 +1060,55 @@ dtype: float64
 </div>
 <div class="cell_output docutils container">
 <img alt="../_images/7a9a5ed401f9febaaa5782d0f8ea95f23122f13d8ee25c0e6fa110fd619deafe.png" src="../_images/7a9a5ed401f9febaaa5782d0f8ea95f23122f13d8ee25c0e6fa110fd619deafe.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">## PLOT - pest infestation case ##</span>
+
+<span class="c1"># hottest 30-day mean of each year, computed 50,000 years at a time</span>
+<span class="n">T30</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">Nsim</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i0</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">Nsim</span><span class="p">,</span> <span class="mi">50000</span><span class="p">):</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">T_sim</span><span class="p">[</span><span class="n">i0</span><span class="p">:</span><span class="n">i0</span> <span class="o">+</span> <span class="mi">50000</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">hstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">c</span><span class="p">),</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">c</span><span class="p">])</span>
+    <span class="n">T30</span><span class="p">[</span><span class="n">i0</span><span class="p">:</span><span class="n">i0</span> <span class="o">+</span> <span class="mi">50000</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="n">c</span><span class="p">[:,</span> <span class="mi">30</span><span class="p">:]</span> <span class="o">-</span> <span class="n">c</span><span class="p">[:,</span> <span class="p">:</span><span class="o">-</span><span class="mi">30</span><span class="p">])</span> <span class="o">/</span> <span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># temperature-loss curve on 200 points, then interpolated for all years</span>
+<span class="n">T_grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="n">T30</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">T30</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">haz</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">GenMR_perils</span><span class="o">.</span><span class="n">HazardFootprintGenerator</span><span class="o">.</span><span class="n">calc_PI_I</span><span class="p">(</span><span class="n">T_grid</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">+</span> <span class="n">dT_crop</span><span class="p">,</span> <span class="s1">&#39;Shi&#39;</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">loss_grid</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">haz</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">interp</span><span class="p">(</span><span class="n">T30</span><span class="p">,</span> <span class="n">T_grid</span><span class="p">,</span> <span class="n">loss_grid</span><span class="p">)</span>
+<span class="n">S1</span><span class="p">,</span> <span class="n">S2</span> <span class="o">=</span> <span class="n">Si_step1</span><span class="p">[</span><span class="s1">&#39;PI&#39;</span><span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">T_grid</span><span class="p">,</span> <span class="n">loss_grid</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Hottest 30-day mean sea-level $T$ (°C)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Mean crop loss (%)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">loss</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;grey&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s1">&#39;log&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Mean crop loss (%)&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Number of years&#39;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="n">S1</span><span class="p">,</span> <span class="n">S2</span><span class="p">],</span> <span class="p">[</span><span class="s1">&#39;orange&#39;</span><span class="p">,</span> <span class="s1">&#39;red&#39;</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">col</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">s</span><span class="si">:</span><span class="s1">.0f</span><span class="si">}</span><span class="s1">% loss&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;dashed&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">col</span><span class="p">)</span>
+
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;right&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">&#39;top&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;PI1: </span><span class="si">{</span><span class="p">((</span><span class="n">loss</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">S1</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">loss</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">S2</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.3%</span><span class="si">}</span><span class="s1"> of years, PI2: </span><span class="si">{</span><span class="p">(</span><span class="n">loss</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">S2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s1">.3%</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PI1: 0.423% of years, PI2: 0.000%
+</pre></div>
+</div>
+<img alt="../_images/e16d59a60fca91ffa7f2d31cec801d338c3360cd1cbf15b60737a5b672325ee3.png" src="../_images/e16d59a60fca91ffa7f2d31cec801d338c3360cd1cbf15b60737a5b672325ee3.png" />
 </div>
 </div>
 </section>
